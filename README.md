@@ -51,6 +51,14 @@ The researcher can reject a hypothesis, add measurements, **chat turn-by-turn**,
 
 ## Quick start
 
+The researcher UI is live at [epidebug.vercel.app](https://epidebug.vercel.app). The same FastAPI app is in this repo (`web.app:app`). Deploy notes: [docs/vercel.md](docs/vercel.md).
+
+### Windows
+
+Double-click `start-epidebug.bat` in the repo root. On first launch it installs the `[web]` extras, opens http://127.0.0.1:8000, and starts uvicorn. In the dossier, **Sample: machining/battery** and **Sample: CNC full dump** load fixture files without a manual upload.
+
+### Shell
+
 ```bash
 cd Epistemic-Debugging-Benchmark-main
 python -m pip install -e ".[dev,web]"
@@ -67,12 +75,20 @@ python scripts/evaluate_engine.py --split all
 # Reference baselines (oracle / partial / distractor / category_only)
 python scripts/run_reference_models.py --all
 
-Dump the full experimental record — photos, CAD, logs, sensor files, materials, process — then run epistemic debugging. The UI checklist and `view.ingest` / `view.gallery` show what was actually read. Independent smoke steps: `TEST.md` (fixtures in `mock_data/dump_demo/`).
+Dump the full experimental record — photos, CAD, logs, sensor files, materials, process — then run epistemic debugging. The UI checklist and `view.ingest` / `view.gallery` show what was actually read. Fixture smoke tests: `TEST.md` (`mock_data/dump_demo/` and `mock_data/full_dump_demo/`).
 
 ```bash
 python scripts/serve.py
 # open http://127.0.0.1:8000
 # equivalent: python -m uvicorn web.app:app --host 127.0.0.1 --port 8000
+```
+
+Docker serves the same app on port 7860:
+
+```bash
+docker build -t epidebug .
+docker run --rm -p 7860:7860 epidebug
+# open http://127.0.0.1:7860
 ```
 
 Chat is additive: dump → diagnose still works; you can also start from a message in the conversation panel. Sessions persist under `./uploads/sessions` locally. On Vercel they live in `/tmp` and are **ephemeral** (gone after cold starts). Deploy the same FastAPI UI on Vercel (`web.app:app`). See [docs/vercel.md](docs/vercel.md).

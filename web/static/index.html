@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css?v=23" />
+  <link rel="stylesheet" href="/assets/styles.css?v=24" />
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to diagnosis</a>
@@ -87,7 +87,10 @@
         <p class="kicker">01 · Dossier</p>
         <div class="dossier-title-row">
           <h2>Your experiment</h2>
-          <button id="sampleFill" type="button" class="ghost compact">Sample fill</button>
+          <div class="sample-actions">
+            <button id="sampleFill" type="button" class="ghost compact" title="Machining and battery mix">Sample: machining/battery</button>
+            <button id="sampleFillCnc" type="button" class="ghost compact" title="CNC coordinator mix: CSV, log, markdown, SVG, STL">Sample: CNC full dump</button>
+          </div>
         </div>
         <p class="hint">Dump the full record — materials, process, CAD, sensors, logs, photos, datasheets — then diagnose. Missing types stay optional but are listed so you can see the holes.</p>
       </header>
@@ -334,7 +337,10 @@
             <p class="eyebrow">Diagnosis idle</p>
             <h2>Competing causes are waiting</h2>
             <p>Dump the experimental record on the left, or start typing in the chat. The engine will keep every plausible cause alive, weigh evidence for and against, and only then recommend a discriminating follow-up.</p>
-            <button id="sampleFillEmpty" type="button" class="ghost">Fill a machining / battery example</button>
+            <div class="empty-sample-actions">
+              <button id="sampleFillEmpty" type="button" class="ghost">Machining / battery example</button>
+              <button id="sampleFillCncEmpty" type="button" class="ghost">CNC full-dump example</button>
+            </div>
           </div>
         </div>
         <ol class="empty-steps">
@@ -498,6 +504,6 @@
       </aside>
     </section>
   </main>
-  <script src="/assets/app.js?v=23"></script>
+  <script src="/assets/app.js?v=24"></script>
 </body>
 </html>

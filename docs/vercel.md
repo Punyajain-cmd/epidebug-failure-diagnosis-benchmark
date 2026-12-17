@@ -1,5 +1,7 @@
 # Deploy the EpiDebug website on Vercel
 
+Production: [https://epidebug.vercel.app](https://epidebug.vercel.app)
+
 The researcher UI is FastAPI (`web.app:app`) serving `web/static/`. Vercel
 runs that ASGI app as one Python function. This path does **not** need
 Hugging Face Spaces or Docker.

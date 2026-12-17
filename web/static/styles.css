@@ -275,6 +275,14 @@ label {
   margin-bottom: 0.25rem;
 }
 .dossier-title-row h2 { margin: 0; }
+.sample-actions,
+.empty-sample-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.empty-sample-actions { margin-bottom: 0.85rem; }
 .hint { color: var(--muted); font-size: 0.88rem; margin-bottom: 0; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
 

@@ -97,7 +97,7 @@ python -m pytest tests/test_ingest.py tests/test_present.py tests/test_web_api.p
 
 ## 5. Optional `full_dump_demo` (coordinator local fixtures)
 
-If you have `mock_data/full_dump_demo/` (csv, log, md, svg, STL stub), `/api/health` lists it automatically. Ingest must classify those types without crashing:
+`mock_data/full_dump_demo/` (csv, log, md, svg, STL stub) is in the repo. `/api/health` lists it, and the UI **Sample: CNC full dump** button loads those files (with in-browser fallbacks if static fetch fails). Ingest must classify those types without crashing:
 
 | File | Expected |
 |------|----------|

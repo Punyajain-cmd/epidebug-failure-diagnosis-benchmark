@@ -83,6 +83,20 @@ const ACCEPT_ICON = [
 let busyTimer = null;
 let busyStage = 0;
 
+const SAMPLE_CNC = {
+  title: "CNC bore undersize / spindle load alarm",
+  domain: "machining",
+  unexpected: "Finish bore on lot A-2291 housing is 0.18 mm undersize with a smeared surface. The control held with ALARM dimensional drift after spindle load stayed above 78% for 30 seconds.",
+  objective: "Machine 6082-T6 housing bore to print on the 4th-axis fixture.",
+  materials: "6082-T6 aluminum, lot A-2291\n10 mm carbide end mill, ~210 min in cut\nWater-soluble emulsion coolant, 8% (nominal 6-10%)",
+  processing: "T04 finish bore\n12000 RPM, 450 mm/min feed\nSoft jaw, last zeroed 2026-09-10",
+  protocol: "1. Tool change T04\n2. Run finish bore cycle\n3. Operator gauge check",
+  setup: "4th-axis soft jaw fixture; coolant sump topped from drum used for chloride cleaner last week (conductivity not logged)",
+  telemetry: "Bore gauge 11.82 mm vs 12.00 mm drawing\nSpindle load trended 62% → 85% over five cycles",
+  logs: "[12:14:18] WARN: spindle load 78% sustained >30s\n[12:15:02] ALARM: dimensional drift bore undersize -0.18mm\n[12:15:03] HOLD: program paused by operator",
+  context: "High shop humidity; parts sat overnight before check\nSame tool ran previous aluminium lot without change",
+};
+
 const SAMPLE = {
   title: "Housing bore drift / pack venting",
   domain: "machining",
@@ -733,6 +747,14 @@ function pushSampleFile(file, role, caption) {
   pendingFiles.push({ file, role, caption, preview });
 }
 
+const FULL_DUMP_FIXTURES = [
+  { path: "/mock_data/full_dump_demo/spindle_telemetry.csv", role: "sensor", caption: "Spindle load and temp trend", type: "text/csv" },
+  { path: "/mock_data/full_dump_demo/cnc_console.log", role: "log", caption: "CNC console during bore cycle", type: "text/plain" },
+  { path: "/mock_data/full_dump_demo/materials_and_process.md", role: "process_doc", caption: "Materials and process traveler", type: "text/markdown" },
+  { path: "/mock_data/full_dump_demo/setup_fixture.svg", role: "setup_photo", caption: "Fixture layout (SVG stand-in)", type: "image/svg+xml" },
+  { path: "/mock_data/full_dump_demo/fixture_stub.stl", role: "cad", caption: "STL fixture stub", type: "model/stl" },
+];
+
 const SAMPLE_FIXTURES = [
   { path: "/mock_data/dump_demo/pack_temp.csv", role: "sensor", caption: "Thermistor on pack can", type: "text/csv" },
   { path: "/mock_data/dump_demo/charger.log", role: "log", caption: "Charger console", type: "text/plain" },
@@ -743,8 +765,15 @@ const SAMPLE_FIXTURES = [
   { path: "/mock_data/dump_demo/mill_cert_lot24081.txt", role: "material_doc", caption: "Lot 24-081 mill cert", type: "text/plain" },
 ];
 
-async function addFixtureFiles() {
-  for (const spec of SAMPLE_FIXTURES) {
+function clearPendingFiles() {
+  pendingFiles.forEach((item) => {
+    if (item.preview) URL.revokeObjectURL(item.preview);
+  });
+  pendingFiles.length = 0;
+}
+
+async function addFixtureFiles(specs) {
+  for (const spec of specs) {
     try {
       const res = await fetch(spec.path);
       if (!res.ok) continue;
@@ -802,22 +831,27 @@ function addSampleDumpFiles() {
   });
 }
 
-async function fillSample() {
-  $("title").value = SAMPLE.title;
-  $("domain").value = SAMPLE.domain;
-  $("unexpected").value = SAMPLE.unexpected;
-  $("objective").value = SAMPLE.objective;
-  $("materials").value = SAMPLE.materials;
-  $("processing").value = SAMPLE.processing;
-  $("protocol").value = SAMPLE.protocol;
-  $("setup").value = SAMPLE.setup;
-  $("telemetry").value = SAMPLE.telemetry;
-  $("logs").value = SAMPLE.logs;
-  $("context").value = SAMPLE.context;
+function applySampleFields(sample) {
+  $("title").value = sample.title;
+  $("domain").value = sample.domain;
+  $("unexpected").value = sample.unexpected;
+  $("objective").value = sample.objective;
+  $("materials").value = sample.materials;
+  $("processing").value = sample.processing;
+  $("protocol").value = sample.protocol;
+  $("setup").value = sample.setup;
+  $("telemetry").value = sample.telemetry;
+  $("logs").value = sample.logs;
+  $("context").value = sample.context;
   document.querySelectorAll(".dossier details.disclose").forEach((el) => { el.open = true; });
+}
+
+async function fillSample() {
+  clearPendingFiles();
+  applySampleFields(SAMPLE);
   const before = pendingFiles.length;
   try {
-    await addFixtureFiles();
+    await addFixtureFiles(SAMPLE_FIXTURES);
   } catch (err) {
     console.warn("Fixture fetch failed", err);
   }
@@ -828,6 +862,74 @@ async function fillSample() {
       console.warn("Sample dump files failed", err);
     }
   }
+  renderFiles();
+  renderCoverage();
+  $("unexpected").focus();
+}
+
+function addFullDumpFallbackFiles() {
+  const makers = [
+    () => [
+      makeTextFile(
+        "spindle_telemetry.csv",
+        "cycle,spindle_rpm,feed_mm_min,load_pct,temp_c\n1,12000,450,62,41.2\n2,12000,450,64,42.0\n3,11850,450,71,44.8\n4,11700,450,78,47.1\n5,11500,450,85,49.6\n",
+        "text/csv",
+      ),
+      "sensor",
+      "Spindle load and temp trend",
+    ],
+    () => [
+      makeTextFile(
+        "cnc_console.log",
+        "[12:01:02] TOOL_CHANGE OK T04\n[12:14:18] WARN: spindle load 78% sustained >30s\n[12:15:02] ALARM: dimensional drift bore undersize -0.18mm\n[12:15:03] HOLD: program paused by operator\n",
+      ),
+      "log",
+      "CNC console during bore cycle",
+    ],
+    () => [
+      makeTextFile(
+        "materials_and_process.md",
+        "# Materials & process\n\nMaterial: 6082-T6 aluminum, lot A-2291\nCoolant: water-soluble emulsion, 8%\nFixture: soft jaw\n",
+        "text/markdown",
+      ),
+      "process_doc",
+      "Materials and process traveler",
+    ],
+    () => [
+      makeTextFile(
+        "setup_fixture.svg",
+        "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><rect width='240' height='160' fill='#e8e0d4'/><text x='20' y='80' font-size='14'>setup: housing bore fixture</text></svg>",
+        "image/svg+xml",
+      ),
+      "setup_photo",
+      "Fixture layout (SVG)",
+    ],
+    () => [
+      makeTextFile("fixture_stub.stl", "solid mock_fixture\nendsolid mock_fixture\n", "model/stl"),
+      "cad",
+      "STL fixture stub",
+    ],
+  ];
+  makers.forEach((make) => {
+    try {
+      const spec = make();
+      pushSampleFile(spec[0], spec[1], spec[2]);
+    } catch (err) {
+      console.warn("Full-dump fallback skipped", err);
+    }
+  });
+}
+
+async function fillCoordinatorSample() {
+  clearPendingFiles();
+  applySampleFields(SAMPLE_CNC);
+  const before = pendingFiles.length;
+  try {
+    await addFixtureFiles(FULL_DUMP_FIXTURES);
+  } catch (err) {
+    console.warn("Full-dump fixture fetch failed", err);
+  }
+  if (pendingFiles.length === before) addFullDumpFallbackFiles();
   renderFiles();
   renderCoverage();
   $("unexpected").focus();
@@ -1064,11 +1166,22 @@ $("addInfoBtn").addEventListener("click", () => addInfo().catch((e) => { showErr
 $("followupBtn").addEventListener("click", () => followup().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("moreFilesBtn").addEventListener("click", () => addMoreFiles().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("moreFiles").addEventListener("change", (e) => addMorePending(e.target.files));
-$("sampleFill").addEventListener("click", fillSample);
+$("sampleFill").addEventListener("click", () => fillSample().catch((e) => showError(e.message)));
+const sampleFillCnc = $("sampleFillCnc");
+if (sampleFillCnc) {
+  sampleFillCnc.addEventListener("click", () => fillCoordinatorSample().catch((e) => showError(e.message)));
+}
 $("sampleFillEmpty").addEventListener("click", () => {
-  fillSample();
+  fillSample().catch((e) => showError(e.message));
   $("unexpected").scrollIntoView({ behavior: "smooth", block: "center" });
 });
+const sampleFillCncEmpty = $("sampleFillCncEmpty");
+if (sampleFillCncEmpty) {
+  sampleFillCncEmpty.addEventListener("click", () => {
+    fillCoordinatorSample().catch((e) => showError(e.message));
+    $("unexpected").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
 $("dismissError").addEventListener("click", clearError);
 
 function applyChatSession(data) {

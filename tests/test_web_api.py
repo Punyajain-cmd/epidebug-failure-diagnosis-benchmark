@@ -39,6 +39,8 @@ def test_health_contract(client):
     assert body["cases"] >= 30
     assert body["contract_version"] == "0.6"
     assert "dump_demo" in body["fixtures"]
+    if (ROOT / "mock_data" / "full_dump_demo" / "spindle_telemetry.csv").is_file():
+        assert "full_dump_demo" in body["fixtures"]
     assert "view" in body["session_payload"]
     assert "messages" in body["session_payload"]
     assert "messages" in body["view_fields"]
