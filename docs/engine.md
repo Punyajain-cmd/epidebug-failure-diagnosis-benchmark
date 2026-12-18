@@ -21,7 +21,7 @@ An optional LLM verifier may only return `verified`, `defect_code`, and `evidenc
 python scripts/evaluate_engine.py --split core --trajectories results/selfcorr_train.jsonl
 ```
 
-The JSON report adds `selfcorr_metrics` (`Acc_0`, `Acc_final`, `Net_Gain`, `Recovery_Rate`, `Regression_Rate`, mistake-detection precision/recall/F1/FAR, Brier and ECE before vs after) and per-case transition labels (`RR`, `RW`, `WR`, `WW_same`, `WW_diff`). The JSONL export drops held-out cases and private sets whose id, tags, or `eval_set` mention `nc26` or `adv_v2`. It does not write ground-truth text.
+The JSON report adds `selfcorr_metrics` (`Acc_0`, `Acc_final`, `Net_Gain`, `Recovery_Rate`, `Regression_Rate`, mistake-detection precision/recall/F1/FAR, Brier and ECE before vs after) and per-case transition labels (`RR`, `RW`, `WR`, `WW_same`, `WW_diff`). The JSONL export allows only the `core` and `development` splits. Any other split is refused, as is a public split whose id, tags, source, or `eval_set` mentions `nc26`, `adv_v1`, `adv_v2`, `adv_v3`, `adv_dev_v4`, `adv_dev_v5`, `para_probe_v1`, `adv_ext_v1`, `rfd_private`, or `test_private`. Transition labels are stored under `metadata` and are not written into the critique or the corrected completion. The file does not contain ground-truth text.
 
 ## Human-in-the-loop
 

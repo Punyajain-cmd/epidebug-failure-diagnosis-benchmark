@@ -16,9 +16,13 @@ when that score is at least ``CORRECT_THRESHOLD`` (0.5). Transition labels:
 Mistake detection treats "initial answer wrong" as the gold mistake and
 "any round flagged a mistake" as the prediction.
 
-Held-out splits and private sets (NC26, adv_v2) are scored when you ask for
-them, but :func:`export_trajectories` never writes them. Trajectories do not
-include ground-truth text.
+Held-out splits and private sets are scored when you ask for them, but
+:func:`export_trajectories` writes only the public ``core`` and ``development``
+splits, and refuses every other split. Named private sets (NC26, adv_v1/v2/v3,
+adv_dev_v4/v5, para_probe_v1, adv_ext_v1, rfd_private, test_private) are refused
+even if someone labels them ``core``. Trajectories do not include ground-truth
+text. Gold-derived transition labels stay in ``metadata`` and are not copied
+into the critique or the corrected completion.
 """
 
 from __future__ import annotations
@@ -31,7 +35,22 @@ from epidebug.schema import Diagnosis, DraftSnapshot, ModelResponse, TestCase
 from epidebug.scoring import EpiDebugScorer
 
 CORRECT_THRESHOLD = 0.5
-DENY_MARKERS = ("nc26", "adv_v2", "held_out", "held-out", "do_not_train")
+ALLOWED_EXPORT_SPLITS = frozenset({"core", "development"})
+DENY_MARKERS = (
+    "nc26",
+    "adv_v1",
+    "adv_v2",
+    "adv_v3",
+    "adv_dev_v4",
+    "adv_dev_v5",
+    "para_probe_v1",
+    "adv_ext_v1",
+    "rfd_private",
+    "test_private",
+    "held_out",
+    "held-out",
+    "do_not_train",
+)
 _STOP = {
     "the", "a", "an", "is", "was", "were", "are", "in", "on", "at", "to", "for",
     "of", "and", "or", "but", "it", "its", "this", "that", "with", "from", "by",
@@ -55,8 +74,12 @@ def _identity(case: Any) -> str:
 
 
 def training_export_allowed(case: Any) -> bool:
-    """False for held-out splits and named private sets such as NC26 / adv_v2."""
-    if _split_value(case) == "held_out":
+    """Allow only public core/development rows that match no private-set marker.
+
+    Unknown splits are refused. A deny-list marker on the id, tags, source, or
+    eval_set refuses the row even when the split name is public.
+    """
+    if _split_value(case).lower() not in ALLOWED_EXPORT_SPLITS:
         return False
     ident = _identity(case)
     return not any(marker in ident for marker in DENY_MARKERS)
@@ -236,20 +259,25 @@ def summarize_selfcorr(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def trajectory_row(row: dict[str, Any], trace_mistakes: list[dict] | None = None, rationale: str = "") -> dict[str, Any]:
-    """Training row: initial mistake, critique, corrected reasoning. No gold text."""
+    """Training row: initial mistake, critique, corrected reasoning.
+
+    ``metadata.transition`` is a scorer field. It is not part of the critique
+    or the corrected completion, so a later SFT formatter can drop metadata
+    without leaving a gold label in the prompt or the target.
+    """
+    critique = {
+        "stop_reason": row.get("stop_reason"),
+        "mistakes": trace_mistakes or [],
+        "rationale": rationale,
+        "rounds": row.get("rounds") or [],
+    }
     return {
         "case_id": row.get("case_id"),
         "split": row.get("split"),
         "initial": row.get("initial"),
-        "critique": {
-            "stop_reason": row.get("stop_reason"),
-            "transition": row.get("transition"),
-            "mistakes": trace_mistakes or [],
-            "rationale": rationale,
-            "rounds": row.get("rounds") or [],
-        },
+        "critique": critique,
         "corrected": row.get("final"),
-        "transition": row.get("transition"),
+        "metadata": {"transition": row.get("transition")},
     }
 
 

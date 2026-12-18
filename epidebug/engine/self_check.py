@@ -77,7 +77,19 @@ SEVERITY = {
 
 FLIP_DEFECTS = {DEFECT_DIRECT, DEFECT_IGNORED, DEFECT_BETTER, DEFECT_REJECTED, DEFECT_MISSING}
 
-_CASE_ID_RE = re.compile(r"\b(?:RF|IN|PL|FH|NC)-\d{2,4}\b", re.I)
+# Longer prefixes first so SC1P- is not consumed as SC1- and NC26- is not NC-.
+_CASE_ID_RE = re.compile(
+    r"\b(?:SC1P|SC1|NC26|EV|RF|IN|PL|FH|NC)-\d{2,4}\b",
+    re.I,
+)
+_GENERIC_TOKENS = {
+    "pump", "wear", "tool", "heat", "line", "test", "data", "note", "part",
+    "error", "fail", "failed", "system", "process", "cause", "issue", "problem",
+    "result", "value", "unit", "time", "step", "case", "item", "type", "mode",
+    "high", "low", "true", "false", "none", "span", "evidence", "draft", "record",
+    "sample", "above", "below", "limit", "range", "expected", "within", "spec",
+    "drawing", "surface", "observed", "cues", "housing", "shift", "night",
+}
 _RANGE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:-|–|to|through)\s*(\d+(?:\.\d+)?)", re.I)
 _NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 _CLEAR = ("within spec", "within range", "in spec", "inside the expected")
@@ -242,7 +254,10 @@ def _same_claim(a: str, b: str) -> bool:
     ta, tb = set(na.split()), set(nb.split())
     if not ta or not tb:
         return False
-    return len(ta & tb) / len(ta | tb) >= 0.8
+    if len(ta & tb) / len(ta | tb) >= 0.8:
+        return True
+    smaller, larger = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
+    return len(smaller) >= 4 and len(smaller & larger) / len(smaller) >= 0.85
 
 
 def _alignment(keywords: list[str], negatives: list[str], text: str) -> float:
@@ -342,24 +357,69 @@ def _supporting_spans(statement: str, keywords: list[str], spans: list[Span]) ->
     return hits
 
 
-def _leader_rejected(diagnosis: Diagnosis, rejected: dict[str, str]) -> bool:
-    lead = _leader(diagnosis)
-    if lead is None:
-        return False
-    if lead.id in rejected or lead.status == "rejected":
+def _rejected_statements(
+    diagnosis: Diagnosis,
+    rejected: dict[str, str],
+    carried: list[str] | None = None,
+) -> list[str]:
+    """Statements the researcher (or a prior round) already ruled out.
+
+    The session map is id -> reason, so the wording lives on the draft. Pattern
+    text is included when its id was rejected, even if that hypothesis object
+    was dropped and a later reviser minted a fresh id.
+    """
+    found: list[str] = []
+    for text in list(carried or []):
+        if text and text not in found:
+            found.append(text)
+    ids = set(rejected)
+    for hyp in diagnosis.hypotheses:
+        if hyp.status == "rejected" or hyp.id in ids:
+            ids.add(hyp.id)
+            if hyp.statement and hyp.statement not in found:
+                found.append(hyp.statement)
+    for pattern in FAILURE_PATTERNS:
+        statement = str(pattern.get("statement") or "")
+        if pattern["id"] in ids and statement and statement not in found:
+            found.append(statement)
+    return found
+
+
+def _claim_rejected(
+    cause: str,
+    hyp_id: str,
+    rejected: dict[str, str],
+    statements: list[str],
+) -> bool:
+    if hyp_id and hyp_id in rejected:
         return True
-    for hyp in diagnosis.hypotheses:
-        if hyp.id in rejected or hyp.status == "rejected":
-            if hyp.id == lead.id or _same_claim(hyp.statement, lead.statement or diagnosis.leading_cause):
-                return True
-    cause = diagnosis.leading_cause or ""
-    for hyp in diagnosis.hypotheses:
-        if (hyp.id in rejected or hyp.status == "rejected") and _same_claim(hyp.statement, cause):
-            return True
-    return False
+    text = cause or ""
+    return any(_same_claim(text, prior) for prior in statements if prior)
+
+
+def _leader_rejected(
+    diagnosis: Diagnosis,
+    rejected: dict[str, str],
+    statements: list[str] | None = None,
+) -> bool:
+    lead = _leader(diagnosis)
+    carried = _rejected_statements(diagnosis, rejected, statements)
+    if lead is not None and (lead.id in rejected or lead.status == "rejected"):
+        return True
+    if lead is not None and _claim_rejected(lead.statement, lead.id, rejected, carried):
+        return True
+    return _claim_rejected(diagnosis.leading_cause or "", lead.id if lead else "", rejected, carried)
+
+
+def _distinctive(text: str) -> set[str]:
+    return {t for t in _tokens(text) if len(t) >= 5 and t not in _GENERIC_TOKENS}
 
 
 def _cites_span(diagnosis: Diagnosis, spans: list[Span]) -> bool:
+    """True when the draft quotes a span or shares two distinctive tokens with it.
+
+    One generic word such as "pump" is not a citation.
+    """
     if not spans:
         return False
     chunks = [diagnosis.leading_cause]
@@ -369,14 +429,11 @@ def _cites_span(diagnosis: Diagnosis, spans: list[Span]) -> bool:
         chunks.extend(item.statement for item in lead.supporting_evidence)
     blob = "\n".join(chunks).lower()
     for span in spans:
-        tokens = _tokens(span.text)
-        if not tokens:
-            continue
-        if sum(1 for t in tokens[:8] if t in blob) >= 1 and any(t in blob for t in tokens[:6]):
-            # A single shared stop-filtered token is enough when the span is quoted,
-            # but require the token to be at least 4 characters to avoid "bore".
-            if any(len(t) >= 4 and t in blob for t in tokens):
-                return True
+        excerpt = " ".join(span.text.lower().split())
+        if len(excerpt) >= 24 and excerpt[:24] in blob:
+            return True
+        if len(_distinctive(span.text) & _distinctive(blob)) >= 2:
+            return True
     return False
 
 
@@ -393,7 +450,7 @@ def deterministic_verdict(
     confidence = float(diagnosis.uncertainty.confidence or 0.0)
     if confidence < 0 or confidence > 1:
         findings.append(DEFECT_SCHEMA)
-    if _leader_rejected(diagnosis, rejected):
+    if _leader_rejected(diagnosis, rejected, None):
         findings.append(DEFECT_REJECTED)
     conflicts = _contradicting_spans(diagnosis.leading_cause, spans)
     if conflicts:
@@ -437,10 +494,9 @@ def _best_alternative(
     evidence_text: str,
     rejected: dict[str, str],
     diagnosis: Diagnosis,
+    statements: list[str] | None = None,
 ) -> tuple[dict[str, Any] | None, float, float]:
-    rejected_statements = [
-        h.statement for h in diagnosis.hypotheses if h.id in rejected or h.status == "rejected"
-    ]
+    rejected_statements = _rejected_statements(diagnosis, rejected, statements)
     current = _statement_alignment(statement, evidence_text)
     best: dict[str, Any] | None = None
     best_score = -1.0
@@ -472,9 +528,15 @@ def _diagnosis_from_pattern(
     pattern: dict[str, Any],
     spans: list[Span],
     confidence: float,
+    rejected: dict[str, str] | None = None,
+    statements: list[str] | None = None,
 ) -> Diagnosis | None:
     support = _pattern_support_spans(pattern, spans)
     if not support:
+        return None
+    rejected = rejected or {}
+    carried = _rejected_statements(diagnosis, rejected, statements)
+    if pattern["id"] in rejected or _claim_rejected(str(pattern.get("statement") or ""), str(pattern["id"]), rejected, carried):
         return None
     hyp = Hypothesis(
         id=str(pattern["id"])[:64],
@@ -491,7 +553,7 @@ def _diagnosis_from_pattern(
         causal_chain=[_store(step, 240) for step in list(pattern.get("causal_chain") or [])[:6]],
         status="active",
     )
-    return _install_leader(diagnosis, hyp, confidence, pattern)
+    return _install_leader(diagnosis, hyp, confidence, pattern, rejected, carried)
 
 
 def _install_leader(
@@ -499,18 +561,29 @@ def _install_leader(
     hyp: Hypothesis,
     confidence: float,
     pattern: dict[str, Any] | None,
+    rejected: dict[str, str] | None = None,
+    statements: list[str] | None = None,
 ) -> Diagnosis:
     updated = diagnosis.model_copy(deep=True)
+    rejected = rejected or {}
+    carried = _rejected_statements(diagnosis, rejected, statements)
     kept: list[Hypothesis] = []
     rejected_hyps: list[Hypothesis] = []
     for existing in updated.hypotheses:
+        banned = existing.status == "rejected" or existing.id in rejected or _claim_rejected(
+            existing.statement, existing.id, rejected, carried,
+        )
+        if banned:
+            clone = existing.model_copy(deep=True)
+            clone.status = "rejected"
+            clone.score = 0.0
+            clone.posterior = 0.0
+            rejected_hyps.append(clone)
+            continue
         if existing.id == hyp.id or _same_claim(existing.statement, hyp.statement):
             continue
-        if existing.status == "rejected":
-            rejected_hyps.append(existing)
-        else:
-            existing.score = round(min(existing.score, 0.35), 4)
-            kept.append(existing)
+        existing.score = round(min(existing.score, 0.35), 4)
+        kept.append(existing)
     updated.hypotheses = [hyp] + kept[:4] + rejected_hyps
     updated.leading_cause = hyp.statement
     updated.leading_causal_chain = list(hyp.causal_chain)
@@ -559,20 +632,30 @@ def deterministic_revise(
     spans: list[Span],
     evidence_text: str,
     rejected: dict[str, str],
+    statements: list[str] | None = None,
 ) -> Diagnosis | None:
     codes = set(verdict.finding_codes or [verdict.defect_code])
-    if DEFECT_REJECTED in codes or _leader_rejected(diagnosis, rejected):
-        alt, alt_score, _cur = _best_alternative(diagnosis.leading_cause, evidence_text, rejected, diagnosis)
+    carried = _rejected_statements(diagnosis, rejected, statements)
+    if DEFECT_REJECTED in codes or _leader_rejected(diagnosis, rejected, carried):
+        alt, alt_score, _cur = _best_alternative(
+            diagnosis.leading_cause, evidence_text, rejected, diagnosis, carried,
+        )
         if alt and alt_score >= _MIN_ALT:
-            built = _diagnosis_from_pattern(diagnosis, alt, spans, min(0.7, 0.35 + alt_score))
-            if built and not _leader_rejected(built, rejected):
+            built = _diagnosis_from_pattern(
+                diagnosis, alt, spans, min(0.7, 0.35 + alt_score), rejected, carried,
+            )
+            if built and not _leader_rejected(built, rejected, carried):
                 return built
         return None
     if codes & {DEFECT_DIRECT, DEFECT_BETTER, DEFECT_IGNORED}:
-        alt, alt_score, cur = _best_alternative(diagnosis.leading_cause, evidence_text, rejected, diagnosis)
+        alt, alt_score, cur = _best_alternative(
+            diagnosis.leading_cause, evidence_text, rejected, diagnosis, carried,
+        )
         if alt and alt_score >= cur + _MARGIN and alt_score >= _MIN_ALT:
-            built = _diagnosis_from_pattern(diagnosis, alt, spans, min(0.72, 0.35 + alt_score))
-            if built and not _leader_rejected(built, rejected):
+            built = _diagnosis_from_pattern(
+                diagnosis, alt, spans, min(0.72, 0.35 + alt_score), rejected, carried,
+            )
+            if built and not _leader_rejected(built, rejected, carried):
                 return built
         if DEFECT_OVER in codes or float(diagnosis.uncertainty.confidence or 0) >= 0.85:
             return _lower_confidence(diagnosis)
@@ -580,20 +663,29 @@ def deterministic_revise(
     if DEFECT_OVER in codes:
         return _lower_confidence(diagnosis)
     if DEFECT_LEAP in codes or DEFECT_MISSING in codes:
-        alt, alt_score, cur = _best_alternative(diagnosis.leading_cause, evidence_text, rejected, diagnosis)
+        alt, alt_score, cur = _best_alternative(
+            diagnosis.leading_cause, evidence_text, rejected, diagnosis, carried,
+        )
         if alt and alt_score >= cur + _MARGIN and alt_score >= _MIN_ALT:
-            built = _diagnosis_from_pattern(diagnosis, alt, spans, min(0.66, 0.3 + alt_score))
-            if built and not _leader_rejected(built, rejected):
+            built = _diagnosis_from_pattern(
+                diagnosis, alt, spans, min(0.66, 0.3 + alt_score), rejected, carried,
+            )
+            if built and not _leader_rejected(built, rejected, carried):
                 return built
     return None
 
 
-def _revision_ok(revised: Diagnosis | None, rejected: dict[str, str], spans: list[Span]) -> bool:
+def _revision_ok(
+    revised: Diagnosis | None,
+    rejected: dict[str, str],
+    spans: list[Span],
+    statements: list[str] | None = None,
+) -> bool:
     if revised is None:
         return False
     if not (revised.leading_cause or "").strip():
         return False
-    if _leader_rejected(revised, rejected):
+    if _leader_rejected(revised, rejected, statements):
         return False
     conf = float(revised.uncertainty.confidence or 0.0)
     if conf < 0 or conf > 1:
@@ -715,7 +807,9 @@ def _llm_agrees(verdict: Verdict, diagnosis: Diagnosis, spans: list[Span], evide
             _contradicting_spans(diagnosis.leading_cause, chosen)
         )
     if verdict.defect_code == DEFECT_BETTER:
-        alt, alt_score, cur = _best_alternative(diagnosis.leading_cause, evidence_text, rejected, diagnosis)
+        alt, alt_score, cur = _best_alternative(
+            diagnosis.leading_cause, evidence_text, rejected, diagnosis, None,
+        )
         return bool(alt and alt_score >= cur + _MARGIN and alt_score >= _MIN_ALT)
     if verdict.defect_code == DEFECT_LEAP:
         return _statement_alignment(diagnosis.leading_cause, evidence_text) < 0.08
@@ -724,7 +818,13 @@ def _llm_agrees(verdict: Verdict, diagnosis: Diagnosis, spans: list[Span], evide
     return False
 
 
-def _clamp_llm_diagnosis(data: dict, template: Diagnosis, spans: list[Span]) -> Diagnosis | None:
+def _clamp_llm_diagnosis(
+    data: dict,
+    template: Diagnosis,
+    spans: list[Span],
+    rejected: dict[str, str] | None = None,
+    statements: list[str] | None = None,
+) -> Diagnosis | None:
     raw_hyps = data.get("hypotheses")
     if not isinstance(raw_hyps, list):
         return None
@@ -770,22 +870,50 @@ def _clamp_llm_diagnosis(data: dict, template: Diagnosis, spans: list[Span]) -> 
     confidence = max(0.0, min(0.9, confidence))
     intervention = data.get("intervention") if isinstance(data.get("intervention"), dict) else {}
     description = intervention.get("description") if isinstance(intervention, dict) else ""
+    rejected = rejected or {}
+    carried = _rejected_statements(template, rejected, statements)
+    lead_id = hyps[0].id
+    if _claim_rejected(cause, lead_id, rejected, carried) or _claim_rejected(hyps[0].statement, lead_id, rejected, carried):
+        return None
+    kept: list[Hypothesis] = []
+    for hyp in hyps:
+        if _claim_rejected(hyp.statement, hyp.id, rejected, carried):
+            hyp.status = "rejected"
+            hyp.score = 0.0
+            continue
+        kept.append(hyp)
+    if not kept:
+        return None
+    carried_hyps: list[Hypothesis] = []
+    seen_ids = {hyp.id for hyp in kept}
+    for old in template.hypotheses:
+        if old.id in seen_ids:
+            continue
+        if old.status == "rejected" or old.id in rejected or _claim_rejected(old.statement, old.id, rejected, carried):
+            clone = old.model_copy(deep=True)
+            clone.status = "rejected"
+            clone.score = 0.0
+            clone.posterior = 0.0
+            carried_hyps.append(clone)
+            seen_ids.add(clone.id)
     updated = template.model_copy(deep=True)
-    updated.hypotheses = hyps
-    updated.leading_cause = cause
-    updated.leading_causal_chain = list(hyps[0].causal_chain)
+    updated.hypotheses = kept + carried_hyps
+    updated.leading_cause = kept[0].statement if _claim_rejected(cause, kept[0].id, rejected, carried) else cause
+    updated.leading_causal_chain = list(kept[0].causal_chain)
     updated.recommended_intervention = InterventionPlan(
         description=_store(description or "Run a discriminating follow-up.", 800),
-        target_hypothesis_id=hyps[0].id,
+        target_hypothesis_id=kept[0].id,
         predicted_if_true=_store(intervention.get("predicted_if_true") or "", 400) if isinstance(intervention, dict) else "",
         predicted_if_false=_store(intervention.get("predicted_if_false") or "", 400) if isinstance(intervention, dict) else "",
     )
     updated.uncertainty = UncertaintyReport(
         confidence=round(confidence, 3),
-        competing_count=len(hyps),
+        competing_count=len(kept),
         note="Self-check re-ranked this draft. The score is an uncalibrated ranking, not a probability.",
         missing_information=list(template.uncertainty.missing_information)[:6],
     )
+    if _leader_rejected(updated, rejected, carried):
+        return None
     if spans and not _cites_span(updated, spans):
         return None
     return updated
@@ -871,6 +999,7 @@ def run_self_correction(
     rejected = dict(rejected or {})
     rounds_cap = limits.clamp_self_correction_rounds(max_rounds)
     current = diagnosis.model_copy(deep=True)
+    carried_statements = _rejected_statements(current, rejected)
     if rounds_cap <= 0:
         return current
     clock = now or time.monotonic
@@ -922,6 +1051,14 @@ def run_self_correction(
                 raw = _llm_json(
                     llm, prompt, system, max_tokens=limits.VERIFIER_MAX_TOKENS, timeout=timeout,
                 )
+                if clock() >= deadline:
+                    rounds.append(_round(
+                        index, current, det,
+                        changed=False, wall_ms=(clock() - started) * 1000, parse_ok=isinstance(raw, dict),
+                    ))
+                    stop = "timeout"
+                    mode = "llm"
+                    break
                 parsed = _parse_verifier(raw, valid_ids)
                 if raw is None or parsed is None:
                     rounds.append(_round(
@@ -968,9 +1105,18 @@ def run_self_correction(
         if revise_fn is not None:
             revised = revise_fn(current, verdict, ctx)
         else:
-            anchored = deterministic_revise(current, verdict, spans, span_text, rejected)
+            anchored = deterministic_revise(
+                current, verdict, spans, span_text, rejected, carried_statements,
+            )
             llm_revised = None
             if use_llm and not budget_blocked:
+                if clock() >= deadline:
+                    rounds.append(_round(
+                        index, current, verdict,
+                        changed=False, wall_ms=(clock() - started) * 1000, parse_ok=parse_ok,
+                    ))
+                    stop = "timeout"
+                    break
                 if not llm_call_allowed():
                     budget_blocked = True
                 else:
@@ -987,15 +1133,29 @@ def run_self_correction(
                         max_tokens=limits.REVISER_MAX_TOKENS,
                         timeout=min(6.0, max(0.1, deadline - clock())),
                     )
+                    if clock() >= deadline:
+                        rounds.append(_round(
+                            index, current, verdict,
+                            changed=False, wall_ms=(clock() - started) * 1000, parse_ok=isinstance(raw, dict),
+                        ))
+                        stop = "timeout"
+                        break
                     if isinstance(raw, dict):
-                        llm_revised = _clamp_llm_diagnosis(raw, current, spans)
-            if llm_revised is not None and _revision_ok(llm_revised, rejected, spans) and _compatible(llm_revised, anchored):
+                        llm_revised = _clamp_llm_diagnosis(
+                            raw, current, spans, rejected, carried_statements,
+                        )
+            if (
+                llm_revised is not None
+                and _revision_ok(llm_revised, rejected, spans, carried_statements)
+                and _compatible(llm_revised, anchored)
+                and not _leader_rejected(llm_revised, rejected, carried_statements)
+            ):
                 revised = llm_revised
                 mode = "mixed"
             else:
                 revised = anchored
 
-        if not _revision_ok(revised, rejected, spans) or revised is None:
+        if not _revision_ok(revised, rejected, spans, carried_statements) or revised is None:
             rounds.append(_round(index, current, verdict, changed=False, wall_ms=(clock() - started) * 1000, parse_ok=parse_ok))
             stop = "rejected_revision" if not budget_blocked else "budget"
             break

@@ -436,7 +436,11 @@ class EpistemicDebuggingEngine:
         logger = TrajectoryLogger(case_id=case_id or "FREEFORM")
         llm_diagnosis = None
         if self.prefer_llm and self.llm.available:
-            llm_diagnosis = self._diagnose_with_llm(blob, title, domain, evidence)
+            try:
+                llm_diagnosis = self._diagnose_with_llm(blob, title, domain, evidence)
+            except Exception as exc:
+                _log.warning("diagnosis completion failed: %s", type(exc).__name__)
+                llm_diagnosis = None
             logger.log_call("llm_complete_json", {"title": title})
         if llm_diagnosis is not None:
             diagnosis = llm_diagnosis
@@ -456,13 +460,23 @@ class EpistemicDebuggingEngine:
                 hyp.score = 0.0
 
         active = [h for h in diagnosis.hypotheses if h.status == "active"]
+        rejected_hyps = [h for h in diagnosis.hypotheses if h.status == "rejected"]
         if not active:
-            active = diagnosis.hypotheses
+            # A rejected cause is not put back in front just because nothing else scored.
+            active = [Hypothesis(
+                id="underdetermined",
+                statement="The failure is underdetermined once rejected causes are set aside.",
+                score=0.2,
+                missing_information=["a measurement that discriminates the remaining causes"],
+                causal_chain=[
+                    "The previously leading cause was rejected",
+                    "The remaining evidence does not isolate a replacement",
+                ],
+            )]
         posts = _softmax([max(h.score, 0.05) for h in active])
         for hyp, post in zip(active, posts):
             hyp.posterior = round(post, 4)
         active.sort(key=lambda h: h.posterior, reverse=True)
-        rejected_hyps = [h for h in diagnosis.hypotheses if h.status == "rejected"]
         diagnosis.hypotheses = active + rejected_hyps
 
         leading = active[0] if active else None
