@@ -81,6 +81,46 @@ DISCLAIMER = (
 )
 
 
+def _self_check_view(diagnosis: Diagnosis) -> dict[str, Any] | None:
+    trace = diagnosis.self_correction
+    if trace is None:
+        return None
+    return {
+        "occurred": trace.occurred,
+        "confirmed": trace.confirmed,
+        "stop_reason": trace.stop_reason,
+        "rounds_used": trace.rounds_used,
+        "max_rounds": trace.max_rounds,
+        "verifier_mode": trace.verifier_mode,
+        "initial_cause": trace.initial_draft.leading_cause,
+        "final_cause": trace.final_diagnosis.leading_cause,
+        "rationale": trace.revision_rationale,
+        "mistakes": [
+            {
+                "defect_code": item.defect_code,
+                "finding_codes": list(item.finding_codes),
+                "evidence_ids": list(item.evidence_ids),
+                "cited_evidence": list(item.cited_evidence),
+                "detail": item.detail,
+            }
+            for item in trace.mistakes
+        ],
+        "rounds": [item.model_dump(mode="json") for item in trace.rounds],
+        "disclaimer": DISCLAIMER,
+    }
+
+
+def _selfcorr_view(diagnosis: Diagnosis) -> dict[str, Any] | None:
+    """Eval-shaped trace. Transition labels are added by the eval utility."""
+    trace = diagnosis.self_correction
+    if trace is None:
+        return None
+    payload = trace.model_dump(mode="json")
+    payload["initial"] = payload.get("initial_draft")
+    payload["final"] = payload.get("final_diagnosis")
+    return payload
+
+
 def confidence_band(confidence: float) -> str:
     if confidence >= 0.7:
         return "higher"
@@ -164,6 +204,8 @@ def build_view(session: DiagnosisSession) -> dict[str, Any]:
         "history": list(session.history),
         "followups": [item.model_dump(mode="json") for item in session.followups],
         "rejected": dict(session.rejected),
+        "self_check": _self_check_view(diagnosis),
+        "selfcorr": _selfcorr_view(diagnosis),
         "messages": [item.model_dump(mode="json") for item in session.messages],
         "chat": {
             "turn_count": sum(1 for m in session.messages if m.role == "user"),

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Literal, Optional, Union
 
 import yaml
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, computed_field, model_validator
 
 
 # ---------------------------------------------------------------------------
@@ -773,6 +773,88 @@ class UncertaintyReport(BaseModel):
     missing_information: list[str] = Field(default_factory=list)
 
 
+class DraftSnapshot(BaseModel):
+    """One diagnosis draft inside a self-check trace.
+
+    ``root_cause`` mirrors ``leading_cause`` so eval rows can read either name.
+    """
+
+    hypothesis_id: str = ""
+    leading_cause: str = ""
+    causal_chain: list[str] = Field(default_factory=list)
+    intervention: str = ""
+    confidence: float = Field(0.0, ge=0, le=1)
+    supporting_evidence: list[str] = Field(default_factory=list)
+    contradictory_evidence: list[str] = Field(default_factory=list)
+
+    @computed_field
+    @property
+    def root_cause(self) -> str:
+        return self.leading_cause
+
+
+class SelfCorrectionRound(BaseModel):
+    """One verifier pass. Field names match the selfcorr eval contract."""
+
+    round_index: int = 0
+    confidence: float = Field(0.0, ge=0, le=1)
+    verifier_flag_mistake: bool = False
+    defect_code: str = "none"
+    finding_codes: list[str] = Field(default_factory=list)
+    cited_evidence: list[str] = Field(default_factory=list)
+    changed_diagnosis: bool = False
+    wall_ms: float = 0.0
+    parse_ok: bool = True
+
+
+class MistakeRecord(BaseModel):
+    """A concrete defect the self-check cited from the evidence."""
+
+    defect_code: str
+    finding_codes: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+    cited_evidence: list[str] = Field(default_factory=list)
+    detail: str = ""
+
+
+class SelfCorrectionTrace(BaseModel):
+    """Structured autonomous self-check record.
+
+    Existing diagnosis fields stay the final answer. This object adds the
+    initial draft, the mistakes, the rationale, and per-round eval fields.
+    Transition labels (RR / RW / WR / WW_*) are computed by the eval utility
+    from held labels; they are not filled here, because the verifier never
+    sees ground truth.
+    """
+
+    occurred: bool = False
+    confirmed: bool = False
+    rounds_used: int = 0
+    max_rounds: int = 1
+    stop_reason: str = "confirmed"
+    verifier_mode: str = "deterministic"
+    initial_draft: DraftSnapshot = Field(default_factory=DraftSnapshot)
+    mistakes: list[MistakeRecord] = Field(default_factory=list)
+    revision_rationale: str = ""
+    final_diagnosis: DraftSnapshot = Field(default_factory=DraftSnapshot)
+    rounds: list[SelfCorrectionRound] = Field(default_factory=list)
+
+    @computed_field
+    @property
+    def initial(self) -> DraftSnapshot:
+        return self.initial_draft
+
+    @computed_field
+    @property
+    def final(self) -> DraftSnapshot:
+        return self.final_diagnosis
+
+    @computed_field
+    @property
+    def stopped_reason(self) -> str:
+        return self.stop_reason
+
+
 class Diagnosis(BaseModel):
     """Full epistemic diagnosis produced by the engine."""
 
@@ -787,6 +869,7 @@ class Diagnosis(BaseModel):
     alternative_interventions: list[InterventionPlan] = Field(default_factory=list)
     researcher_notes: list[str] = Field(default_factory=list)
     engine_mode: str = "heuristic"
+    self_correction: Optional[SelfCorrectionTrace] = None
 
     def to_model_response(self, model_name: str = "epidebug-engine") -> ModelResponse:
         leading = next((h for h in self.hypotheses if h.status == "active"), None)

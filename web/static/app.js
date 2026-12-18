@@ -493,6 +493,7 @@ function pickView(data) {
     history: (v && v.history) || data.history || [],
     messages: (v && v.messages) || data.messages || [],
     chat: (v && v.chat) || {},
+    selfCheck: (v && v.self_check) || d.self_correction || null,
   };
 }
 
@@ -606,6 +607,55 @@ function renderGallery(view) {
   }).join("");
 }
 
+function renderSelfCheck(view) {
+  const card = $("selfCheckCard");
+  const details = $("selfCheckDetails");
+  const summary = $("selfCheckSummary");
+  const body = $("selfCheckBody");
+  const disclaimer = $("selfCheckDisclaimer");
+  if (!card || !summary || !body) return;
+  const trace = view.selfCheck;
+  if (!trace) {
+    card.hidden = true;
+    body.innerHTML = "";
+    return;
+  }
+  card.hidden = false;
+  const occurred = !!trace.occurred;
+  card.classList.toggle("is-corrected", occurred);
+  card.classList.toggle("is-confirmed", !!trace.confirmed && !occurred);
+  const code = (trace.mistakes && trace.mistakes[0] && trace.mistakes[0].defect_code) || trace.stop_reason || "checked";
+  summary.textContent = occurred
+    ? `Self-corrected · ${code.replaceAll("_", " ")}`
+    : "Self-check confirmed the diagnosis";
+  if (details) details.open = occurred;
+  const mistakes = trace.mistakes || [];
+  const mistakeHtml = mistakes.length
+    ? mistakes.map((item) => {
+      const cites = (item.cited_evidence || []).map((line) => `<li>${escapeHtml(line)}</li>`).join("");
+      return `<section class="self-check-mistake">
+        <h4>${escapeHtml((item.defect_code || "defect").replaceAll("_", " "))}</h4>
+        <p>${escapeHtml(item.detail || "")}</p>
+        ${cites ? `<ul>${cites}</ul>` : ""}
+      </section>`;
+    }).join("")
+    : "<p class='muted'>No contradiction with the evidence. The draft was left unchanged.</p>";
+  const initial = trace.initial_cause || (trace.initial_draft && trace.initial_draft.leading_cause) || "";
+  const finalCause = trace.final_cause || (trace.final_diagnosis && trace.final_diagnosis.leading_cause) || "";
+  body.innerHTML = `
+    <div class="self-check-grid">
+      <div><h4>Initial draft</h4><p>${escapeHtml(initial || "—")}</p></div>
+      <div><h4>Final diagnosis</h4><p>${escapeHtml(finalCause || "—")}</p></div>
+    </div>
+    ${mistakeHtml}
+    ${trace.rationale ? `<p class="self-check-why"><b>Why</b> ${escapeHtml(trace.rationale)}</p>` : ""}
+  `;
+  if (disclaimer) {
+    disclaimer.textContent = trace.disclaimer
+      || "Self-check confidence is an uncalibrated ranking, not a probability.";
+  }
+}
+
 function renderSession(data) {
   session = data;
   $("emptyState").hidden = true;
@@ -627,6 +677,7 @@ function renderSession(data) {
   $("entropyValue").textContent = view.entropy == null ? "—" : Number(view.entropy).toFixed(2);
   $("competingCount").textContent = String(view.competingCount);
   setGauge(view.confidence);
+  renderSelfCheck(view);
   renderGallery(view);
 
   $("anomalies").innerHTML = view.anomalies.length

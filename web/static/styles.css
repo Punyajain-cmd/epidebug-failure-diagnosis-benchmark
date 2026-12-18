@@ -1448,6 +1448,60 @@ ul, ol { margin: 0.3rem 0 0; padding-left: 1.1rem; }
   border-color: rgba(61, 155, 143, 0.32);
 }
 
+.self-check details {
+  border: 1px solid rgba(212, 120, 74, 0.38);
+  border-radius: 12px;
+  background: rgba(212, 120, 74, 0.08);
+  padding: 0.55rem 0.8rem 0.7rem;
+}
+
+.self-check summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ws-ink);
+}
+
+.self-check.is-corrected details {
+  border-color: rgba(224, 122, 114, 0.55);
+  background: rgba(224, 122, 114, 0.08);
+}
+
+.self-check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+}
+
+.self-check-grid h4,
+.self-check-mistake h4 {
+  margin: 0 0 0.2rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ws-muted);
+}
+
+.self-check-mistake {
+  margin-top: 0.45rem;
+}
+
+.self-check-why {
+  margin: 0.45rem 0 0;
+  font-size: 0.86rem;
+}
+
+.self-check-disclaimer {
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ws-muted);
+}
+
+@media (max-width: 720px) {
+  .self-check-grid { grid-template-columns: 1fr; }
+}
+
 #intervention {
   font-size: 1rem;
   margin-bottom: 0.3rem;

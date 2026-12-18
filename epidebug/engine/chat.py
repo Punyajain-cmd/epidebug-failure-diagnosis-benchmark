@@ -228,6 +228,11 @@ def diagnosis_snapshot(session: DiagnosisSession) -> str:
     missing = list(diagnosis.uncertainty.missing_information) if diagnosis.uncertainty else []
     if missing:
         lines.append("Still missing: " + "; ".join(missing[:4]))
+    trace = getattr(diagnosis, "self_correction", None)
+    if trace is not None and trace.occurred:
+        lines.append("Self-check revised this draft against the evidence.")
+    elif trace is not None and trace.confirmed:
+        lines.append("Self-check confirmed this draft.")
     return "\n".join(lines)
 
 

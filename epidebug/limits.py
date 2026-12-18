@@ -37,5 +37,51 @@ PROMPT_CHAT_TURN_CHARS = MAX_MESSAGE_CHARS
 PROMPT_EVIDENCE_TOTAL_CHARS = 8000
 PROMPT_CHAT_DUMP_CHARS = 6000
 
+# --- autonomous self-check (server-side, never client-overridable) -------
+# Live API default is one revision round. The hard cap is two. Callers,
+# request bodies, and EPIDEBUG_SELF_CORRECTION_ROUNDS cannot raise it.
+MAX_SELF_CORRECTION_ROUNDS = 2
+DEFAULT_SELF_CORRECTION_ROUNDS = 1
+SELF_CORRECTION_WALL_CLOCK_S = 12.0
+PROMPT_DRAFT_CHARS = 1200
+PROMPT_CRITIQUE_CHARS = 800
+VERIFIER_MAX_TOKENS = 256
+REVISER_MAX_TOKENS = 640
+LLM_HTTP_TIMEOUT_S = 15.0
+
 assert PROMPT_CHAT_TURN_CHARS <= MAX_MESSAGE_CHARS
 assert PROMPT_FIELD_CHARS <= MAX_BUNDLE_FIELD_CHARS
+assert DEFAULT_SELF_CORRECTION_ROUNDS <= MAX_SELF_CORRECTION_ROUNDS <= 2
+assert PROMPT_DRAFT_CHARS <= PROMPT_EVIDENCE_TOTAL_CHARS
+assert PROMPT_CRITIQUE_CHARS <= PROMPT_DRAFT_CHARS
+assert VERIFIER_MAX_TOKENS <= 400
+assert REVISER_MAX_TOKENS <= 800
+
+
+def clamp_self_correction_rounds(value: int | None = None) -> int:
+    """Return a round count in ``[0, MAX_SELF_CORRECTION_ROUNDS]``.
+
+    ``None`` reads ``EPIDEBUG_SELF_CORRECTION_ROUNDS`` (default 1). Values
+    above the hard cap are clamped down. This is the only knob; HTTP
+    clients cannot raise it.
+    """
+    import os
+
+    if value is None:
+        raw = (os.environ.get("EPIDEBUG_SELF_CORRECTION_ROUNDS") or "").strip()
+        if not raw:
+            value = DEFAULT_SELF_CORRECTION_ROUNDS
+        else:
+            try:
+                value = int(raw)
+            except ValueError:
+                value = DEFAULT_SELF_CORRECTION_ROUNDS
+    try:
+        rounds = int(value)
+    except (TypeError, ValueError):
+        rounds = DEFAULT_SELF_CORRECTION_ROUNDS
+    if rounds < 0:
+        return 0
+    if rounds > MAX_SELF_CORRECTION_ROUNDS:
+        return MAX_SELF_CORRECTION_ROUNDS
+    return rounds

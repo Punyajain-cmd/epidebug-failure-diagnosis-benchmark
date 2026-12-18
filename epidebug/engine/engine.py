@@ -10,6 +10,7 @@ information can be added, and follow-up outcomes can be fed back.
 
 from __future__ import annotations
 
+import logging
 import math
 import re
 from datetime import datetime, timezone
@@ -20,6 +21,7 @@ from epidebug.engine.anomalies import anomalies_from_case, anomalies_from_freefo
 from epidebug.engine.preprocess import prompt_from_artifacts
 from epidebug.engine.patterns import FAILURE_PATTERNS
 from epidebug.engine.session import DiagnosisSession, FollowUpRecord, SessionStore
+from epidebug.limits import clamp_self_correction_rounds
 from epidebug.llm import EngineLLM
 from epidebug.schema import (
     Diagnosis,
@@ -31,6 +33,8 @@ from epidebug.schema import (
     UncertaintyReport,
 )
 from epidebug.utils.trajectory import TrajectoryLogger
+
+_log = logging.getLogger("epidebug.engine")
 
 STOP = {
     "the", "a", "an", "is", "was", "were", "are", "in", "on", "at", "to", "for",
@@ -177,6 +181,31 @@ def _entropy(probs: list[float]) -> float:
     return -sum(p * math.log(p + 1e-12) for p in probs if p > 0)
 
 
+def _stat_lines(experiment: ExperimentInput) -> list[str]:
+    """Numeric cues already extracted onto artifacts. Does not re-parse files."""
+    lines: list[str] = []
+    for art in experiment.artifacts or []:
+        evidence = getattr(art, "evidence", None)
+        if evidence is None:
+            continue
+        for anomaly in list(evidence.anomalies or [])[:6]:
+            text = str(anomaly).strip()
+            if text:
+                lines.append(text[:240])
+        stats = evidence.stats or {}
+        bits = []
+        for key, value in list(stats.items())[:12]:
+            if isinstance(value, bool) or value is None:
+                continue
+            if isinstance(value, (int, float)):
+                bits.append(f"{key}={value}")
+            elif isinstance(value, str) and len(value) <= 80:
+                bits.append(f"{key}={value}")
+        if bits:
+            lines.append(f"{art.filename} stats: " + "; ".join(bits)[:400])
+    return lines
+
+
 def _snippet_hits(blob: str, keywords: list[str], limit: int = 3) -> list[str]:
     lines = [ln.strip() for ln in blob.splitlines() if ln.strip()]
     hits = []
@@ -199,11 +228,14 @@ class EpistemicDebuggingEngine:
         prefer_llm: bool = True,
         sessions: SessionStore | None = None,
         cases: dict[str, TestCase] | None = None,
+        max_self_correction_rounds: int | None = None,
     ):
         self.llm = llm or EngineLLM()
         self.prefer_llm = prefer_llm
         self.sessions = sessions or SessionStore()
         self._cases = cases
+        # None reads the env default (1) and never exceeds the hard cap of 2.
+        self.max_self_correction_rounds = clamp_self_correction_rounds(max_self_correction_rounds)
 
     def diagnose_case(
         self,
@@ -252,6 +284,7 @@ class EpistemicDebuggingEngine:
             case_id=None,
             domain=experiment.domain,
             rejected=rejected or {},
+            extra_lines=_stat_lines(experiment),
         )
 
     def open_session(
@@ -398,6 +431,7 @@ class EpistemicDebuggingEngine:
         domain: str | None,
         rejected: dict[str, str],
         evidence: str | None = None,
+        extra_lines: list[str] | None = None,
     ) -> Diagnosis:
         logger = TrajectoryLogger(case_id=case_id or "FREEFORM")
         llm_diagnosis = None
@@ -465,7 +499,34 @@ class EpistemicDebuggingEngine:
         diagnosis.researcher_notes = [
             f"Logged {len(logger.calls)} investigation step(s).",
         ]
-        return diagnosis
+        return self._apply_self_check(
+            diagnosis, blob=blob, rejected=rejected, extra_lines=extra_lines,
+        )
+
+    def _apply_self_check(
+        self,
+        diagnosis: Diagnosis,
+        *,
+        blob: str,
+        rejected: dict[str, str],
+        extra_lines: list[str] | None,
+    ) -> Diagnosis:
+        """Run the autonomous self-check. Fail closed to the draft on error."""
+        from epidebug.engine.self_check import run_self_correction
+
+        try:
+            return run_self_correction(
+                diagnosis,
+                evidence_text=blob,
+                rejected=rejected,
+                llm=self.llm,
+                prefer_llm=bool(self.prefer_llm and diagnosis.engine_mode == "llm"),
+                max_rounds=self.max_self_correction_rounds,
+                extra_lines=extra_lines,
+            )
+        except Exception as exc:
+            _log.warning("self-check failed closed: %s", type(exc).__name__)
+            return diagnosis
 
     def _diagnose_heuristic(
         self,

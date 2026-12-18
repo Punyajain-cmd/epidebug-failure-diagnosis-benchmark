@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Optional
 
@@ -28,6 +29,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from epidebug.engine import EpistemicDebuggingEngine
+from epidebug.engine.budget import push_budget, reset_budget
 from epidebug.engine.chat import replace_dump
 from epidebug.engine.ingest import ingest_bytes
 from epidebug.engine.present import EVIDENCE_SLOTS, VIEW_CONTRACT, session_payload
@@ -305,6 +307,26 @@ def create_app(
         if not daily_budget.allow():
             raise HTTPException(503, "Daily usage limit reached. Please try again tomorrow.")
 
+    @contextmanager
+    def llm_budget(request: Request):
+        """Charge every later verifier/reviser completion to this client.
+
+        The HTTP handler already consumed one hit. Internal rounds call
+        ``llm_call_allowed`` before each model request.
+        """
+        ip = client_ip(request)
+
+        def charge() -> bool:
+            if not llm_limiter.allow(ip):
+                return False
+            return daily_budget.allow()
+
+        token = push_budget(charge)
+        try:
+            yield
+        finally:
+            reset_budget(token)
+
     def limit_session_creation(request: Request) -> None:
         ip = client_ip(request)
         if not session_limiter.allow(ip):
@@ -554,18 +576,19 @@ def create_app(
     def diagnose(req: DiagnoseRequest, request: Request, response: Response):
         limit_session_creation(request)
         rate_limit(request)
-        if req.case_id:
-            case = case_index.get(req.case_id)
-            if case is None:
-                raise HTTPException(404, "Unknown case")
-            session = engine.open_session(case=case)
-        elif req.experiment:
-            if not req.experiment.has_content():
-                raise HTTPException(400, "Provide notes, files, or an unexpected outcome.")
-            session = engine.open_session(experiment=req.experiment)
-        else:
-            raise HTTPException(400, "Provide case_id or experiment")
-        return issue(session, response)
+        with llm_budget(request):
+            if req.case_id:
+                case = case_index.get(req.case_id)
+                if case is None:
+                    raise HTTPException(404, "Unknown case")
+                session = engine.open_session(case=case)
+            elif req.experiment:
+                if not req.experiment.has_content():
+                    raise HTTPException(400, "Provide notes, files, or an unexpected outcome.")
+                session = engine.open_session(experiment=req.experiment)
+            else:
+                raise HTTPException(400, "Provide case_id or experiment")
+            return issue(session, response)
 
     @app.post("/api/diagnose-bundle")
     async def diagnose_bundle(
@@ -605,12 +628,13 @@ def create_app(
         experiment = experiment_from_bundle(**fields, roles=roles, captions=captions, files=files)
         if not experiment.has_content():
             raise HTTPException(400, "Add a description, an unexpected outcome, or at least one file.")
-        if existing is not None:
-            session = replace_dump(engine, existing, experiment)
-            # Keep the caller's existing token: re-issuing would log out the owner's other tabs.
-            return dump_session(session)
-        session = engine.open_session(experiment=experiment)
-        return issue(session, response)
+        with llm_budget(request):
+            if existing is not None:
+                session = replace_dump(engine, existing, experiment)
+                # Keep the caller's existing token: re-issuing would log out the owner's other tabs.
+                return dump_session(session)
+            session = engine.open_session(experiment=experiment)
+            return issue(session, response)
 
     @app.get("/api/sessions")
     def list_sessions():
@@ -625,20 +649,22 @@ def create_app(
     def reject(session_id: str, req: RejectRequest, request: Request):
         require_session(request, session_id)
         rate_limit(request)
-        try:
-            session = engine.reject_hypothesis(
-                session_id, req.hypothesis_id[:64], clean_text(req.reason, sec.MAX_REASON_CHARS)
-            )
-        except KeyError as exc:
-            raise HTTPException(404, "Unknown session or hypothesis") from exc
-        return dump_session(session)
+        with llm_budget(request):
+            try:
+                session = engine.reject_hypothesis(
+                    session_id, req.hypothesis_id[:64], clean_text(req.reason, sec.MAX_REASON_CHARS)
+                )
+            except KeyError as exc:
+                raise HTTPException(404, "Unknown session or hypothesis") from exc
+            return dump_session(session)
 
     @app.post("/api/sessions/{session_id}/add-info")
     def add_info(session_id: str, req: InfoRequest, request: Request):
         require_session(request, session_id)
         rate_limit(request)
-        session = engine.add_information(session_id, clean_text(req.information, sec.MAX_INFO_CHARS))
-        return dump_session(session)
+        with llm_budget(request):
+            session = engine.add_information(session_id, clean_text(req.information, sec.MAX_INFO_CHARS))
+            return dump_session(session)
 
     @app.post("/api/sessions/{session_id}/artifacts")
     async def add_session_artifacts(
@@ -663,19 +689,21 @@ def create_app(
             role = role_list[i] if i < len(role_list) else None
             caption = caption_list[i] if i < len(caption_list) else ""
             artifacts.append(save_and_ingest(upload, role, caption))
-        session = engine.add_artifacts(session_id, artifacts)
-        return dump_session(session)
+        with llm_budget(request):
+            session = engine.add_artifacts(session_id, artifacts)
+            return dump_session(session)
 
     @app.post("/api/sessions/{session_id}/followup")
     def followup(session_id: str, req: FollowUpRequest, request: Request):
         require_session(request, session_id)
         rate_limit(request)
-        session = engine.record_followup(
-            session_id,
-            clean_text(req.intervention, sec.MAX_INFO_CHARS),
-            clean_text(req.outcome, sec.MAX_INFO_CHARS),
-        )
-        return dump_session(session)
+        with llm_budget(request):
+            session = engine.record_followup(
+                session_id,
+                clean_text(req.intervention, sec.MAX_INFO_CHARS),
+                clean_text(req.outcome, sec.MAX_INFO_CHARS),
+            )
+            return dump_session(session)
 
     def _chat_turn(session_id: str, req: ChatRequest, request: Request):
         message = clean_text(req.message, sec.MAX_MESSAGE_CHARS)
@@ -684,8 +712,9 @@ def create_app(
         session = require_session(request, session_id)
         check_turns(session)
         rate_limit(request)
-        session = engine.chat(session.session_id, message, force_diagnose=req.force_diagnose)
-        return dump_session(session)
+        with llm_budget(request):
+            session = engine.chat(session.session_id, message, force_diagnose=req.force_diagnose)
+            return dump_session(session)
 
     @app.post("/api/chat")
     def chat_create_or_continue(req: ChatRequest, request: Request, response: Response):
@@ -698,13 +727,14 @@ def create_app(
             raise HTTPException(400, "A first message is required to start a chat session.")
         limit_session_creation(request)
         rate_limit(request)
-        session = engine.open_chat_session(
-            message,
-            title=clean_text(req.title or "", sec.MAX_TITLE_CHARS),
-            domain=_normalize_domain((req.domain or "")[:80]),
-            force_diagnose=req.force_diagnose,
-        )
-        return issue(session, response)
+        with llm_budget(request):
+            session = engine.open_chat_session(
+                message,
+                title=clean_text(req.title or "", sec.MAX_TITLE_CHARS),
+                domain=_normalize_domain((req.domain or "")[:80]),
+                force_diagnose=req.force_diagnose,
+            )
+            return issue(session, response)
 
     @app.post("/api/sessions/{session_id}/chat")
     def chat_turn(session_id: str, req: ChatRequest, request: Request):

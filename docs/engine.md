@@ -7,7 +7,21 @@ The engine implements the workflow from the research plan:
 ## Modes
 
 - **Heuristic** (default, no API key): scores a domain pattern library against the presented text. It does **not** read ground truth. Chat still asks for missing dump slots.
-- **LLM** (if `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is set): asks a model for structured JSON with ranked hypotheses, evidence, and an intervention, and uses the same router for conversational turns. Falls back to heuristic if parsing fails. Default model: `EPIDEBUG_MODEL=gpt-4o-mini`.
+- **LLM** (if `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is set): asks a model for structured JSON with ranked hypotheses, evidence, and an intervention, and uses the same router for conversational turns. Falls back to heuristic if parsing fails. Default model: `EPIDEBUG_MODEL=gpt-4o-mini`. `OPENAI_BASE_URL` (or `EPIDEBUG_OPENAI_BASE_URL`) points that OpenAI client at a compatible server (vLLM, SGLang, llama.cpp). `https` URLs are allowed; `http` is only allowed on loopback. A rejected URL disables the OpenAI route instead of falling through to the public API.
+
+## Autonomous self-check
+
+Every diagnosis then runs a self-verification pass with no extra human step. The deterministic checker compares the draft to evidence spans, numeric range cues, and competing pattern priors. It flags a closed set of defects (direct contradiction, ignored disconfirming data, an unsupported leap, overconfidence under conflicting evidence, a better-supported alternative). A clean, well-supported draft is confirmed and left unchanged.
+
+If a defect is concrete, one revision round (two at most) re-ranks from the evidence. `EPIDEBUG_SELF_CORRECTION_ROUNDS` may lower the count; it cannot raise it past `MAX_SELF_CORRECTION_ROUNDS` (2). The loop also stops on a repeated `(hypothesis, defect)` pair, invalid verifier JSON, a weaker follow-on defect, a rejected revision, the wall-clock budget, or a denied LLM charge.
+
+An optional LLM verifier may only return `verified`, `defect_code`, and `evidence_ids`. It cannot name a replacement cause. Drafts, critiques, and evidence are untrusted on every round (fresh delimiter id, `clean()`). The prompt receives an opaque case reference, not `RF-001`-style ids, gold labels, difficulty, or domain. The trace on `diagnosis.self_correction` keeps the initial draft, the mistakes with cited spans, the rationale, the final draft, and per-round fields (`confidence`, `verifier_flag_mistake`, `defect_code`, `finding_codes`, `cited_evidence`, `changed_diagnosis`, `wall_ms`, `parse_ok`). Existing diagnosis fields stay the final answer.
+
+```bash
+python scripts/evaluate_engine.py --split core --trajectories results/selfcorr_train.jsonl
+```
+
+The JSON report adds `selfcorr_metrics` (`Acc_0`, `Acc_final`, `Net_Gain`, `Recovery_Rate`, `Regression_Rate`, mistake-detection precision/recall/F1/FAR, Brier and ECE before vs after) and per-case transition labels (`RR`, `RW`, `WR`, `WW_same`, `WW_diff`). The JSONL export drops held-out cases and private sets whose id, tags, or `eval_set` mention `nc26` or `adv_v2`. It does not write ground-truth text.
 
 ## Human-in-the-loop
 
