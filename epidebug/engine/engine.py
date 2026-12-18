@@ -469,8 +469,12 @@ class EpistemicDebuggingEngine:
         system = (
             "You are an epistemic debugging engine. Distinguish observations, "
             "inferences, competing hypotheses, supporting evidence, contradictory "
-            "evidence, and missing information. Do not collapse to a single story "
-            "if the evidence is incomplete. Return ONLY JSON."
+            "evidence, and missing information. Before you commit a leading cause, "
+            "compare it to the evidence. If the evidence already matches what would "
+            "falsify that cause, do not lead with it: put that story among the "
+            "competitors and lead with a cause the evidence still allows. "
+            "Do not collapse to a single story if the evidence is incomplete. "
+            "A lead is not settled. Return ONLY JSON."
         )
         prompt = f"""Diagnose this failed experiment.
 

@@ -372,6 +372,145 @@ def test_team_roles_are_separate_contexts():
     assert roles["proposer"].content != roles["skeptic"].content
 
 
+def test_heuristic_engine_prefers_thermal_growth_when_the_insert_is_new():
+    engine = EpistemicDebuggingEngine(prefer_llm=False)
+    experiment = ExperimentInput(
+        title="Finish bore",
+        domain="manufacturing",
+        unexpected_outcome="The bore came out oversize after the spindle warmed.",
+        materials=["New carbide insert"],
+        telemetry_notes=[
+            "Spindle temperature rose during the cut",
+            "Thermal growth moved the tool",
+            "Insert was new",
+        ],
+        setup_description="No warm-up dwell before the finish pass.",
+    )
+    session = engine.open_session(experiment=experiment)
+    lead = (session.diagnosis.leading_cause or "").lower()
+    assert "thermal" in lead
+    assert session.last_audit is not None
+    assert session.last_audit.settled is False
+
+
+def test_dump_already_matching_the_falsifier_retracts_without_a_person():
+    """The record itself is the disconfirming result. Nobody has to say so."""
+    claim = "The Grignard failed because the substrate was impure, not because the solvent was wet."
+    experiment = ExperimentInput(
+        title="Grignard quench",
+        unexpected_outcome="Conversion collapsed and hydrolysis byproducts appeared.",
+        materials=["THF lot opened last week"],
+        telemetry_notes=[
+            "Karl Fischer water is high",
+            "A dry solvent lot restores conversion",
+        ],
+    )
+    diagnosis = Diagnosis(
+        title="Grignard quench",
+        leading_cause=claim,
+        hypotheses=[
+            Hypothesis(
+                id="impure_substrate",
+                statement=claim,
+                score=0.7,
+                posterior=0.7,
+                supporting_evidence=[
+                    EvidenceItem(statement="Conversion collapsed and hydrolysis byproducts appeared"),
+                ],
+            ),
+            Hypothesis(
+                id="wet_solvent",
+                statement="Moisture-contaminated solvent quenched the Grignard.",
+                score=0.4,
+                posterior=0.3,
+                supporting_evidence=[
+                    EvidenceItem(statement="Karl Fischer water is high"),
+                ],
+            ),
+        ],
+        uncertainty=UncertaintyReport(confidence=0.7, competing_count=2),
+        recommended_intervention=InterventionPlan(
+            description="Karl Fischer the solvent and rerun on a dry lot.",
+            target_hypothesis_id="impure_substrate",
+            predicted_if_true="Karl Fischer water is below 20 ppm and a dry rerun still fails.",
+            predicted_if_false="Karl Fischer water is high and a dry solvent lot restores conversion.",
+        ),
+    )
+    session = _session(experiment, diagnosis, "already")
+    apply_standalone_audit(session)
+    caught = next(item for item in session.audit_trail if item.hypothesis_id == "impure_substrate")
+    assert any(finding.code == "already_falsified" for finding in caught.findings)
+    failed = next(h for h in session.diagnosis.hypotheses if h.id == "impure_substrate")
+    assert failed.status == "rejected"
+    assert failed.rejected_reason.startswith("rejected-by-self")
+    assert session.diagnosis.leading_cause != claim
+    assert session.followups == []
+
+
+def test_model_replacement_is_kept_only_when_the_dump_supports_it():
+    class Corrector:
+        available = True
+
+        def complete_json(self, prompt, system):
+            if "cannot_revise" in prompt or "correcting your own previous lead" in system:
+                return {
+                    "cannot_revise": False,
+                    "statement": "Moisture in the opened THF lot quenched the Grignard.",
+                    "causal_chain": ["Water protonated the reagent", "Conversion collapsed"],
+                    "supporting_evidence": ["Karl Fischer water is high"],
+                }
+            return {"cannot_object": True, "objection": ""}
+
+    claim = "The Grignard failed because the substrate was impure, not because the solvent was wet."
+    experiment = ExperimentInput(
+        title="Grignard quench",
+        unexpected_outcome="Conversion collapsed.",
+        telemetry_notes=["Karl Fischer water is high", "A dry solvent lot restores conversion"],
+    )
+    diagnosis = Diagnosis(
+        title="Grignard quench",
+        leading_cause=claim,
+        hypotheses=[
+            Hypothesis(id="impure_substrate", statement=claim, score=0.8, posterior=0.8),
+        ],
+        uncertainty=UncertaintyReport(confidence=0.8, competing_count=1),
+        recommended_intervention=InterventionPlan(
+            description="Karl Fischer the solvent.",
+            target_hypothesis_id="impure_substrate",
+            predicted_if_true="Karl Fischer water is below 20 ppm and a dry rerun still fails.",
+            predicted_if_false="Karl Fischer water is high and a dry solvent lot restores conversion.",
+        ),
+    )
+    session = _session(experiment, diagnosis, "model-fix")
+    apply_standalone_audit(session, llm=Corrector())
+    assert session.mistake_log[0].claim == claim
+    replacement = next(h for h in session.diagnosis.hypotheses if h.id == "self_correction")
+    assert replacement.status == "active"
+    assert "Karl Fischer" in replacement.supporting_evidence[0].statement
+    assert session.diagnosis.leading_cause == replacement.statement
+    assert session.last_audit.committed_claim == replacement.statement
+    assert session.last_audit.triggered is False
+    assert session.last_audit.settled is False
+    assert claim in session.last_audit.prior_retractions
+
+
+def test_model_replacement_is_dropped_when_it_invents_a_citation():
+    class Inventor:
+        available = True
+
+        def complete_json(self, prompt, system):
+            return {
+                "cannot_revise": False,
+                "statement": "A hidden catalyst poison at 900 ppm stopped the reaction.",
+                "supporting_evidence": ["ICP poison assay read 900 ppm"],
+            }
+
+    session = _session(_bad_experiment(), _bad_diagnosis(), "invented")
+    apply_standalone_audit(session, llm=Inventor())
+    assert all(h.id != "self_correction" for h in session.diagnosis.hypotheses)
+    assert session.diagnosis.leading_cause == THERMAL_CLAIM
+
+
 def test_followup_matching_the_falsifier_retracts_without_a_reviewer():
     session = _session(_good_experiment(), _good_diagnosis(), "falsifier")
     session.followups.append(

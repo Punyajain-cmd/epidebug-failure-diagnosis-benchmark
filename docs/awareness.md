@@ -26,6 +26,9 @@ The auditor looks for:
 - a lead that depends on a dump slot that is missing
 - a repeat of a claim already in the mistake log
 - a follow-up outcome that matches `predicted_if_false` for this lead and does not match `predicted_if_true`. The person reports the measurement. They do not have to say the model was wrong. The falsifier was written down when the claim was committed.
+- the dump already matching that same falsifier (`already_falsified`). No new measurement and no reviewer. The words that distinguish "false" from "true" have to be in the record, and the "true" prediction has to fit the record worse.
+
+If an API key is set, a failed check may ask the model for one replacement. That reply is kept only when it does not restate the rejected claim and at least one citation is in the dump. The replacement is then audited. It is not settled. Without a key, the next ranked hypothesis is checked instead.
 
 ## Team
 

@@ -26,7 +26,7 @@ from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field, model_validator
 
 from epidebug.engine.ingest import artifact_blob
-from epidebug.schema import Diagnosis, ExperimentInput, Hypothesis, InterventionPlan
+from epidebug.schema import Diagnosis, EvidenceItem, ExperimentInput, Hypothesis, InterventionPlan
 
 MECHANISM = "external_epistemic_loop"
 MECHANISM_NOTE = (
@@ -52,6 +52,13 @@ CLERK_INSTRUCTIONS = (
     "evidence item against the experiment dump only. Flag citations the dump "
     "does not support. Do not decide the root cause and do not use hidden "
     "benchmark labels."
+)
+CORRECTOR_INSTRUCTIONS = (
+    "You are correcting your own previous lead, in a separate step from the "
+    "diagnosis that produced it. The external check already rejected that claim. "
+    "You have no internal error signal. Propose one replacement that uses only "
+    "facts in the dump excerpt. Do not restate the rejected claim. If the dump "
+    "does not support a replacement, set cannot_revise true. Return JSON only."
 )
 AUDITOR_INSTRUCTIONS = (
     "You are an independent auditor in a separate role from the diagnoser. "
@@ -97,6 +104,7 @@ FindingCode = Literal[
     "unsupported_citation",
     "repeat_mistake",
     "falsifier_hit",
+    "already_falsified",
     "llm_objection",
 ]
 
@@ -256,7 +264,7 @@ def _apply_passes(session: Any, mode: Literal["standalone", "team"], llm: Any) -
             llm=llm,
         )
         report.pass_index = index
-        apply_correction(session, report)
+        apply_correction(session, report, llm=llm)
         trail.append(report)
         if not report.triggered:
             break
@@ -282,7 +290,7 @@ def _remember_audit(session: Any, *reports: AuditReport) -> None:
     session.audit_trail = (existing + list(reports))[-12:]
 
 
-def apply_correction(session: Any, audit: AuditReport) -> Any:
+def apply_correction(session: Any, audit: AuditReport, llm: Any = None) -> Any:
     """Record a failed claim and retract it, or leave a standing lead unsettled."""
     audit.settled = False
     audit.timestamp = audit.timestamp or _now()
@@ -323,6 +331,9 @@ def apply_correction(session: Any, audit: AuditReport) -> Any:
         )
 
     revised = _revise_ranking(diagnosis, audit, why)
+    model_lead = _install_model_correction(session, audit, llm)
+    if model_lead:
+        revised = model_lead
     audit.revised_lead = revised
     audit.correction_state = "corrected"
     audit.claim_standing = False
@@ -410,6 +421,10 @@ def _run(
     findings: list[AuditFinding] = []
 
     findings.extend(_falsifier_findings(session, diagnosis, lead, claim, mode))
+    if dump_available:
+        findings.extend(
+            _already_falsified_findings(diagnosis, lead, claim, dump, outcome, mode)
+        )
 
     if _repeats(mistake_log, claim, hid):
         findings.append(
@@ -754,6 +769,138 @@ def _falsifier_findings(
             source_role=role,
         )
     ]
+
+
+def _already_falsified_findings(
+    diagnosis: Diagnosis,
+    lead: Hypothesis | None,
+    claim: str,
+    dump: str,
+    outcome: str,
+    mode: str,
+) -> list[AuditFinding]:
+    """The dump already matches the falsifier written down with this claim.
+
+    No follow-up and no reviewer are required. The prediction for "true" must
+    fit the dump worse than the prediction for "false", and the words that
+    distinguish the falsifier must actually appear in the record.
+    """
+    plan = diagnosis.recommended_intervention
+    if plan is None:
+        return []
+    target = (plan.target_hypothesis_id or "").strip()
+    lead_id = lead.id if lead is not None else ""
+    if target and lead_id and target != lead_id:
+        return []
+    false_text = (plan.predicted_if_false or "").strip()
+    true_text = (plan.predicted_if_true or "").strip()
+    if len(false_text) < 12:
+        return []
+    if "revised lead" in false_text.lower():
+        return []
+    record = "\n".join(part for part in (dump, outcome) if part)
+    false_tokens = set(_content_tokens(false_text))
+    true_tokens = set(_content_tokens(true_text))
+    distinctive = false_tokens - true_tokens
+    if len(distinctive) < 2:
+        return []
+    record_tokens = set(_content_tokens(record))
+    hits = distinctive & record_tokens
+    if len(hits) < 2 or len(hits) / len(distinctive) < 0.5:
+        return []
+    false_score = _overlap(false_text, record)
+    true_score = _overlap(true_text, record) if true_text else 0.0
+    if false_score < 0.55 or false_score <= true_score + 0.12:
+        return []
+    role = "skeptic" if mode == "team" else "auditor"
+    shown = ", ".join(sorted(hits)[:6])
+    return [
+        AuditFinding(
+            code="already_falsified",
+            claim=claim,
+            why_it_fails=(
+                "The dump already matches the falsifier recorded with this claim, "
+                "without a new measurement or a reviewer. Distinctive falsifier "
+                f'terms in the record: {shown}. Falsifier: "{_cap(false_text, 180)}".'
+            ),
+            severity=0.9,
+            source_role=role,
+        )
+    ]
+
+
+def _install_model_correction(session: Any, audit: AuditReport, llm: Any) -> str:
+    """Ask the model for one dump-grounded replacement, then leave it to be re-checked.
+
+    A reply that restates the rejected claim, or cites text the dump does not
+    contain, is ignored. The heuristic ranking remains if the model cannot revise.
+    """
+    diagnosis: Diagnosis | None = getattr(session, "diagnosis", None)
+    if diagnosis is None or llm is None or not getattr(llm, "available", False):
+        return ""
+    dump = _dump_text(getattr(session, "experiment", None), session)
+    if not dump.strip():
+        return ""
+    data = _call_role(
+        llm,
+        CORRECTOR_INSTRUCTIONS,
+        {
+            "rejected_claim": audit.committed_claim,
+            "why_it_failed": _why_from(audit),
+            "dump_excerpt": dump[:4000],
+            "return_json": {
+                "cannot_revise": True,
+                "statement": "",
+                "causal_chain": [],
+                "supporting_evidence": [],
+            },
+        },
+    )
+    if not data or data.get("cannot_revise") is True:
+        return ""
+    statement = str(data.get("statement") or "").strip()
+    if len(statement) < 20 or _same_claim(statement, audit.committed_claim):
+        return ""
+    citations = [
+        str(item).strip()
+        for item in (data.get("supporting_evidence") or [])
+        if str(item).strip()
+    ]
+    supported = [text for text in citations if _citation_supported(text, dump)]
+    if not supported:
+        return ""
+    chain = [str(step).strip() for step in (data.get("causal_chain") or []) if str(step).strip()]
+    replacement = Hypothesis(
+        id="self_correction",
+        statement=statement,
+        score=0.45,
+        posterior=0.45,
+        status="active",
+        supporting_evidence=[EvidenceItem(statement=text) for text in supported[:4]],
+        causal_chain=chain[:6],
+    )
+    diagnosis.hypotheses = [h for h in diagnosis.hypotheses if h.id != replacement.id]
+    active = [h for h in diagnosis.hypotheses if h.status == "active"]
+    rejected = [h for h in diagnosis.hypotheses if h.status != "active"]
+    diagnosis.hypotheses = [replacement] + active + rejected
+    diagnosis.leading_cause = replacement.statement
+    diagnosis.leading_causal_chain = list(replacement.causal_chain)
+    if diagnosis.uncertainty is not None:
+        diagnosis.uncertainty.confidence = 0.45
+        diagnosis.uncertainty.competing_count = len(active) + 1
+        note = diagnosis.uncertainty.note or ""
+        diagnosis.uncertainty.note = _cap(
+            "Self-correction proposed a replacement from the dump. It is not settled. " + note,
+            500,
+        )
+    diagnosis.recommended_intervention = InterventionPlan(
+        description="Check the replacement against the dump before treating it as the lead.",
+        target_hypothesis_id=replacement.id,
+        predicted_if_true="A measurement matches the replacement and not the retracted claim.",
+        predicted_if_false="The revised lead is absent from the dump or contradicts it.",
+        diagnostic_power=0.4,
+    )
+    return replacement.statement
 
 
 def _chain_findings(

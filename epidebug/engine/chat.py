@@ -281,6 +281,11 @@ def heuristic_after_diagnosis(session: DiagnosisSession) -> str:
             "That check is not an internal error signal. "
             + nxt
         )
+    elif audit is not None and getattr(audit, "prior_retractions", None):
+        parts.append(
+            "The previous lead was withdrawn because the record already failed it. "
+            "The current lead was checked again. It is not settled."
+        )
     if diagnosis and diagnosis.leading_cause:
         parts.append(
             f"I ranked competing causes from the record you have ({mode} engine).\n\n"
