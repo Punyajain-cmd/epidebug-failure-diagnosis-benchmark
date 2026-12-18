@@ -183,6 +183,11 @@ class EpistemicDebuggingEngine:
         else:
             raise ValueError("Provide a test case or a free-form experiment.")
         session.history.append({"event": "opened", "leading": session.diagnosis.leading_cause})
+        self._audit_committed_lead(session)
+        if session.history:
+            session.history[-1]["leading"] = (
+                session.diagnosis.leading_cause if session.diagnosis else ""
+            )
         from epidebug.engine.chat import seed_diagnosis_turn
 
         seed_diagnosis_turn(session, event="opened")
@@ -298,11 +303,25 @@ class EpistemicDebuggingEngine:
                 rejected=session.rejected,
                 followups=session.followups,
             )
+        self._audit_committed_lead(session)
         if event:
             from epidebug.engine.chat import note_rediagnose
 
             note_rediagnose(session, event)
         return self.sessions.save(session)
+
+    def _audit_committed_lead(self, session: DiagnosisSession) -> None:
+        """External check after a lead is committed. No-op when nothing was committed."""
+        diagnosis = session.diagnosis
+        if diagnosis is None:
+            return
+        cause = (diagnosis.leading_cause or "").strip()
+        if not cause or cause.startswith("No standing lead"):
+            return
+        from epidebug.engine.awareness import apply_standalone_audit
+
+        llm = self.llm if self.prefer_llm and self.llm.available else None
+        apply_standalone_audit(session, llm=llm)
 
     def _diagnose_text(
         self,

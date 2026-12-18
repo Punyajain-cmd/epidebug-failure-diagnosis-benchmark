@@ -1,0 +1,494 @@
+"""External mistake-awareness loop.
+
+The bad fixture is a worn-insert story that the dump contradicts:
+the bore is oversize, the insert is new, and the cited 0.42 mm flank
+wear is not in the dump. The good fixture cites lines that are in the dump.
+"""
+
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+
+import pytest
+
+from epidebug.engine.awareness import (
+    apply_standalone_audit,
+    apply_team_audit,
+    run_team_audit,
+)
+from epidebug.engine.engine import EpistemicDebuggingEngine
+from epidebug.engine.session import DiagnosisSession, FollowUpRecord
+from epidebug.schema import (
+    Anomaly,
+    Diagnosis,
+    EvidenceItem,
+    ExperimentInput,
+    Hypothesis,
+    InterventionPlan,
+    UncertaintyReport,
+)
+
+
+WORN_CLAIM = "A worn carbide insert rubbed and left the bore undersize."
+THERMAL_CLAIM = "Spindle thermal growth left the bore oversize."
+WET_CLAIM = (
+    "Residual water in the opened electrolyte hydrolyzed the cell during "
+    "2C charge and the pack vented."
+)
+FAKE_CITATION = "Flank wear measured 0.42 mm on insert T7 after 400 parts"
+
+
+def _bad_experiment() -> ExperimentInput:
+    return ExperimentInput(
+        title="Bore check",
+        objective="Finish a 12.00 mm bore",
+        unexpected_outcome=(
+            "Bore measured 12.04 mm (oversize). The carbide insert was new."
+        ),
+        materials=["New carbide insert"],
+        telemetry_notes=[
+            "Insert flank wear 0.01 mm, within spec",
+            "No spindle overload alarm",
+        ],
+        setup_description="Fresh insert installed at the start of the lot.",
+    )
+
+
+def _bad_diagnosis() -> Diagnosis:
+    return Diagnosis(
+        title="Bore check",
+        leading_cause=WORN_CLAIM,
+        leading_causal_chain=[
+            "Insert flank wear reached 0.42 mm",
+            "Rubbing deflected the cutter",
+            "The bore came out undersize",
+        ],
+        hypotheses=[
+            Hypothesis(
+                id="tool_wear",
+                statement=WORN_CLAIM,
+                score=0.93,
+                posterior=0.91,
+                supporting_evidence=[EvidenceItem(statement=FAKE_CITATION)],
+                causal_chain=[
+                    "Insert flank wear reached 0.42 mm",
+                    "Rubbing deflected the cutter",
+                    "The bore came out undersize",
+                ],
+            ),
+            Hypothesis(
+                id="thermal_growth",
+                statement=THERMAL_CLAIM,
+                score=0.22,
+                posterior=0.09,
+                supporting_evidence=[
+                    EvidenceItem(statement="Bore measured 12.04 mm (oversize)"),
+                ],
+                causal_chain=[
+                    "Spindle warmed during the cut",
+                    "The bore came out oversize",
+                ],
+            ),
+        ],
+        uncertainty=UncertaintyReport(confidence=0.91, competing_count=2),
+        anomalies=[
+            Anomaly(
+                name="stated_failure",
+                description=(
+                    "Bore measured 12.04 mm (oversize). The carbide insert was new."
+                ),
+                severity=0.8,
+                source="objective",
+            )
+        ],
+        recommended_intervention=InterventionPlan(
+            description="Measure insert flank wear and compare the bore to 12.00 mm.",
+            target_hypothesis_id="tool_wear",
+            predicted_if_true="Flank wear is high and the bore is undersize.",
+            predicted_if_false="Flank wear is within spec and the bore is not undersize.",
+        ),
+    )
+
+
+def _good_experiment() -> ExperimentInput:
+    return ExperimentInput(
+        title="Pack vent",
+        objective="Charge a 6S2P pack at 2C without venting",
+        unexpected_outcome=(
+            "Cells vented and the pack temperature reached 94 C on a 2C charge."
+        ),
+        materials=["Opened LiPF6 electrolyte bottle"],
+        processing=["Cells filled in ambient air then crimped"],
+        telemetry_notes=[
+            "Pack temperature rose from 25 C to 94 C",
+            "Charger log: ERROR overheat pack_main",
+        ],
+        contextual_clues=["Electrolyte bottle had been opened the previous shift"],
+    )
+
+
+def _good_diagnosis() -> Diagnosis:
+    chain = [
+        "Opened electrolyte bottle admitted ambient moisture",
+        "Water in the electrolyte heated the cell during 2C charge",
+        "Cells vented and the pack temperature reached 94 C",
+    ]
+    return Diagnosis(
+        title="Pack vent",
+        leading_cause=WET_CLAIM,
+        leading_causal_chain=chain,
+        hypotheses=[
+            Hypothesis(
+                id="wet_electrolyte",
+                statement=WET_CLAIM,
+                score=0.62,
+                posterior=0.55,
+                supporting_evidence=[
+                    EvidenceItem(statement="Opened LiPF6 electrolyte bottle"),
+                    EvidenceItem(statement="Cells filled in ambient air then crimped"),
+                    EvidenceItem(statement="Pack temperature rose from 25 C to 94 C"),
+                ],
+                causal_chain=chain,
+            ),
+            Hypothesis(
+                id="charger_setpoint",
+                statement="The charger setpoint was above the cell limit.",
+                score=0.3,
+                posterior=0.3,
+                supporting_evidence=[
+                    EvidenceItem(statement="Charger log: ERROR overheat pack_main"),
+                ],
+                causal_chain=[
+                    "Charger allowed current past the cell limit",
+                    "Pack overheated",
+                ],
+            ),
+        ],
+        uncertainty=UncertaintyReport(
+            confidence=0.55,
+            competing_count=2,
+            missing_information=["Karl Fischer water titer"],
+        ),
+        anomalies=[
+            Anomaly(
+                name="stated_failure",
+                description=(
+                    "Cells vented and the pack temperature reached 94 C on a 2C charge."
+                ),
+                severity=0.8,
+                source="objective",
+            ),
+            Anomaly(
+                name="observation_1",
+                description="Pack temperature rose from 25 C to 94 C",
+                severity=0.65,
+                source="telemetry",
+            ),
+        ],
+        recommended_intervention=InterventionPlan(
+            description="Karl Fischer the electrolyte and rerun the 2C charge on a dry lot.",
+            target_hypothesis_id="wet_electrolyte",
+            predicted_if_true="Water is high and a dry lot does not vent.",
+            predicted_if_false="A dry electrolyte lot still vents at the same charge rate.",
+        ),
+    )
+
+
+def _session(experiment: ExperimentInput, diagnosis: Diagnosis, session_id: str) -> DiagnosisSession:
+    return DiagnosisSession(
+        session_id=session_id,
+        created_at="2026-01-01T00:00:00+00:00",
+        title=experiment.title,
+        experiment=experiment,
+        diagnosis=diagnosis,
+    )
+
+
+def test_contradicting_lead_is_corrected_and_kept_visible():
+    session = _session(_bad_experiment(), _bad_diagnosis(), "bad-bore")
+    apply_standalone_audit(session)
+
+    audit = next(item for item in session.audit_trail if item.committed_claim == WORN_CLAIM)
+    assert audit.mechanism == "external_epistemic_loop"
+    assert audit.external_check is True
+    assert audit.mode == "standalone"
+    assert audit.triggered is True
+    assert audit.settled is False
+    assert audit.correction_state == "corrected"
+    assert audit.confidence_before == pytest.approx(0.91)
+    assert "undersize" in audit.falsifier.lower() or "flank" in audit.falsifier.lower()
+    codes = {finding.code for finding in audit.findings}
+    assert "contradiction" in codes
+    assert "unsupported_citation" in codes
+    assert "chain_gap" in codes
+    assert any(role.role == "auditor" for role in audit.roles)
+
+    final = session.last_audit
+    assert final is not None
+    assert final.committed_claim == THERMAL_CLAIM
+    assert final.triggered is False
+    assert final.claim_standing is True
+    assert final.settled is False
+    assert final.passes_run == 2
+    assert WORN_CLAIM in final.prior_retractions
+    assert session.correction_state == "standing"
+    assert len(session.mistake_log) == 1
+    mistake = session.mistake_log[0]
+    assert mistake.claim == WORN_CLAIM
+    assert mistake.confidence_before == pytest.approx(0.91)
+    assert "0.42" in mistake.why_it_fails
+    assert "oversize" in mistake.why_it_fails
+    assert mistake.next_check
+
+    failed = next(h for h in session.diagnosis.hypotheses if h.id == "tool_wear")
+    assert failed.status == "rejected"
+    assert failed.rejected_reason.startswith("rejected-by-self")
+    assert "undersize" in failed.statement
+    assert session.rejected["tool_wear"].startswith("rejected-by-self")
+    assert session.diagnosis.leading_cause == THERMAL_CLAIM
+    assert "undersize" not in session.diagnosis.leading_cause
+
+
+def test_team_cannot_close_while_clerk_flags_a_fake_citation():
+    session = _session(_bad_experiment(), _bad_diagnosis(), "bad-team")
+    apply_team_audit(session)
+    audit = next(item for item in session.audit_trail if item.committed_claim == WORN_CLAIM)
+    assert audit.mode == "team"
+    assert audit.triggered is True
+    assert audit.team_closed is False
+    assert audit.settled is False
+    assert session.last_audit.committed_claim == THERMAL_CLAIM
+    assert session.last_audit.triggered is False
+    assert session.last_audit.team_closed is True
+    assert WORN_CLAIM in session.last_audit.prior_retractions
+    roles = {role.role: role for role in audit.roles}
+    assert set(roles) == {"proposer", "skeptic", "evidence_clerk"}
+    assert roles["skeptic"].instructions != roles["evidence_clerk"].instructions
+    assert "silence is not agreement" in roles["skeptic"].instructions.lower()
+    assert "no unresolved objection" not in roles["skeptic"].content.lower()
+    assert "unresolved objection" in roles["skeptic"].content.lower()
+    assert roles["evidence_clerk"].unsupported_citations
+    assert FAKE_CITATION[:40] in roles["evidence_clerk"].content
+    assert session.diagnosis.leading_cause == THERMAL_CLAIM
+    assert session.mistake_log[0].source == "team"
+
+
+def test_well_supported_lead_stands_with_explicit_skeptic():
+    session = _session(_good_experiment(), _good_diagnosis(), "good-pack")
+    before = session.diagnosis.leading_cause
+    apply_team_audit(session)
+    audit = session.last_audit
+    assert audit.triggered is False
+    assert audit.team_closed is True
+    assert audit.claim_standing is True
+    assert audit.settled is False
+    assert audit.dump_checked is True
+    assert "dry electrolyte" in audit.falsifier
+    assert session.mistake_log == []
+    assert session.diagnosis.leading_cause == before
+    assert session.correction_state == "standing"
+    skeptic = next(role for role in audit.roles if role.role == "skeptic")
+    clerk = next(role for role in audit.roles if role.role == "evidence_clerk")
+    assert "no unresolved objection" in skeptic.content.lower()
+    assert clerk.unsupported_citations == []
+    assert "no unsupported citation" in clerk.content.lower()
+
+
+def test_repeated_claim_is_not_logged_twice():
+    session = _session(_bad_experiment(), _bad_diagnosis(), "repeat")
+    apply_standalone_audit(session)
+    assert len(session.mistake_log) == 1
+    first = session.mistake_log[0].claim
+
+    revived = _bad_diagnosis()
+    revived.hypotheses[0].id = "tool_wear_again"
+    session.diagnosis = revived
+    apply_standalone_audit(session)
+
+    assert len(session.mistake_log) == 1
+    assert session.mistake_log[0].claim == first
+    repeat_pass = next(
+        item for item in session.audit_trail if any(f.code == "repeat_mistake" for f in item.findings)
+    )
+    assert repeat_pass.triggered is True
+    again = next(h for h in session.diagnosis.hypotheses if h.id == "tool_wear_again")
+    assert again.status == "rejected"
+    assert again.rejected_reason.startswith("rejected-by-self")
+    assert session.diagnosis.leading_cause != WORN_CLAIM
+    kept = next(h for h in session.diagnosis.hypotheses if h.id == "tool_wear")
+    assert kept.status == "rejected"
+
+
+def test_llm_cannot_veto_a_heuristic_attack():
+    class Quiet:
+        available = True
+
+        def complete_json(self, prompt, system):
+            return {"cannot_object": True, "objection": ""}
+
+    session = _session(_bad_experiment(), _bad_diagnosis(), "quiet-llm")
+    apply_standalone_audit(session, llm=Quiet())
+    assert any(item.triggered for item in session.audit_trail)
+    assert session.mistake_log
+    assert session.diagnosis.hypotheses[0].id != "tool_wear" or (
+        session.diagnosis.hypotheses[0].status == "rejected"
+    )
+    failed = next(h for h in session.diagnosis.hypotheses if h.id == "tool_wear")
+    assert failed.status == "rejected"
+
+
+def test_llm_objection_is_disagreement_not_a_vote():
+    class Attacker:
+        available = True
+
+        def complete_json(self, prompt, system):
+            return {
+                "cannot_object": False,
+                "objection": (
+                    "The chain never shows that residual water, rather than "
+                    "the charger limit, produced the vent."
+                ),
+            }
+
+    session = _session(_good_experiment(), _good_diagnosis(), "attacker")
+    apply_team_audit(session, llm=Attacker())
+    assert session.last_audit.triggered is True
+    assert session.last_audit.team_closed is False
+    assert any(f.code == "llm_objection" for f in session.last_audit.findings)
+    failed = next(h for h in session.diagnosis.hypotheses if h.id == "wet_electrolyte")
+    assert failed.status == "rejected"
+    assert failed.rejected_reason.startswith("rejected-by-self")
+    assert session.mistake_log[0].claim == WET_CLAIM
+
+
+def test_team_roles_are_separate_contexts():
+    report = run_team_audit(_good_diagnosis(), _good_experiment())
+    roles = {role.role: role for role in report.roles}
+    assert set(roles) == {"proposer", "skeptic", "evidence_clerk"}
+    prompts = {role.instructions for role in report.roles}
+    assert len(prompts) == 3
+    assert "Committed lead" in roles["proposer"].content
+    assert roles["proposer"].content != roles["skeptic"].content
+
+
+def test_followup_matching_the_falsifier_retracts_without_a_reviewer():
+    session = _session(_good_experiment(), _good_diagnosis(), "falsifier")
+    session.followups.append(
+        FollowUpRecord(
+            intervention="Karl Fischer the electrolyte and rerun the 2C charge on a dry lot.",
+            outcome="A dry electrolyte lot still vents at the same charge rate.",
+            timestamp="2026-01-02T00:00:00+00:00",
+        )
+    )
+    apply_standalone_audit(session)
+    caught = next(item for item in session.audit_trail if item.hypothesis_id == "wet_electrolyte")
+    assert caught.triggered is True
+    assert any(finding.code == "falsifier_hit" for finding in caught.findings)
+    failed = next(h for h in session.diagnosis.hypotheses if h.id == "wet_electrolyte")
+    assert failed.status == "rejected"
+    assert failed.rejected_reason.startswith("rejected-by-self")
+    assert session.mistake_log[0].claim == WET_CLAIM
+    assert "falsifier" in session.mistake_log[0].why_it_fails.lower()
+    assert session.diagnosis.leading_cause != WET_CLAIM
+    assert session.last_audit.settled is False
+
+
+def test_audit_module_does_not_read_benchmark_labels():
+    import epidebug.engine.awareness as awareness
+
+    source = Path(awareness.__file__).read_text(encoding="utf-8")
+    assert "ground_truth" not in source
+    assert "GroundTruth" not in source
+    tree = ast.parse(source)
+    modules: list[str] = []
+    names: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            modules.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            modules.append(node.module)
+            names.extend(alias.name for alias in node.names)
+    joined = " ".join(modules + names)
+    assert "scoring" not in joined
+    assert "GroundTruth" not in names
+
+
+def test_open_session_runs_standalone_audit_without_a_key():
+    engine = EpistemicDebuggingEngine(prefer_llm=False)
+    experiment = ExperimentInput(
+        title="Pack",
+        unexpected_outcome="Cells vented at 94 C",
+        materials=["Opened LiPF6 bottle"],
+        processing=["Filled in air"],
+    )
+    session = engine.open_session(experiment=experiment)
+    assert session.last_audit is not None
+    assert session.last_audit.mode == "standalone"
+    assert session.last_audit.mechanism == "external_epistemic_loop"
+    assert session.last_audit.settled is False
+    assert session.last_audit.falsifier
+    assert session.last_audit.external_check is True
+
+
+@pytest.fixture
+def api(tmp_path):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+
+    from web.app import create_app
+
+    app = create_app(upload_dir=tmp_path, prefer_llm=False, cases=[])
+    return TestClient(app)
+
+
+def test_diagnose_runs_audit_and_team_endpoint_corrects(api):
+    experiment = ExperimentInput(
+        title="Pack",
+        unexpected_outcome="Cells vented on 2C charge",
+        materials=["Opened LiPF6 bottle"],
+    )
+    created = api.post("/api/diagnose", json={"experiment": experiment.model_dump(mode="json")})
+    assert created.status_code == 200
+    body = created.json()
+    assert body["view"]["contract_version"] == "0.6"
+    assert body["view"]["self_audit"]["ran"] is True
+    assert body["view"]["self_audit"]["mechanism"] == "external_epistemic_loop"
+    assert body["view"]["self_audit"]["settled"] is False
+    assert body["view"]["self_audit"]["mode"] == "standalone"
+    assert body["last_audit"]["external_check"] is True
+
+    session_id = body["session_id"]
+    engine = api.app.state.engine
+    session = engine.sessions.get(session_id)
+    session.experiment = _bad_experiment()
+    session.diagnosis = _bad_diagnosis()
+    engine.sessions.save(session)
+
+    audited = api.post(f"/api/sessions/{session_id}/audit")
+    assert audited.status_code == 200
+    corrected = audited.json()
+    assert corrected["view"]["contract_version"] == "0.6"
+    assert corrected["view"]["self_audit"]["mode"] == "team"
+    assert corrected["view"]["self_audit"]["settled"] is False
+    assert WORN_CLAIM in corrected["view"]["self_audit"]["prior_retractions"]
+    assert corrected["view"]["self_audit"]["passes_run"] == 2
+    assert corrected["mistake_log"]
+    assert any("0.42" in row["why_it_fails"] for row in corrected["mistake_log"])
+    failed = next(
+        h for h in corrected["diagnosis"]["hypotheses"] if h["id"] == "tool_wear"
+    )
+    assert failed["status"] == "rejected"
+    assert failed["rejected_reason"].startswith("rejected-by-self")
+    assert corrected["diagnosis"]["leading_cause"] == THERMAL_CLAIM
+
+    missing = api.post("/api/sessions/missing-session/audit")
+    assert missing.status_code == 404
+
+    page = api.get("/")
+    assert page.status_code == 200
+    assert b"Self-audit" in page.content
+    assert b"auditCard" in page.content
+    script = api.get("/assets/app.js")
+    assert b"teamAuditBtn" in script.content
+    assert b"/audit" in script.content

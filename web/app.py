@@ -337,6 +337,7 @@ def create_app(
                 "lead",
                 "messages",
                 "chat",
+                "self_audit",
             ],
             "hitl": [
                 "POST /api/sessions/{id}/reject",
@@ -345,6 +346,7 @@ def create_app(
                 "POST /api/sessions/{id}/followup",
                 "POST /api/sessions/{id}/chat",
                 "POST /api/chat",
+                "POST /api/sessions/{id}/audit",
             ],
             "chat": {
                 "create": "POST /api/chat",
@@ -497,6 +499,22 @@ def create_app(
             caption = caption_list[i] if i < len(caption_list) else ""
             artifacts.append(save_and_ingest(upload, role, caption))
         session = engine.add_artifacts(session_id, artifacts)
+        return dump_session(session)
+
+    @app.post("/api/sessions/{session_id}/audit")
+    def audit_session(session_id: str):
+        """Team audit: proposer, skeptic, and evidence clerk in separate roles."""
+        try:
+            session = engine.sessions.get(session_id)
+        except KeyError as exc:
+            raise HTTPException(404, "Unknown session") from exc
+        if session.diagnosis is None or not (session.diagnosis.leading_cause or "").strip():
+            raise HTTPException(400, "No committed lead to audit.")
+        from epidebug.engine.awareness import apply_team_audit
+
+        llm = engine.llm if engine.prefer_llm and engine.llm.available else None
+        apply_team_audit(session, llm=llm)
+        engine.sessions.save(session)
         return dump_session(session)
 
     @app.post("/api/sessions/{session_id}/followup")

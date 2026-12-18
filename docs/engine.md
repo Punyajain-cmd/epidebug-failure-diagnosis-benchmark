@@ -20,6 +20,14 @@ The engine implements the workflow from the research plan:
 
 Each HITL action re-ranks remaining hypotheses with the new evidence. Chat turns persist on `session.messages` (`user` / `assistant` / `system-tool`).
 
+## Mistake awareness
+
+A lead is not settled because the model stated it. After a diagnosis is committed, a separate check compares that claim to the dump. See [awareness.md](awareness.md).
+
+- Standalone: one auditor role, run automatically when `/api/diagnose` or `/api/diagnose-bundle` commits a lead (also after a re-rank).
+- Team: `POST /api/sessions/{id}/audit` runs a proposer, a skeptic, and an evidence clerk in separate prompts. The team does not close on an unresolved objection or an unsupported citation.
+- A failed check writes `mistake_log`, marks the claim `rejected-by-self`, and immediately checks the replacement lead (up to three passes). A follow-up that matches the recorded falsifier retracts the lead without a reviewer verdict. The heuristic path does not need an API key and does not read benchmark labels.
+
 ## Evaluation
 
 ```bash

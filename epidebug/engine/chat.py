@@ -273,6 +273,14 @@ def heuristic_after_diagnosis(session: DiagnosisSession) -> str:
     gaps = missing_slots(session)
     mode = (diagnosis.engine_mode if diagnosis else "heuristic") or "heuristic"
     parts: list[str] = []
+    audit = getattr(session, "last_audit", None)
+    if audit is not None and getattr(audit, "triggered", False):
+        nxt = getattr(audit, "next_check", "") or ""
+        parts.append(
+            "An external self-audit rejected the previous lead. "
+            "That check is not an internal error signal. "
+            + nxt
+        )
     if diagnosis and diagnosis.leading_cause:
         parts.append(
             f"I ranked competing causes from the record you have ({mode} engine).\n\n"

@@ -485,6 +485,8 @@ function pickView(data) {
     history: (v && v.history) || data.history || [],
     messages: (v && v.messages) || data.messages || [],
     chat: (v && v.chat) || {},
+    selfAudit: (v && v.self_audit) || null,
+    mistakeLog: (v && v.mistake_log) || data.mistake_log || [],
   };
 }
 
@@ -589,6 +591,73 @@ function renderGallery(view) {
   }).join("");
 }
 
+function renderSelfAudit(view) {
+  const card = $("auditCard");
+  if (!card) return;
+  const audit = view.selfAudit;
+  if (!audit || !audit.ran) {
+    card.hidden = true;
+    return;
+  }
+  card.hidden = false;
+  const mechanism = $("auditMechanism");
+  if (mechanism) {
+    mechanism.textContent = audit.mechanism_note || "External check against the dump. Saying it once does not settle it.";
+  }
+  const status = $("auditStatus");
+  const corrected = audit.correction_state === "corrected" || audit.triggered;
+  const standing = audit.claim_standing && !corrected;
+  if (status) {
+    status.className = "audit-status" + (corrected ? " is-corrected" : standing ? " is-standing" : "");
+    const prior = audit.prior_retractions || [];
+    if (prior.length && standing) {
+      status.textContent = "Caught a mistake and checked the replacement. The current lead is standing, not settled.";
+    } else if (corrected) {
+      status.textContent = "Corrected. An independent check rejected the previous lead. The claim is not settled.";
+    } else if (standing) {
+      status.textContent = "Standing after an independent check. Not settled. A falsifier is still open.";
+    } else {
+      status.textContent = "Self-audit ran. The claim is not settled.";
+    }
+  }
+  const roles = audit.roles || [];
+  const skeptic = roles.find((role) => role.role === "skeptic" || role.role === "auditor");
+  const skepticEl = $("auditSkeptic");
+  if (skepticEl) {
+    skepticEl.textContent = skeptic && skeptic.content ? skeptic.content : "";
+  }
+  const findings = audit.findings || [];
+  const list = $("auditFindings");
+  if (list) {
+    list.hidden = findings.length === 0;
+    list.innerHTML = findings.map((finding) => {
+      const code = String(finding.code || "check").replace(/_/g, " ");
+      return `<li class="flag-row"><span class="sev">${escapeHtml(code)}</span><span>${escapeHtml(finding.why_it_fails || "")}</span></li>`;
+    }).join("");
+  }
+  const next = $("auditNext");
+  if (next) {
+    const bits = [];
+    if (audit.falsifier) bits.push("Falsifier: " + audit.falsifier);
+    if (audit.next_check) bits.push(audit.next_check);
+    next.textContent = bits.join(" ");
+  }
+  const log = view.mistakeLog || [];
+  const logEl = $("auditLog");
+  if (logEl) {
+    if (!log.length) {
+      logEl.textContent = "";
+    } else {
+      const recent = log.slice(-3).map((row) => {
+        const claim = row.claim || "";
+        const why = row.why_it_fails || "";
+        return claim + (why ? " — " + why : "");
+      });
+      logEl.textContent = "Mistake log (" + log.length + "): " + recent.join(" | ");
+    }
+  }
+}
+
 function renderSession(data) {
   session = data;
   $("emptyState").hidden = true;
@@ -603,6 +672,7 @@ function renderSession(data) {
   $("caseMeta").textContent = `${view.caseId} · ${view.engineMode} · ${view.fileCount} file(s) · session ${view.sessionId}`;
   $("leadTitle").textContent = view.title;
   $("leadCause").textContent = view.leadCause;
+  renderSelfAudit(view);
   $("confidenceValue").textContent = view.confidencePct == null ? "—" : `${view.confidencePct}%`;
   $("uncertaintyNote").textContent = view.uncertaintyNote;
   $("entropyValue").textContent = view.entropy == null ? "—" : Number(view.entropy).toFixed(2);
@@ -639,7 +709,10 @@ function renderSession(data) {
     const pct = h.posterior_pct != null ? h.posterior_pct : Math.round((h.posterior || h.score || 0) * 100);
     const isLead = h.id === leadId && h.status === "active";
     const cls = ["hyp", isLead ? "is-lead" : "", h.status === "rejected" ? "is-rejected" : ""].filter(Boolean).join(" ");
-    const statusTag = h.status === "rejected"
+    const selfRejected = (h.rejected_reason || "").indexOf("rejected-by-self") === 0;
+    const statusTag = selfRejected
+      ? `<span class="tag rejected">Rejected by self</span>`
+      : h.status === "rejected"
       ? `<span class="tag rejected">Rejected</span>`
       : h.status === "confirmed"
         ? `<span class="tag confirmed">Confirmed</span>`
@@ -1162,6 +1235,15 @@ document.querySelectorAll(".role-file").forEach((input) => {
 $("diagnoseBtn").addEventListener("click", () => diagnoseBundle().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("diagnoseCase").addEventListener("click", () => diagnoseCase().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("rejectBtn").addEventListener("click", () => rejectHyp().catch((e) => { showError(e.message); restoreWorkspace(); }));
+const teamAuditBtn = $("teamAuditBtn");
+if (teamAuditBtn) {
+  teamAuditBtn.addEventListener("click", () => {
+    if (!session) return;
+    runHitl(teamAuditBtn, "Running a separate skeptic and evidence clerk...", () =>
+      api(`/api/sessions/${session.session_id}/audit`, { method: "POST" })
+    ).catch((e) => { showError(e.message); restoreWorkspace(); });
+  });
+}
 $("addInfoBtn").addEventListener("click", () => addInfo().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("followupBtn").addEventListener("click", () => followup().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("moreFilesBtn").addEventListener("click", () => addMoreFiles().catch((e) => { showError(e.message); restoreWorkspace(); }));

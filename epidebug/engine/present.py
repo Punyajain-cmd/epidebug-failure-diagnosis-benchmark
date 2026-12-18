@@ -14,6 +14,8 @@ from epidebug.engine.session import DiagnosisSession
 from epidebug.schema import ArtifactKind, ArtifactRole, Diagnosis, ExperimentInput
 
 VIEW_CONTRACT = "0.6"
+# self_audit and mistake_log are additive view fields. They do not change
+# this version; older clients ignore unknown keys.
 
 # Coordinator smoke-test set: photo / CAD / sensor / log / material / process.
 CORE_EVIDENCE_IDS = ("photos", "cad", "sensors", "logs", "materials", "process")
@@ -71,6 +73,18 @@ EVIDENCE_SLOTS: list[dict[str, str]] = [
         "hint": "New operator, humidity, reused tool, leftover bottle",
     },
 ]
+
+
+def _self_audit_view(session: DiagnosisSession) -> dict[str, Any]:
+    from epidebug.engine.awareness import serialize_audit
+
+    return serialize_audit(session)
+
+
+def _mistake_log_view(session: DiagnosisSession) -> list[dict[str, Any]]:
+    from epidebug.engine.awareness import serialize_mistakes
+
+    return serialize_mistakes(session)
 
 
 def session_payload(session: DiagnosisSession) -> dict[str, Any]:
@@ -156,6 +170,9 @@ def build_view(session: DiagnosisSession) -> dict[str, Any]:
                 diagnosis.engine_mode,
             ),
         },
+        # Additive. Older clients ignore these. Contract version stays 0.6.
+        "self_audit": _self_audit_view(session),
+        "mistake_log": _mistake_log_view(session),
     }
 
 

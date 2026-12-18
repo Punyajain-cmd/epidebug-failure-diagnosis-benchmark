@@ -1038,6 +1038,11 @@ label {
 .section-head { margin-bottom: 0.5rem; }
 .section-head .muted { margin: 0; }
 
+.audit-status { margin: 0 0 0.45rem; font-weight: 600; }
+.audit-status.is-corrected { color: var(--ws-bad); }
+.audit-status.is-standing { color: var(--ws-ok); }
+.audit-card .ghost { margin-top: 0.55rem; }
+
 ul, ol { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 
 .flag-list {
