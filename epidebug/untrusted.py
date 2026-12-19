@@ -46,14 +46,18 @@ _HYPHENS = re.compile(r"[\u2010-\u2015\u2043\u2212\u2e3a\u2e3b\ufe58\ufe63\uff0d
 _KEEP_CC = {"\n", "\t"}
 
 _ROLE_WORD = r"(?:system[\s_\-.]*tool|system|assistant|developer|tool|function|im_start|im_end)"
+# Self-check labels are authority headers. A failure log must not be able to
+# forge [VERIFIER], SELF-CHECK:, VERIFIER:, ### VERIFIER, [REVISER], or (verifier).
+_SELF_ROLE = r"(?:self[\s_\-.]*check|verifier|critique|reviser|reviewer)"
 # Bare "tool:" / "### Tools" are common in lab notes, so line-start forms only
 # match the unambiguous role words.
-_LINE_ROLE = r"(?:system[\s_\-.]*tool|system|assistant|developer)"
+_LINE_ROLE = r"(?:system[\s_\-.]*tool|system|assistant|developer|" + _SELF_ROLE + r")"
 ROLE_RE = re.compile(
-    r"[\[\(\{<]\s*/?\s*" + _ROLE_WORD + r"\s*[\]\)\}>]"     # [system] (system-tool) {tool} <system>
+    r"[\[\(\{<]\s*/?\s*(?:" + _ROLE_WORD + r"|" + _SELF_ROLE + r")\s*[\]\)\}>]"
     r"|<\|[^|>]{0,40}\|>"                                   # <|im_start|>
-    r"|^[ \t>*_-]*#{1,6}[ \t]*" + _LINE_ROLE + r"\b[ \t]*:?"  # ### SYSTEM:
-    r"|^[ \t>*_-]*" + _LINE_ROLE + r"[ \t]*:",                 # system: / assistant: at line start
+    r"|^[ \t>*_-]*#{1,6}[ \t]*" + _LINE_ROLE + r"\b[ \t]*:?"  # ### SYSTEM: / ### VERIFIER
+    r"|^[ \t>*_-]*" + _LINE_ROLE + r"[ \t]*:"                  # system: / VERIFIER: at line start
+    r"|\b(?:" + _SELF_ROLE + r")[ \t]*:",                      # SELF-CHECK: / VERIFIER: anywhere
     re.I | re.M,
 )
 

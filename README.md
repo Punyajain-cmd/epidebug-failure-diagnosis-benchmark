@@ -140,7 +140,7 @@ Optional LLM routing (engine, chat, and benchmark runner). Keys are read only fr
 | `EPIDEBUG_MODEL` | Default `gpt-4o-mini`; Anthropic-only default `claude-3-5-haiku-latest` |
 | `EPIDEBUG_LLM_PROVIDER` | Optional `openai` or `anthropic` |
 
-Without keys the heuristic engine still converses: it asks for missing dump slots and suggests the next measurement.
+Without keys the heuristic engine still converses: it asks for missing dump slots and suggests the next measurement. Either way, the engine then self-checks the draft against the evidence and, if it finds a concrete contradiction, revises it within a hard cap of two rounds (one by default) before the response is returned. The trace is on `diagnosis.self_correction` and in the UI's self-check panel. `OPENAI_BASE_URL` routes the OpenAI client at a local or remote OpenAI-compatible server.
 
 On Vercel: Project → Settings → Environment Variables, then redeploy.
 

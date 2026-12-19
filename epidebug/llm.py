@@ -10,6 +10,10 @@ ANTHROPIC_API_KEY      optional Anthropic
 EPIDEBUG_MODEL         default ``gpt-4o-mini``; Anthropic-only default is
                        ``claude-3-5-haiku-latest``
 EPIDEBUG_LLM_PROVIDER  optional ``openai`` or ``anthropic``
+OPENAI_BASE_URL        optional OpenAI-compatible endpoint (vLLM, SGLang,
+                       llama.cpp). https is allowed; http only on loopback.
+                       A rejected URL disables the OpenAI route (fail closed).
+EPIDEBUG_OPENAI_BASE_URL  same, used when OPENAI_BASE_URL is unset
 """
 
 from __future__ import annotations
@@ -18,11 +22,17 @@ import json
 import logging
 import os
 import re
+import urllib.parse
 from typing import Any
+
+from epidebug import limits
 
 
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 DEFAULT_ANTHROPIC_MODEL = "claude-3-5-haiku-latest"
+# Not a credential. Local OpenAI-compatible servers often ignore the key.
+LOCAL_PLACEHOLDER_KEY = "local-no-key"
+_LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 
 
 _log = logging.getLogger("epidebug.llm")
@@ -30,6 +40,31 @@ _log = logging.getLogger("epidebug.llm")
 
 def _env(name: str) -> str:
     return (os.environ.get(name) or "").strip()
+
+
+def _base_url_allowed(url: str) -> bool:
+    """Fail closed: https anywhere, http only on loopback, no secrets in the URL."""
+    parsed = urllib.parse.urlparse((url or "").strip())
+    if parsed.username or parsed.password or parsed.query or parsed.fragment:
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host or host in {"0.0.0.0", "169.254.169.254"}:
+        return False
+    if parsed.scheme == "http":
+        return host in _LOOPBACK
+    if parsed.scheme == "https":
+        return True
+    return False
+
+
+def _resolve_base_url() -> tuple[str | None, bool]:
+    raw = _env("OPENAI_BASE_URL") or _env("EPIDEBUG_OPENAI_BASE_URL")
+    if not raw:
+        return None, False
+    if _base_url_allowed(raw):
+        return raw.rstrip("/"), False
+    _log.warning("OpenAI-compatible base URL rejected by host policy")
+    return None, True
 
 
 def _looks_like_openai_model(model: str) -> bool:
@@ -82,6 +117,13 @@ class EngineLLM:
         self.anthropic_key = (
             anthropic_api_key if anthropic_api_key is not None else _env("ANTHROPIC_API_KEY")
         )
+        self.base_url, self.base_url_rejected = _resolve_base_url()
+        self.local_endpoint = False
+        if self.base_url and not self.base_url_rejected and not self.openai_key:
+            host = (urllib.parse.urlparse(self.base_url).hostname or "").lower()
+            if host in _LOOPBACK:
+                self.openai_key = LOCAL_PLACEHOLDER_KEY
+                self.local_endpoint = True
         self.provider = self._resolve_provider(provider)
         requested = (model or _env("EPIDEBUG_MODEL") or "").strip()
         self.model = requested or self._default_model()
@@ -92,6 +134,13 @@ class EngineLLM:
 
     def _resolve_provider(self, provider: str | None) -> str:
         pref = (provider or _env("EPIDEBUG_LLM_PROVIDER")).lower()
+        if self.base_url_rejected:
+            # Do not send a configured key to the default host after a rejected URL.
+            if pref == "anthropic" and self.anthropic_key:
+                return "anthropic"
+            if not pref and not self.openai_key and self.anthropic_key:
+                return "anthropic"
+            return "none"
         if pref == "openai" and self.openai_key:
             return "openai"
         if pref == "anthropic" and self.anthropic_key:
@@ -116,14 +165,23 @@ class EngineLLM:
 
     @property
     def available(self) -> bool:
-        return bool(self.openai_key or self.anthropic_key)
+        # A configured key is not enough: a rejected base URL must not call out.
+        return self.provider != "none"
 
-    def complete_json(self, prompt: str, system: str) -> dict[str, Any] | None:
+    def complete_json(
+        self,
+        prompt: str,
+        system: str,
+        max_tokens: int | None = None,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
         if not self.available:
             return None
         text = self.complete(
             system=system,
             messages=[{"role": "user", "content": prompt}],
+            max_tokens=max_tokens or 1200,
+            timeout=timeout,
         )
         return _parse_json_object(text or "")
 
@@ -144,9 +202,11 @@ class EngineLLM:
         messages: list[dict[str, str]],
         max_tokens: int = 1200,
         temperature: float = 0.2,
+        timeout: float | None = None,
     ) -> str | None:
         if not self.available:
             return None
+        self._timeout = timeout if timeout is not None else limits.LLM_HTTP_TIMEOUT_S
         chat = _to_provider_messages(messages)
         if not chat:
             return None
@@ -179,7 +239,14 @@ class EngineLLM:
         if not self.openai_key:
             return None
         try:
-            client = OpenAI(api_key=self.openai_key)
+            kwargs: dict[str, Any] = {
+                "api_key": self.openai_key,
+                "timeout": getattr(self, "_timeout", limits.LLM_HTTP_TIMEOUT_S),
+                "max_retries": 0,
+            }
+            if self.base_url:
+                kwargs["base_url"] = self.base_url
+            client = OpenAI(**kwargs)
             payload = []
             if system:
                 payload.append({"role": "system", "content": system})
@@ -210,7 +277,11 @@ class EngineLLM:
         if not self.anthropic_key:
             return None
         try:
-            client = Anthropic(api_key=self.anthropic_key)
+            client = Anthropic(
+                api_key=self.anthropic_key,
+                timeout=getattr(self, "_timeout", limits.LLM_HTTP_TIMEOUT_S),
+                max_retries=0,
+            )
             response = client.messages.create(
                 model=self.model,
                 max_tokens=max_tokens,

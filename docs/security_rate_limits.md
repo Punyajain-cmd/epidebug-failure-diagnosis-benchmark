@@ -11,13 +11,20 @@
 | Tracked client keys in memory (LRU, oldest evicted) | 50000 | `EPIDEBUG_RATE_MAX_KEYS` |
 | Field caps (chat 4000, info 4000, title 200, bundle field 20000, 60 turns, ...) | | `epidebug/limits.py` |
 | LLM `max_tokens` per completion | 1200 | `epidebug/llm.py` |
+| Self-check rounds (live default / hard cap) | 1 / 2 | `epidebug/limits.py` (`EPIDEBUG_SELF_CORRECTION_ROUNDS` cannot exceed 2) |
+| Self-check wall clock | 12s | `SELF_CORRECTION_WALL_CLOCK_S` |
+| Verifier / reviser `max_tokens` | 256 / 640 | `VERIFIER_MAX_TOKENS`, `REVISER_MAX_TOKENS` |
 
 All request caps and the prompt-delimiting caps live in `epidebug/limits.py`
 (one module, so the HTTP layer and the prompt layer cannot drift).
 
 LLM-backed endpoints (`/api/diagnose`, `/api/diagnose-bundle`, `/api/chat`,
 `/api/sessions/{id}/chat|reject|add-info|artifacts|followup`) share the LLM
-bucket and count against the daily budget. Session-creating calls
+bucket and count against the daily budget. Each internal self-check verifier
+call and each reviser call consumes an additional hit on that same per-IP
+window and on the daily circuit breaker, checked immediately before the call
+(not only when the HTTP request arrives). If the breaker is open, that round
+does not call the model and the last valid diagnosis is kept. Session-creating calls
 (`/api/diagnose`, `/api/diagnose-bundle` without `session_id`, `/api/chat`
 without `session_id`) additionally hit the strict session-creation bucket.
 

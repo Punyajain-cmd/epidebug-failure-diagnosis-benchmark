@@ -21,6 +21,11 @@ from rich.table import Table
 from epidebug.engine import EpistemicDebuggingEngine
 from epidebug.schema import EvaluationSplit, TestCase
 from epidebug.scoring import EpiDebugScorer
+from epidebug.utils.self_correction_eval import (
+    evaluate_diagnosis,
+    export_trajectories,
+    summarize_selfcorr,
+)
 
 console = Console()
 
@@ -29,7 +34,13 @@ console = Console()
 @click.option("--split", type=click.Choice([s.value for s in EvaluationSplit] + ["all"]), default="all")
 @click.option("--output", "-o", type=click.Path(), default="results/engine_heuristic.json")
 @click.option("--llm/--heuristic", default=False, help="Use LLM engine if API key is configured")
-def main(split: str, output: str, llm: bool):
+@click.option(
+    "--trajectories",
+    type=click.Path(),
+    default=None,
+    help="JSONL of self-check trajectories. Held-out, NC26, and adv_v2 are omitted.",
+)
+def main(split: str, output: str, llm: bool, trajectories: str | None):
     project_root = Path(__file__).parent.parent
     cases = TestCase.load_all(project_root / "test_cases")
     if split != "all":
@@ -41,11 +52,20 @@ def main(split: str, output: str, llm: bool):
     engine = EpistemicDebuggingEngine(prefer_llm=llm)
     scorer = EpiDebugScorer()
     results = []
+    selfcorr_rows = []
+    export_items = []
 
     for case in cases:
         diagnosis = engine.diagnose_case(case)
         response = diagnosis.to_model_response(model_name="epidebug-engine")
         score = scorer.score_deterministic(case, response)
+        selfcorr = evaluate_diagnosis(case, diagnosis, scorer)
+        trace = diagnosis.self_correction
+        if trace is not None:
+            selfcorr["mistakes"] = [item.model_dump(mode="json") for item in trace.mistakes]
+            selfcorr["revision_rationale"] = trace.revision_rationale
+        selfcorr_rows.append(selfcorr)
+        export_items.append((case, selfcorr))
         results.append({
             "test_case_id": case.id,
             "model": response.model_name,
@@ -58,6 +78,7 @@ def main(split: str, output: str, llm: bool):
             "score": score.model_dump(mode="json"),
             "diagnosis": diagnosis.model_dump(mode="json"),
             "metadata": {"engine_mode": diagnosis.engine_mode, "reference_model": False},
+            "selfcorr": selfcorr,
         })
 
     out = Path(output)
@@ -72,7 +93,14 @@ def main(split: str, output: str, llm: bool):
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "total_cases": len(cases),
         "results": results,
+        "selfcorr_metrics": summarize_selfcorr(selfcorr_rows),
     }
+    if trajectories:
+        traj_path = Path(trajectories)
+        if not traj_path.is_absolute():
+            traj_path = project_root / traj_path
+        counts = export_trajectories(export_items, traj_path)
+        payload["trajectory_export"] = {"path": str(traj_path), **counts}
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     table = Table(title="Engine evaluation")
