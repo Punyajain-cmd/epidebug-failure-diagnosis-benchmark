@@ -11,7 +11,7 @@ The engine implements the workflow from the research plan:
 
 ## Autonomous self-check
 
-Every diagnosis then runs a self-verification pass with no extra human step. The deterministic checker compares the draft to evidence spans, numeric range cues, and competing pattern priors. It flags a closed set of defects (direct contradiction, ignored disconfirming data, an unsupported leap, overconfidence under conflicting evidence, a better-supported alternative). A clean, well-supported draft is confirmed and left unchanged.
+Every diagnosis then runs a self-verification pass with no extra human step. The deterministic checker compares the draft to evidence spans, numeric range cues, and competing pattern priors. A claim is contradicted only when it blames a specific quantity (temperature, pressure, torque, voltage, speed, flow, load, pH, moisture, or tool wear) and the record shows that same quantity inside its stated range. A different quantity being in spec does not count. It flags a closed set of defects (direct contradiction, ignored disconfirming data, an unsupported leap, overconfidence under conflicting evidence, a better-supported alternative). A clean, well-supported draft is confirmed and left unchanged. If the blamed quantity is ruled out and no better grounded cause is available, the contradicted cause is withdrawn rather than restated.
 
 If a defect is concrete, one revision round (two at most) re-ranks from the evidence. `EPIDEBUG_SELF_CORRECTION_ROUNDS` may lower the count; it cannot raise it past `MAX_SELF_CORRECTION_ROUNDS` (2). The loop also stops on a repeated `(hypothesis, defect)` pair, invalid verifier JSON, a weaker follow-on defect, a rejected revision, the wall-clock budget, or a denied LLM charge.
 
