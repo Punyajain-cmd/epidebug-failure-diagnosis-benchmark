@@ -93,21 +93,62 @@ _GENERIC_TOKENS = {
 _RANGE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:-|–|to|through)\s*(\d+(?:\.\d+)?)", re.I)
 _NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 _CLEAR = ("within spec", "within range", "in spec", "inside the expected")
-_THEMES = (
+_ABNORMAL = (
+    "fail", "high", "low", "excess", "sag", "overspeed", "overload", "over-pressur",
+    "overpressur", "undervolt", "brown", "drift", "too ", "out of", "above", "below",
+    "crush", "overheat", "insufficient", "starv", "wore", "worn", "past its",
+)
+_SETPOINT_RE = re.compile(
+    r"(?:programmed|setpoint|set-point|commanded|target|drawing(?:\s+says)?)\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)",
+    re.I,
+)
+# Same-quantity checks. A claim is contradicted only when it blames this
+# quantity and the record shows that quantity inside its stated range.
+_QUANTITIES = (
     {
-        "claim": ("overheat", "overheated", "overheating", "thermal expansion", "too hot"),
-        "topic": ("temperature", "temp", "°c", " deg c"),
+        "claim": (
+            "overheat", "overheated", "overheating", "too hot", "too cold",
+            "thermal expansion", "temperature",
+        ),
+        "topic": ("temperature", "temp", "°c", "degc"),
+    },
+    {
+        "claim": ("pressure", "over-pressur", "overpressur", "under-pressur"),
+        "topic": ("pressure", " bar", "psi", "kpa", "mpa"),
+    },
+    {
+        "claim": ("torque", "preload"),
+        "topic": ("torque", "n·m", "n.m", " nm", "lbf"),
+    },
+    {
+        "claim": ("voltage", "undervolt", "overvolt", "brownout", "brown-out", "sagged", "sag "),
+        "topic": ("voltage", "volt"),
+    },
+    {
+        "claim": ("overspeed", "rpm", "spindle speed"),
+        "topic": ("rpm", "spindle speed"),
+    },
+    {
+        "claim": ("flow", "starved", "coolant flow"),
+        "topic": ("flow", "l/min", "lpm"),
+    },
+    {
+        "claim": ("overloaded", "over-load", "excessive load", "too much load", "past yield"),
+        "topic": ("load", "kn", "force"),
     },
     {
         "claim": ("ph drift", "ph dropped", "ph drop", "wrong ph", "protonat", "buffer ph"),
         "topic": ("ph", "buffer"),
     },
     {
-        "claim": ("moisture", "wet solvent", "water-contaminated", "water contaminated"),
-        "topic": ("water", "karl fischer", "moisture", "ppm"),
+        "claim": (
+            "moisture", "wet solvent", "water-contaminated",
+            "water contaminated", "water content",
+        ),
+        "topic": ("moisture", "karl fischer", "water content", "ppm"),
     },
     {
-        "claim": ("tool wear", "flank wear", "worn tool", "end mill wear"),
+        "claim": ("tool wear", "flank wear", "worn tool", "end mill wear", "wore past"),
         "topic": ("wear", "flank", "end mill"),
     },
 )
@@ -311,35 +352,87 @@ def _span_index(spans: list[Span]) -> dict[str, Span]:
     return {s.id: s for s in spans}
 
 
+def _has_phrase(text: str, phrase: str) -> bool:
+    phrase = phrase.strip().lower()
+    if not phrase:
+        return False
+    if phrase.replace(" ", "").isalnum():
+        return re.search(rf"\b{re.escape(phrase)}\b", text) is not None
+    return phrase in text
+
+
+def _claim_blames(claim: str, quantity: dict) -> bool:
+    if not any(_has_phrase(claim, phrase) for phrase in quantity["claim"]):
+        return False
+    return any(cue in claim for cue in _ABNORMAL)
+
+
+def _span_mentions(low: str, quantity: dict) -> bool:
+    return any(_has_phrase(low, topic) for topic in quantity["topic"])
+
+
+def _numbers(text: str) -> list[float]:
+    """Numbers that are not the endpoints of a written range.
+
+    A range hyphen is a separator, not a minus sign: ``1.8-2.4`` is two
+    positive bounds, not ``1.8`` and ``-2.4``.
+    """
+    cleaned = _RANGE_RE.sub(" ", text.replace("–", "-").replace("—", "-"))
+    return [float(raw) for raw in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", cleaned)]
+
+
+def _reading_state(span_text: str) -> str:
+    """Return in_range, out_of_range, or unknown for one evidence line."""
+    low = span_text.lower().replace("–", "-")
+    out_phrases = ("above the", "below the", "exceed", "out of spec", "out of range")
+    if any(phrase in low for phrase in out_phrases):
+        return "out_of_range"
+    rng = _RANGE_RE.search(low)
+    nums = _numbers(span_text)
+    if rng:
+        a, b = float(rng.group(1)), float(rng.group(2))
+        lo, hi = (a, b) if a <= b else (b, a)
+        measured = [n for n in nums if n not in (a, b)]
+        if measured and any(n < lo or n > hi for n in measured):
+            return "out_of_range"
+        if measured and all(lo <= n <= hi for n in measured):
+            return "in_range"
+    setpoint = _SETPOINT_RE.search(span_text)
+    if setpoint and nums:
+        target = float(setpoint.group(1))
+        measured = [n for n in nums if abs(n - target) > 1e-9]
+        if not measured:
+            return "in_range"
+        if all(abs(n - target) <= max(0.05, 0.01 * abs(target)) for n in measured):
+            return "in_range"
+        if any(abs(n - target) > max(0.05, 0.01 * abs(target)) for n in measured):
+            return "out_of_range"
+    if any(phrase in low for phrase in _CLEAR) and nums:
+        return "in_range"
+    return "unknown"
+
+
 def _contradicting_spans(statement: str, spans: list[Span]) -> list[Span]:
+    """Spans whose in-range reading rules out the quantity the claim blames.
+
+    A different quantity being in spec does not contradict the claim. An
+    out-of-range reading of the blamed quantity supports it instead.
+    """
     hits = []
+    claim = statement.lower()
     for span in spans:
         low = span.text.lower()
-        if not any(phrase in low for phrase in _CLEAR):
+        blamed = [
+            quantity for quantity in _QUANTITIES
+            if _claim_blames(claim, quantity) and _span_mentions(low, quantity)
+        ]
+        if not blamed:
             continue
-        if not _NUM_RE.search(span.text):
+        state = _reading_state(span.text)
+        if state == "out_of_range":
             continue
-        claim = statement.lower()
-        matched = False
-        for theme in _THEMES:
-            if any(c in claim for c in theme["claim"]) and any(t in low for t in theme["topic"]):
-                matched = True
-                break
-        if not matched:
-            continue
-        rng = _RANGE_RE.search(span.text.replace("–", "-"))
-        if rng:
-            a, b = float(rng.group(1)), float(rng.group(2))
-            lo, hi = (a, b) if a <= b else (b, a)
-            nums = []
-            for raw in _NUM_RE.findall(span.text):
-                val = float(raw)
-                if val in (a, b):
-                    continue
-                nums.append(val)
-            if nums and not any(lo <= n <= hi for n in nums):
-                continue
-        hits.append(span)
+        if state == "in_range":
+            hits.append(span)
     return hits
 
 
@@ -427,6 +520,7 @@ def _cites_span(diagnosis: Diagnosis, spans: list[Span]) -> bool:
     if lead:
         chunks.append(lead.statement)
         chunks.extend(item.statement for item in lead.supporting_evidence)
+        chunks.extend(item.statement for item in lead.contradictory_evidence)
     blob = "\n".join(chunks).lower()
     for span in spans:
         excerpt = " ".join(span.text.lower().split())
@@ -614,9 +708,40 @@ def _install_leader(
     return updated
 
 
-def _lower_confidence(diagnosis: Diagnosis) -> Diagnosis:
+def _withdraw_contradicted(diagnosis: Diagnosis, cited: list[str] | None = None) -> Diagnosis:
+    """Stop asserting a cause that an in-range reading rules out."""
+    updated = _lower_confidence(diagnosis, cited)
+    reading = (cited or ["the recorded reading"])[0]
+    reading = re.sub(r"^s\d+:\s*", "", reading)
+    statement = (
+        "The previous leading cause is ruled out by the recorded reading. "
+        f"The remaining cause is underdetermined until it agrees with: {reading}"
+    )
+    lead = _leader(updated)
+    if lead is not None:
+        lead.statement = _store(statement, 400)
+        lead.score = min(float(lead.score or 0.0), 0.4)
+    updated.leading_cause = statement
+    conf = float(updated.uncertainty.confidence or 0.0)
+    updated.uncertainty.confidence = round(min(conf, 0.4), 3)
+    return updated
+
+
+def _lower_confidence(diagnosis: Diagnosis, cited: list[str] | None = None) -> Diagnosis:
     updated = diagnosis.model_copy(deep=True)
-    updated.uncertainty.confidence = round(min(float(updated.uncertainty.confidence or 0.0), 0.55), 3)
+    conf = float(updated.uncertainty.confidence or 0.0)
+    updated.uncertainty.confidence = round(min(conf, 0.55), 3)
+    lead = _leader(updated)
+    if lead is not None and cited:
+        existing = {item.statement for item in lead.contradictory_evidence}
+        for text in cited:
+            if text and text not in existing:
+                lead.contradictory_evidence.append(EvidenceItem(
+                    statement=_store(text, 240),
+                    source="telemetry",
+                    polarity="contradicts",
+                    relevance=0.8,
+                ))
     note = updated.uncertainty.note or ""
     if "uncalibrated" not in note.lower():
         updated.uncertainty.note = (
@@ -657,11 +782,13 @@ def deterministic_revise(
             )
             if built and not _leader_rejected(built, rejected, carried):
                 return built
-        if DEFECT_OVER in codes or float(diagnosis.uncertainty.confidence or 0) >= 0.85:
-            return _lower_confidence(diagnosis)
+        if DEFECT_DIRECT in codes:
+            return _withdraw_contradicted(diagnosis, list(verdict.cited_evidence))
+        if DEFECT_OVER in codes or float(diagnosis.uncertainty.confidence or 0) >= 0.7:
+            return _lower_confidence(diagnosis, list(verdict.cited_evidence))
         return None
     if DEFECT_OVER in codes:
-        return _lower_confidence(diagnosis)
+        return _lower_confidence(diagnosis, list(verdict.cited_evidence))
     if DEFECT_LEAP in codes or DEFECT_MISSING in codes:
         alt, alt_score, cur = _best_alternative(
             diagnosis.leading_cause, evidence_text, rejected, diagnosis, carried,
