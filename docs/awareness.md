@@ -27,6 +27,9 @@ The auditor looks for:
 - a repeat of a claim already in the mistake log
 - a follow-up outcome that matches `predicted_if_false` for this lead and does not match `predicted_if_true`. The person reports the measurement. They do not have to say the model was wrong. The falsifier was written down when the claim was committed.
 - the dump already matching that same falsifier (`already_falsified`). No new measurement and no reviewer. The words that distinguish "false" from "true" have to be in the record, and the "true" prediction has to fit the record worse.
+- a dump-backed denial of the lead's own mechanism (`ignored_contradiction`). The denial has to share terms with the claim. An unrelated negative line does not retract it.
+
+On a catalog case there is no uploaded dump. The check uses the visible case record: objective, protocol, visible telemetry, visible clues, and red herrings. It does not read the benchmark answer.
 
 If an API key is set, a failed check may ask the model for one replacement. That reply is kept only when it does not restate the rejected claim and at least one citation is in the dump. The replacement is then audited. It is not settled. Without a key, the next ranked hypothesis is checked instead.
 
@@ -53,4 +56,4 @@ The view contract stays `0.6`. `view.self_audit` and `view.mistake_log` are addi
 
 ## Limits
 
-The heuristic auditor only catches checks it can compute from text: opposite outcome words, missing numbers, empty support under high confidence, and repeats of logged claims. A fluent wrong story that quotes the dump accurately can still stand. Standing means "not caught," not "true."
+The heuristic auditor only catches checks it can compute from text: opposite outcome words, missing numbers, empty support under high confidence, a dump-backed denial of the lead's mechanism, a falsifier already in the record, and repeats of logged claims. A fluent wrong story that quotes the dump accurately, and that the dump does not deny, can still stand. Standing means "not caught," not "true."

@@ -183,6 +183,7 @@ class EpistemicDebuggingEngine:
         else:
             raise ValueError("Provide a test case or a free-form experiment.")
         session.history.append({"event": "opened", "leading": session.diagnosis.leading_cause})
+        self._remember_case_record(session)
         self._audit_committed_lead(session)
         if session.history:
             session.history[-1]["leading"] = (
@@ -303,12 +304,20 @@ class EpistemicDebuggingEngine:
                 rejected=session.rejected,
                 followups=session.followups,
             )
+        self._remember_case_record(session)
         self._audit_committed_lead(session)
         if event:
             from epidebug.engine.chat import note_rediagnose
 
             note_rediagnose(session, event)
         return self.sessions.save(session)
+
+    def _remember_case_record(self, session: DiagnosisSession) -> None:
+        """Give the self-check the same visible case text the diagnoser saw."""
+        if not session.case_id:
+            return
+        case = self._case_by_id(session.case_id)
+        session.case_record = _blob_from_case(case, session.extra_information)
 
     def _audit_committed_lead(self, session: DiagnosisSession) -> None:
         """External check after a lead is committed. No-op when nothing was committed."""

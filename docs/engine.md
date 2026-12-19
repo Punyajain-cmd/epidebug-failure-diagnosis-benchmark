@@ -26,7 +26,7 @@ A lead is not settled because the model stated it. After a diagnosis is committe
 
 - Standalone: one auditor role, run automatically when `/api/diagnose` or `/api/diagnose-bundle` commits a lead (also after a re-rank).
 - Team: `POST /api/sessions/{id}/audit` runs a proposer, a skeptic, and an evidence clerk in separate prompts. The team does not close on an unresolved objection or an unsupported citation.
-- A failed check writes `mistake_log`, marks the claim `rejected-by-self`, and immediately checks the replacement lead (up to three passes). The dump can falsify a lead on its own when it already matches the recorded falsifier. A follow-up that matches that falsifier does the same. If a model is available it may propose one dump-cited replacement, which is checked again and is not settled. The heuristic path does not need an API key and does not read benchmark labels.
+- A failed check writes `mistake_log`, marks the claim `rejected-by-self`, and immediately checks the replacement lead (up to three passes). The dump can falsify a lead on its own when it already matches the recorded falsifier, or when it denies the mechanism the lead claims. Catalog cases are checked against the visible case record, not the benchmark answer. A follow-up that matches the falsifier does the same. If a model is available it may propose one dump-cited replacement, which is checked again and is not settled. The heuristic path does not need an API key and does not read benchmark labels.
 
 ## Evaluation
 

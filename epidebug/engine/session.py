@@ -37,6 +37,8 @@ class DiagnosisSession(BaseModel):
     case_id: Optional[str] = None
     title: str = "Untitled session"
     experiment: Optional[ExperimentInput] = None
+    # Visible catalog text only. Never the benchmark answer.
+    case_record: str = ""
     extra_information: list[str] = Field(default_factory=list)
     rejected: dict[str, str] = Field(default_factory=dict)
     followups: list[FollowUpRecord] = Field(default_factory=list)

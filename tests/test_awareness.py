@@ -533,6 +533,85 @@ def test_followup_matching_the_falsifier_retracts_without_a_reviewer():
     assert session.last_audit.settled is False
 
 
+def test_dump_denial_of_the_lead_mechanism_is_a_self_caught_mistake():
+    claim = "Flank wear on the insert left the finish cut out of tolerance."
+    experiment = ExperimentInput(
+        title="Finish cut",
+        unexpected_outcome="The finish cut drifted out of tolerance.",
+        telemetry_notes=["Insert flank wear 0.01 mm, within spec"],
+    )
+    diagnosis = Diagnosis(
+        title="Finish cut",
+        leading_cause=claim,
+        hypotheses=[
+            Hypothesis(
+                id="wear",
+                statement=claim,
+                score=0.8,
+                posterior=0.8,
+                supporting_evidence=[EvidenceItem(statement="The finish cut drifted out of tolerance")],
+                contradictory_evidence=[
+                    EvidenceItem(statement="Insert flank wear 0.01 mm, within spec"),
+                ],
+                causal_chain=["Flank wear changed the cutter", "The finish cut drifted"],
+            ),
+            Hypothesis(
+                id="fixture",
+                statement="The fixture shifted during the finish cut.",
+                score=0.3,
+                posterior=0.2,
+                supporting_evidence=[EvidenceItem(statement="The finish cut drifted out of tolerance")],
+            ),
+        ],
+        uncertainty=UncertaintyReport(confidence=0.8, competing_count=2),
+    )
+    session = _session(experiment, diagnosis, "denial")
+    apply_standalone_audit(session)
+    caught = next(item for item in session.audit_trail if item.hypothesis_id == "wear")
+    assert any(finding.code == "ignored_contradiction" for finding in caught.findings)
+    failed = next(h for h in session.diagnosis.hypotheses if h.id == "wear")
+    assert failed.status == "rejected"
+    assert failed.rejected_reason.startswith("rejected-by-self")
+    assert session.diagnosis.leading_cause != claim
+
+
+def test_unrelated_denial_does_not_retract_a_different_mechanism():
+    session = _session(_good_experiment(), _good_diagnosis(), "unrelated")
+    lead = session.diagnosis.hypotheses[0]
+    lead.contradictory_evidence = [
+        EvidenceItem(statement="Insert flank wear 0.01 mm, within spec"),
+    ]
+    session.experiment.telemetry_notes.append("Insert flank wear 0.01 mm, within spec")
+    apply_team_audit(session)
+    assert session.diagnosis.leading_cause == WET_CLAIM
+    assert session.last_audit.triggered is False
+    assert session.mistake_log == []
+
+
+def test_catalog_case_record_is_checked_without_the_answer():
+    record = (
+        "Objective: finish the bore to 12.00 mm\n"
+        "Bore measured 12.04 mm (oversize). Insert was new."
+    )
+    session = DiagnosisSession(
+        session_id="catalog",
+        created_at="2026-01-01T00:00:00+00:00",
+        title="Catalog bore",
+        case_id="MFG-FAKE",
+        case_record=record,
+        diagnosis=_bad_diagnosis(),
+    )
+    apply_standalone_audit(session)
+    caught = next(item for item in session.audit_trail if item.committed_claim == WORN_CLAIM)
+    assert caught.dump_checked is True
+    codes = {finding.code for finding in caught.findings}
+    assert "contradiction" in codes or "unsupported_citation" in codes
+    assert session.diagnosis.leading_cause != WORN_CLAIM
+    source = Path(__file__).resolve().parents[1] / "epidebug" / "engine" / "awareness.py"
+    text = source.read_text(encoding="utf-8")
+    assert "ground_truth" not in text
+
+
 def test_audit_module_does_not_read_benchmark_labels():
     import epidebug.engine.awareness as awareness
 

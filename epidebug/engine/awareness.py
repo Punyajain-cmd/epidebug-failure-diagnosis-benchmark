@@ -105,6 +105,7 @@ FindingCode = Literal[
     "repeat_mistake",
     "falsifier_hit",
     "already_falsified",
+    "ignored_contradiction",
     "llm_objection",
 ]
 
@@ -412,6 +413,8 @@ def _run(
     dump = _dump_text(experiment, session)
     dump_available = bool(dump.strip())
     outcome = _outcome_text(experiment)
+    if not outcome.strip() and session is not None:
+        outcome = str(getattr(session, "case_record", "") or "")
     lead = _select_lead(diagnosis)
     hid = lead.id if lead is not None else ""
     chain = _chain_of(diagnosis, lead)
@@ -459,7 +462,10 @@ def _run(
                 )
             )
         findings.extend(
-            _chain_findings(chain, experiment, confidence, claim, mode)
+            _chain_findings(chain, experiment, confidence, claim, mode, outcome)
+        )
+        findings.extend(
+            _ignored_contradiction_findings(lead, dump, chain, confidence, claim, mode)
         )
         findings.extend(
             _citation_findings(citations, dump, claim, mode)
@@ -903,14 +909,68 @@ def _install_model_correction(session: Any, audit: AuditReport, llm: Any) -> str
     return replacement.statement
 
 
+_DENIAL = re.compile(
+    r"\b(within spec|was new|is new|fresh|not|never|absent|unchanged|normal|did not|without)\b",
+    re.IGNORECASE,
+)
+
+
+def _ignored_contradiction_findings(
+    lead: Hypothesis | None,
+    dump: str,
+    chain: list[str],
+    confidence: float,
+    claim: str,
+    mode: str,
+) -> list[AuditFinding]:
+    """A lead that still stands after the dump denies its own mechanism is a mistake.
+
+    The denial has to be in the record, and it has to be about the same
+    mechanism the lead claims. An unrelated negative line is not enough.
+    """
+    if lead is None or confidence < 0.5 or not dump.strip():
+        return []
+    mechanism = set(_content_tokens(claim + " " + " ".join(chain)))
+    if not mechanism:
+        return []
+    role = "skeptic" if mode == "team" else "auditor"
+    found: list[AuditFinding] = []
+    for item in lead.contradictory_evidence or []:
+        text = (item.statement or "").strip()
+        if not text or not _citation_supported(text, dump):
+            continue
+        if not _DENIAL.search(text):
+            continue
+        shared = mechanism & set(_content_tokens(text))
+        if not shared:
+            continue
+        found.append(
+            AuditFinding(
+                code="ignored_contradiction",
+                claim=claim,
+                why_it_fails=(
+                    "The lead kept a mechanism the dump denies. "
+                    f'Contradicting record: "{_cap(text, 180)}". '
+                    f"Shared terms: {', '.join(sorted(shared)[:6])}."
+                ),
+                severity=0.88,
+                source_role=role,
+            )
+        )
+    return found
+
+
 def _chain_findings(
     chain: list[str],
     experiment: ExperimentInput | None,
     confidence: float,
     claim: str,
     mode: str,
+    outcome_text: str = "",
 ) -> list[AuditFinding]:
     outcome = (experiment.unexpected_outcome if experiment else "") or ""
+    if not outcome.strip():
+        outcome = outcome_text or ""
     outcome = outcome.strip()
     role = "skeptic" if mode == "team" else "auditor"
     if not outcome:
@@ -1153,6 +1213,9 @@ def _dump_text(experiment: ExperimentInput | None, session: Any) -> str:
         for artifact in experiment.artifacts:
             parts.append(artifact_blob(artifact))
     if session is not None:
+        record = str(getattr(session, "case_record", "") or "").strip()
+        if record and record not in parts:
+            parts.append(record)
         for note in getattr(session, "extra_information", []) or []:
             if note and note not in parts:
                 parts.append(str(note))
