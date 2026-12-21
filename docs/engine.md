@@ -6,7 +6,7 @@ The engine implements the workflow from the research plan:
 
 ## Modes
 
-- **Heuristic** (default, no API key): scores a domain pattern library against the presented text. It does **not** read ground truth. Chat still asks for missing dump slots.
+- **Heuristic** (default, no API key): scores a domain pattern library against the presented text. It does **not** read ground truth. After the self-check, the causal chain keeps the mechanism steps and adds up to four observations from the presented record. The intervention names the check and the observation to remeasure. Chat still asks for missing dump slots.
 - **LLM** (if `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is set): asks a model for structured JSON with ranked hypotheses, evidence, and an intervention, and uses the same router for conversational turns. Falls back to heuristic if parsing fails. Default model: `EPIDEBUG_MODEL=gpt-4o-mini`. `OPENAI_BASE_URL` (or `EPIDEBUG_OPENAI_BASE_URL`) points that OpenAI client at a compatible server (vLLM, SGLang, llama.cpp). `https` URLs are allowed; `http` is only allowed on loopback. A rejected URL disables the OpenAI route instead of falling through to the public API.
 
 ## Autonomous self-check

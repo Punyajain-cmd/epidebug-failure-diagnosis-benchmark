@@ -206,6 +206,102 @@ def _stat_lines(experiment: ExperimentInput) -> list[str]:
     return lines
 
 
+def _evidence_lines(blob: str) -> list[str]:
+    lines: list[str] = []
+    for raw in (blob or "").splitlines():
+        line = " ".join(raw.split())
+        if 24 <= len(line) <= 220 and line not in lines:
+            lines.append(line)
+    return lines
+
+
+_ANOMALY_WORDS = (
+    "measured", "failed", "exceed", "drift", "above", "below", "did not",
+    "collapsed", "skipped", "out of", "expected", "yield", "error", "within",
+)
+_PROTOCOL_START = re.compile(
+    r"^(retrieve|inoculate|install|load|prepare|run|inspect|compare|assemble|rinse|expose|transfer|elute|wash|collect)\b",
+    re.I,
+)
+
+
+def _observation_rank(line: str, cause_tokens: set[str]) -> int:
+    shared = len(cause_tokens & set(_tokens(line)))
+    low = line.lower()
+    score = shared
+    if re.search(r"\d", line):
+        score += 2
+    if any(word in low for word in _ANOMALY_WORDS):
+        score += 2
+    if _PROTOCOL_START.search(line) and not any(word in low for word in _ANOMALY_WORDS):
+        return 0
+    if line[:1].islower():
+        return 0
+    return score
+
+
+def _near_duplicate(line: str, picked: list[str]) -> bool:
+    tokens = set(_tokens(line))
+    if not tokens:
+        return True
+    for other in picked:
+        other_tokens = set(_tokens(other))
+        if not other_tokens:
+            continue
+        overlap = len(tokens & other_tokens) / max(len(tokens), len(other_tokens))
+        if overlap >= 0.65:
+            return True
+    return False
+
+
+def ground_diagnosis(diagnosis: Diagnosis, blob: str) -> Diagnosis:
+    """Attach observed evidence to the chain and the discriminating check.
+
+    The added steps come only from the presented record. They are not read
+    from ground truth, case ids, or scoring keywords. Protocol boilerplate
+    and near-duplicate lines are left out.
+    """
+    leading = next((h for h in diagnosis.hypotheses if h.status == "active"), None)
+    chain = list(diagnosis.leading_causal_chain or (leading.causal_chain if leading else []))
+    cause = " ".join([diagnosis.leading_cause or "", *chain])
+    cause_tokens = set(_tokens(cause))
+    ranked: list[tuple[int, str]] = []
+    for line in _evidence_lines(blob):
+        score = _observation_rank(line, cause_tokens)
+        if score >= 3:
+            ranked.append((score, line))
+    ranked.sort(key=lambda item: item[0], reverse=True)
+    picked: list[str] = []
+    for _, line in ranked:
+        if line not in picked and not _near_duplicate(line, picked):
+            picked.append(line)
+        if len(picked) >= 4:
+            break
+    if not picked:
+        return diagnosis
+    for line in picked:
+        step = f"Observed: {line}"
+        if step not in chain:
+            chain.append(step)
+    diagnosis.leading_causal_chain = chain[:8]
+    if leading is not None:
+        leading.causal_chain = list(diagnosis.leading_causal_chain)
+    plan = diagnosis.recommended_intervention
+    if plan is not None and picked[0] not in (plan.description or ""):
+        text = (plan.description or "").rstrip(".")
+        observed = max(picked, key=lambda line: _observation_rank(line, cause_tokens)).rstrip(".")
+        text = f"{text}. Recheck the recorded observation: {observed}"
+        if plan.predicted_if_true and plan.predicted_if_true not in text:
+            text = f"{text}. If the cause is right: {plan.predicted_if_true.rstrip('.')}"
+        plan.description = text[:800]
+    trace = diagnosis.self_correction
+    if trace is not None:
+        trace.final_diagnosis.causal_chain = list(diagnosis.leading_causal_chain)[:6]
+        if plan is not None:
+            trace.final_diagnosis.intervention = plan.description
+    return diagnosis
+
+
 def _snippet_hits(blob: str, keywords: list[str], limit: int = 3) -> list[str]:
     lines = [ln.strip() for ln in blob.splitlines() if ln.strip()]
     hits = []
@@ -529,7 +625,7 @@ class EpistemicDebuggingEngine:
         from epidebug.engine.self_check import run_self_correction
 
         try:
-            return run_self_correction(
+            checked = run_self_correction(
                 diagnosis,
                 evidence_text=blob,
                 rejected=rejected,
@@ -538,9 +634,10 @@ class EpistemicDebuggingEngine:
                 max_rounds=self.max_self_correction_rounds,
                 extra_lines=extra_lines,
             )
+            return ground_diagnosis(checked, blob)
         except Exception as exc:
             _log.warning("self-check failed closed: %s", type(exc).__name__)
-            return diagnosis
+            return ground_diagnosis(diagnosis, blob)
 
     def _diagnose_heuristic(
         self,

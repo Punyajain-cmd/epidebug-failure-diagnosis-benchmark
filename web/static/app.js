@@ -168,7 +168,7 @@ function renderChat(messages) {
   const root = $("chatLog");
   if (!root) return;
   const panel = $("chatPanel");
-  const hasThread = (messages || []).some((msg) => msg && msg.role === "user");
+  const hasThread = (messages || []).some((msg) => msg && String(msg.content || "").trim());
   if (panel) panel.classList.toggle("has-thread", hasThread);
 
   if (!messages || !messages.length) {
