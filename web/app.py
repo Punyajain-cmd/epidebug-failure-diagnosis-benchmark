@@ -35,7 +35,26 @@ from epidebug.schema import ExperimentArtifact, ExperimentInput, TestCase
 from epidebug.tools import TOOL_REGISTRY, invoke_tool, list_tools
 
 STATIC = Path(__file__).resolve().parent / "static"
-CASES_DIR = ROOT / "test_cases"
+def find_cases_dir() -> Path:
+    """Locate test_cases even when the serverless cwd is not the repo root."""
+    candidates = [
+        ROOT / "test_cases",
+        Path.cwd() / "test_cases",
+        Path("/var/task/test_cases"),
+        Path(__file__).resolve().parent / "test_cases",
+    ]
+    seen: set[Path] = set()
+    for path in candidates:
+        resolved = path.resolve() if path.exists() else path
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        if path.is_dir() and any(path.rglob("*.yaml")):
+            return path
+    return ROOT / "test_cases"
+
+
+CASES_DIR = find_cases_dir()
 MOCK_DATA = ROOT / "mock_data"
 MAX_FILE_BYTES = 25 * 1024 * 1024
 
@@ -201,7 +220,8 @@ def create_app(
     sessions_dir.mkdir(parents=True, exist_ok=True)
     file_store = _restore_file_store(upload_dir)
 
-    loaded_cases = cases if cases is not None else TestCase.load_all(CASES_DIR)
+    cases_dir = find_cases_dir()
+    loaded_cases = cases if cases is not None else TestCase.load_all(cases_dir)
     case_index = {case.id: case for case in loaded_cases}
     engine = EpistemicDebuggingEngine(
         prefer_llm=prefer_llm,
@@ -312,6 +332,7 @@ def create_app(
         return {
             "status": "ok",
             "cases": len(loaded_cases),
+            "cases_dir": str(cases_dir),
             "llm_available": engine.llm.available,
             "engine_mode": "llm" if engine.llm.available else "heuristic",
             "accepts": ACCEPTS,

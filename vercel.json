@@ -3,6 +3,7 @@
   "functions": {
     "web/app.py": {
       "maxDuration": 60,
+      "includeFiles": "{test_cases/**,mock_data/**}",
       "excludeFiles": "{tests/**,paper/**,results/**,docs/**,scripts/**}"
     }
   }

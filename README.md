@@ -30,6 +30,8 @@ The engine does **not** jump to one story. It:
 
 The researcher can reject a hypothesis, add measurements, **chat turn-by-turn**, and feed a follow-up outcome back into the session.
 
+A committed lead is not treated as settled. A separate check compares it to the dump, the visible catalog record, and any follow-up. If that check lands, the lead is marked `rejected-by-self`, logged, and the replacement is checked in the same turn. See [docs/awareness.md](docs/awareness.md).
+
 ---
 
 ## Failure categories and information regimes
@@ -120,7 +122,7 @@ python scripts/run_benchmark.py --model gpt-4o --case RF-001
 epidebug/                 Core package
   schema.py               Cases, diagnoses, scores
   scoring.py              Root cause / chain / intervention + epistemic metrics
-  engine/                 Hypothesis generation, evidence, HITL sessions
+  engine/                 Hypotheses, evidence, HITL sessions, self-audit
   tools/                  Mock instruments and databases
   utils/                  Trajectory logging
 test_cases/               YAML benchmark (core + incomplete + ambiguous)

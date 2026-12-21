@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from web.app import ROOT, create_app, default_upload_dir
+from web.app import ROOT, create_app, default_upload_dir, find_cases_dir
 
 
 def test_default_upload_dir_local(monkeypatch):
@@ -23,6 +23,14 @@ def test_default_upload_dir_explicit_override(monkeypatch, tmp_path):
     monkeypatch.setenv("VERCEL", "1")
     monkeypatch.setenv("EPIDEBUG_UPLOAD_DIR", str(tmp_path / "custom"))
     assert default_upload_dir() == tmp_path / "custom"
+
+
+def test_find_cases_dir_loads_the_benchmark():
+    from epidebug.schema import TestCase
+
+    found = find_cases_dir()
+    assert found.is_dir()
+    assert len(TestCase.load_all(found)) >= 60
 
 
 def test_create_app_honors_vercel_tmp(monkeypatch):
