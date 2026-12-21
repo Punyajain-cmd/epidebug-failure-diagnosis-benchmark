@@ -55,6 +55,9 @@ def test_engine_diagnoses_buffer_case(all_cases):
     assert diagnosis.uncertainty.competing_count >= 1
     blob = (diagnosis.leading_cause + " " + " ".join(diagnosis.leading_causal_chain)).lower()
     assert any(tok in blob for tok in ("ph", "buffer", "his", "ni-nta", "protonat"))
+    assert any(step.lower().startswith("observed:") for step in diagnosis.leading_causal_chain)
+    assert "recheck the recorded observation" in diagnosis.recommended_intervention.description.lower()
+    assert case.ground_truth.root_cause not in " ".join(diagnosis.leading_causal_chain)
 
 
 def test_engine_hitl_reject_and_add_info(all_cases):
