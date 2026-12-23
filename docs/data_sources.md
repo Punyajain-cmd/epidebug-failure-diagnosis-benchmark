@@ -110,10 +110,12 @@ copy dataset rows, lab runbooks, or proprietary text.
 ## 2026-09 domain-expansion batch
 
 A first synthetic batch toward those targets is now in-tree (30 new cases).
-Remaining gaps worth a later pass: clinical/biotech sample-handling volume
-and additional civil NDE composites. Each new case records a public
-pattern-family URL in `source_url` and remains `expert_validated: false`
-until domain review.
+A later pass added clinical pre-analytical cases (EDTA pour-over, delayed
+glucose separation, lipemic indirect-ISE sodium), biotech culture cases
+(unverified incubator CO2, mycoplasma from a supplement), and civil NDE
+composites (rebound hammer as strength, GPR antenna penetration, UPV
+coupling). Each new case records a public pattern-family URL in `source_url`
+when one exists and remains `expert_validated: false` until domain review.
 
 ### Case-to-source-lane map (new IDs)
 
@@ -132,3 +134,6 @@ until domain review.
 | ASM failure-analysis patterns | RF-020, PL-015, FH-020 |
 | NIST dimensional metrology | IN-017 |
 | NIST PML instrumentation / RF | IN-023, PL-017, FH-021 |
+| Clinical pre-analytical sample handling | RF-010, IN-013, RF-024, PL-018, IN-025 |
+| Biotech cell-culture QC | PL-008, RF-013, PL-019, RF-025 |
+| NIST / civil NDE (rebound, GPR, UPV) | FH-022, IN-026, PL-020 |

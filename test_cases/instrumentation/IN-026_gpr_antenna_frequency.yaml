@@ -1,0 +1,117 @@
+id: "IN-026"
+title: "High-Frequency GPR Misses a Deep Post-Tensioning Tendon"
+version: "1.0"
+
+domain: "civil_engineering"
+subdomain: "ground_penetrating_radar"
+failure_category: "instrumentation_artifact"
+difficulty: "hard"
+
+objective: >
+  Locate post-tensioning tendons at about 180 mm cover before cutting a slab
+  opening. The survey used a 1.6 GHz handheld antenna.
+
+protocol:
+  - step: 1
+    action: "Scan a 1 m grid with a 1.6 GHz GPR antenna"
+    details: "The crew selected the high-frequency antenna for a cleaner shallow image."
+  - step: 2
+    action: "Mark hyperbolic targets on the slab"
+    details: "Only the top mesh at about 35 mm cover was marked."
+  - step: 3
+    action: "Rescan two lines with a 900 MHz antenna after the first marks were questioned"
+    details: "A cover meter was also used on the same lines."
+
+telemetry:
+  radar_1_6ghz:
+    description: "1.6 GHz survey summary"
+    data_type: "text"
+    observations:
+      - "Clear hyperbolas at 30-40 mm depth matching the top mesh."
+      - "No consistent target is visible below 80 mm."
+      - "The radargram noise floor rises quickly with depth."
+
+  radar_900mhz:
+    description: "900 MHz rescan of the same lines"
+    data_type: "text"
+    observations:
+      - "Deeper hyperbolas appear at 170-190 mm on a 400 mm spacing."
+      - "The shallow mesh is still visible but less sharp."
+
+  cover_meter:
+    description: "Electromagnetic cover-meter depths"
+    data_type: "table"
+    values:
+      target: ["mesh", "tendon"]
+      cover_mm: [36, 182]
+    observations:
+      - "Cover meter finds a deep bar or tendon at about 182 mm."
+
+contextual_clues:
+  - "Higher-frequency GPR antennas give finer resolution but less penetration."
+  - "A 1.6 GHz antenna is often limited to shallow cover in moist structural concrete."
+  - "The as-built drawing shows tendons at 180 mm cover on a 400 mm grid."
+  - "The slab moisture is typical of an indoor deck, not ponded water."
+  - "A previous opening on this deck used a 900 MHz antenna and found the tendons."
+
+ground_truth:
+  root_cause: >
+    The 1.6 GHz antenna lacked the penetration to see tendons at 180 mm cover.
+    It resolved the shallow mesh and the crew treated the empty deep radargram
+    as proof that no tendon was present. A 900 MHz rescan and a cover meter
+    recover the tendons at the as-built depth.
+  root_cause_category: "instrumentation_artifact"
+  causal_chain:
+    - "The crew selected a 1.6 GHz antenna for a target at about 180 mm cover"
+    - "The high-frequency pulse attenuated before the tendon depth"
+    - "Only the shallow mesh produced clear hyperbolas"
+    - "The deep radargram was read as an empty cut zone"
+    - "A 900 MHz rescan and cover meter recover tendons at 170-190 mm"
+  intervention: >
+    Resurvey the cut zone with a 900 MHz or lower antenna and a cover meter.
+    If tendons appear at the as-built cover, the 1.6 GHz miss is confirmed and
+    the opening must be relocated or the tendons exposed.
+  key_evidence:
+    - "1.6 GHz shows only 35 mm mesh"
+    - "900 MHz shows 170-190 mm targets on 400 mm spacing"
+    - "Cover meter depth 182 mm"
+    - "As-built tendon cover 180 mm"
+  alternative_diagnoses:
+    - "Tendons were omitted during construction"
+    - "The cover meter locked onto the mesh only"
+    - "As-built drawings are wrong"
+    - "The slab is too dry for GPR"
+  why_alternatives_fail:
+    "Tendons were omitted during construction": "The 900 MHz scan and cover meter find targets at the design depth and spacing."
+    "The cover meter locked onto the mesh only": "The cover meter reports a separate 182 mm target."
+    "As-built drawings are wrong": "The recovered depths match the drawings."
+    "The slab is too dry for GPR": "The mesh is clearly imaged; the limit is frequency, not coupling."
+  difficulty_justification: >
+    Hard: a clean shallow radargram looks complete unless penetration versus
+    target depth is checked.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "GPR"
+    - "antenna"
+    - "frequency"
+    - "penetration"
+    - "tendon"
+    - "cover"
+  partial_credit_causes:
+    "wrong GPR setup": 0.75
+    "insufficient penetration": 0.85
+
+available_tools:
+  - "statistical_analyzer"
+max_tool_calls: 10
+
+source: "Synthetic composite inspired by GPR antenna selection errors on structural surveys"
+source_url: "https://www.nist.gov/programs-projects/nondestructive-evaluation-concrete"
+expert_validated: false
+tags: ["civil_engineering", "GPR", "antenna", "tendon", "NDE"]
+author: "EpiDebug Team"

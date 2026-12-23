@@ -1,0 +1,127 @@
+id: "FH-022"
+title: "Rebound Hammer Treated as Concrete Compressive Strength"
+version: "1.0"
+
+domain: "civil_engineering"
+subdomain: "nondestructive_evaluation"
+failure_category: "flawed_hypothesis"
+difficulty: "medium"
+
+objective: >
+  Decide whether a 28-day parking-deck pour meets the specified 32 MPa
+  compressive strength using field rebound readings, then confirm with cores
+  if the deck is to open.
+
+protocol:
+  - step: 1
+    action: "Take Schmidt-hammer readings on the soffit and deck surface"
+    details: "Twelve readings per location after grinding laitance on the deck only."
+  - step: 2
+    action: "Convert mean rebound number with the hammer manufacturer's generic curve"
+    details: "No mix-specific correlation was prepared for this pour."
+  - step: 3
+    action: "Drill three 100 mm cores from the same spans"
+    details: "Cores were tested in compression after end preparation."
+
+telemetry:
+  rebound:
+    description: "Mean rebound numbers and generic-curve strengths"
+    data_type: "table"
+    values:
+      location: ["soffit", "deck"]
+      rebound: [28, 36]
+      generic_MPa: [22.4, 34.1]
+    observations:
+      - "Soffit rebound converts to 22.4 MPa on the generic curve."
+      - "Deck rebound converts to 34.1 MPa after grinding."
+      - "The soffit was left unground and felt dusty."
+
+  cores:
+    description: "Core compressive strengths from the same spans"
+    data_type: "table"
+    values:
+      core: ["C1", "C2", "C3"]
+      strength_MPa: [35.2, 33.8, 34.6]
+    expected_range:
+      min: 32.0
+      max: 50.0
+    observations:
+      - "All three cores exceed 32 MPa."
+      - "Core density is uniform and no honeycombing is visible."
+
+  carbonation:
+    description: "Phenolphthalein carbonation depth on the soffit"
+    data_type: "numeric"
+    values: [4.5]
+    units: "mm"
+    note: "Soffit carbonation is deeper than the freshly ground deck."
+
+contextual_clues:
+  - "Rebound number is a surface hardness index, not a direct strength measurement."
+  - "Carbonation hardens the surface and raises rebound without raising bulk strength."
+  - "Manufacturer curves are generic and often miss local aggregate and moisture effects."
+  - "The deck pour used the specified mix and passed cylinder tests at 34.8 MPa."
+  - "A neighboring bay poured the same day was accepted on cylinders alone."
+
+ground_truth:
+  root_cause: >
+    The investigation treated rebound number as compressive strength. A generic
+    hammer curve, an unground carbonated soffit, and no mix-specific correlation
+    produced a false low strength. Cores and cylinders show the deck meets
+    32 MPa.
+  root_cause_category: "flawed_hypothesis"
+  causal_chain:
+    - "Field rebound numbers were converted with a generic manufacturer curve"
+    - "The soffit was unground and carbonated, so surface hardness did not represent the bulk"
+    - "The converted soffit strength fell below 32 MPa"
+    - "Cores from the same spans and companion cylinders both exceed 32 MPa"
+    - "The apparent failure came from the uncalibrated rebound assumption"
+  intervention: >
+    Use the core strengths as the acceptance measurement. Recalibrate rebound
+    against cores from this mix and surface condition before using the hammer
+    as a screening tool. If cores remain above 32 MPa, the rebound-based
+    rejection is overturned.
+  key_evidence:
+    - "No mix-specific rebound correlation"
+    - "Unground carbonated soffit"
+    - "Cores 33.8-35.2 MPa"
+    - "Cylinders 34.8 MPa"
+  alternative_diagnoses:
+    - "The deck is truly under-strength"
+    - "Core testing was biased high"
+    - "The hammer was out of calibration"
+    - "Wrong specified strength was used"
+  why_alternatives_fail:
+    "The deck is truly under-strength": "Three cores and the cylinder set all exceed 32 MPa."
+    "Core testing was biased high": "Cores were end-prepared and density is uniform."
+    "The hammer was out of calibration": "Anvil checks were in range; the error is the strength conversion."
+    "Wrong specified strength was used": "The specification is 32 MPa and cores meet it."
+  difficulty_justification: >
+    Medium: the low rebound looks like a failed pour until cores and the
+    uncalibrated conversion are compared.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "rebound"
+    - "hammer"
+    - "correlation"
+    - "core"
+    - "strength"
+    - "carbonation"
+  partial_credit_causes:
+    "NDT misinterpreted": 0.7
+    "rebound not calibrated": 0.85
+
+available_tools:
+  - "statistical_analyzer"
+max_tool_calls: 10
+
+source: "Synthetic composite inspired by misuse of rebound-hammer surveys as acceptance tests"
+source_url: "https://www.nist.gov/programs-projects/nondestructive-evaluation-concrete"
+expert_validated: false
+tags: ["civil_engineering", "rebound_hammer", "cores", "NDE", "concrete"]
+author: "EpiDebug Team"

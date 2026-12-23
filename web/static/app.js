@@ -333,6 +333,92 @@ function updateFileCount() {
   $("fileCount").textContent = n === 0 ? "No files yet" : `${n} file${n === 1 ? "" : "s"} ready`;
 }
 
+function clearPendingBucket(bucket) {
+  bucket.splice(0).forEach((item) => {
+    if (item.preview) URL.revokeObjectURL(item.preview);
+  });
+}
+
+function clearDossierFiles() {
+  clearPendingBucket(pendingFiles);
+  clearPendingBucket(pendingMore);
+  const more = $("moreFiles");
+  if (more) more.value = "";
+  renderFiles();
+  renderMoreFiles();
+}
+
+const DOMAIN_TO_SELECT = {
+  manufacturing: "machining",
+  energy: "batteries / energy",
+};
+
+function setDomainSelect(domain) {
+  const select = $("domain");
+  const mapped = DOMAIN_TO_SELECT[domain] || domain || "";
+  const match = Array.from(select.options).find((opt) => opt.value === mapped || opt.textContent === mapped);
+  select.value = match ? match.value || match.textContent : (mapped ? "other" : "");
+}
+
+function formatProtocol(protocol) {
+  return (protocol || []).map((step) => {
+    if (typeof step === "string") return step;
+    const n = step.step != null ? `${step.step}. ` : "";
+    const details = step.details ? ` — ${step.details}` : "";
+    return `${n}${step.action || ""}${details}`.trim();
+  }).filter(Boolean).join("\n");
+}
+
+function hiddenFieldSet(caseData) {
+  return new Set((caseData.hidden_fields || []).map((field) => String(field).toLowerCase()));
+}
+
+function formatTelemetry(telemetry, hidden) {
+  if (!telemetry) return "";
+  if (typeof telemetry === "string") return telemetry;
+  const entries = telemetry.entries || telemetry;
+  if (Array.isArray(entries)) return entries.map((item) => String(item)).join("\n");
+  if (typeof entries !== "object") return String(entries);
+  return Object.entries(entries).map(([name, entry]) => {
+    const key = String(name).toLowerCase();
+    if (hidden && (hidden.has("telemetry") || hidden.has(key) || hidden.has(`telemetry.${key}`))) {
+      return "";
+    }
+    if (!entry || typeof entry !== "object") return String(entry ?? "");
+    const lines = [];
+    if (entry.description) lines.push(entry.description);
+    (entry.observations || []).forEach((obs) => lines.push(obs));
+    if (Array.isArray(entry.values) && entry.values.length) {
+      lines.push(`${entry.values.join(", ")}${entry.units ? ` ${entry.units}` : ""}`);
+    }
+    if (entry.note) lines.push(entry.note);
+    return lines.join("\n");
+  }).filter(Boolean).join("\n\n");
+}
+
+function catalogUnexpected(caseData) {
+  const telemetry = formatTelemetry(caseData.telemetry, hiddenFieldSet(caseData));
+  const firstNotes = telemetry.split("\n").map((line) => line.trim()).filter(Boolean).slice(0, 4);
+  if (firstNotes.length) return firstNotes.join("\n");
+  return caseData.title || "";
+}
+
+function fillDossierFromCase(caseData) {
+  $("title").value = caseData.title || caseData.id || "";
+  setDomainSelect(caseData.domain);
+  $("objective").value = String(caseData.objective || "").trim();
+  $("unexpected").value = catalogUnexpected(caseData);
+  $("materials").value = "";
+  $("processing").value = "";
+  $("protocol").value = formatProtocol(caseData.protocol);
+  $("setup").value = [caseData.domain, caseData.subdomain].filter(Boolean).join(" · ");
+  const hidden = hiddenFieldSet(caseData);
+  $("telemetry").value = formatTelemetry(caseData.telemetry, hidden);
+  $("logs").value = "";
+  $("context").value = hidden.has("contextual_clues") ? "" : (caseData.contextual_clues || []).join("\n");
+  renderCoverage();
+}
+
 function renderFiles() {
   const groups = {};
   pendingFiles.forEach((item, i) => {
@@ -962,11 +1048,19 @@ async function diagnoseCase() {
   $("result").hidden = true;
   setWorking($("diagnoseCase"), true);
   try {
+    const caseId = $("caseSelect").value;
     const data = await api("/api/diagnose", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ case_id: $("caseSelect").value }),
+      body: JSON.stringify({ case_id: caseId }),
     });
+    clearDossierFiles();
+    try {
+      const caseData = await api(`/api/cases/${encodeURIComponent(caseId)}`);
+      fillDossierFromCase(caseData);
+    } catch (err) {
+      console.warn("Catalog dossier fill failed", err);
+    }
     renderSession(data);
   } catch (err) {
     showError(err.message);

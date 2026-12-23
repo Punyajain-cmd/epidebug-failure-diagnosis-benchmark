@@ -263,6 +263,9 @@ def ground_diagnosis(diagnosis: Diagnosis, blob: str) -> Diagnosis:
     """
     leading = next((h for h in diagnosis.hypotheses if h.status == "active"), None)
     chain = list(diagnosis.leading_causal_chain or (leading.causal_chain if leading else []))
+    cause_step = (diagnosis.leading_cause or "").split(". Observed cues:")[0].strip()
+    if cause_step and cause_step not in chain:
+        chain = [cause_step, *chain]
     cause = " ".join([diagnosis.leading_cause or "", *chain])
     cause_tokens = set(_tokens(cause))
     ranked: list[tuple[int, str]] = []
@@ -278,6 +281,9 @@ def ground_diagnosis(diagnosis: Diagnosis, blob: str) -> Diagnosis:
         if len(picked) >= 4:
             break
     if not picked:
+        diagnosis.leading_causal_chain = chain[:8]
+        if leading is not None:
+            leading.causal_chain = list(diagnosis.leading_causal_chain)
         return diagnosis
     for line in picked:
         step = f"Observed: {line}"
