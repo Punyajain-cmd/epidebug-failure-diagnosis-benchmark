@@ -194,7 +194,7 @@
         <h1>🔬 EpiDebug Benchmark Report</h1>
         <p class="subtitle">Epistemic Debugging — Can AI diagnose why experiments fail?</p>
         <div class="meta-bar">
-            <div class="meta-item">Model: <span>epidebug-engine</span></div><div class="meta-item">Mode: <span>text</span></div><div class="meta-item">Cases: <span>19</span></div><div class="meta-item">Avg Score: <span>0.18</span></div>
+            <div class="meta-item">Model: <span>epidebug-engine</span></div><div class="meta-item">Mode: <span>text</span></div><div class="meta-item">Cases: <span>73</span></div><div class="meta-item">Avg Score: <span>0.42</span></div>
         </div>
     </header>
 
@@ -204,19 +204,19 @@
             
         <div class="card">
             <h3>Overall Score</h3>
-            <div class="value score-low">0.18</div>
+            <div class="value score-mid">0.42</div>
         </div>
         <div class="card">
             <h3>Root Cause ID (30%)</h3>
-            <div class="value score-mid">0.51</div>
+            <div class="value score-good">0.77</div>
         </div>
         <div class="card">
             <h3>Causal Chain (40%)</h3>
-            <div class="value score-low">0.04</div>
+            <div class="value score-low">0.25</div>
         </div>
         <div class="card">
             <h3>Intervention (30%)</h3>
-            <div class="value score-low">0.03</div>
+            <div class="value score-low">0.31</div>
         </div>
     
         </div>
@@ -228,33 +228,33 @@
         <div class="category-bar">
             <div class="label">Flawed Hypothesis</div>
             <div class="bar-container">
-                <div class="bar" style="width: 15.0%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
+                <div class="bar" style="width: 40.46875%; background: linear-gradient(90deg, #ffab00, #ff9100);"></div>
             </div>
-            <div class="score-value score-low">0.15</div>
+            <div class="score-value score-mid">0.40</div>
         </div>
         
         <div class="category-bar">
             <div class="label">Instrumentation Artifact</div>
             <div class="bar-container">
-                <div class="bar" style="width: 17.5%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
+                <div class="bar" style="width: 42.82%; background: linear-gradient(90deg, #ffab00, #ff9100);"></div>
             </div>
-            <div class="score-value score-low">0.17</div>
+            <div class="score-value score-mid">0.43</div>
         </div>
         
         <div class="category-bar">
             <div class="label">Protocol/Human Loophole</div>
             <div class="bar-container">
-                <div class="bar" style="width: 15.5%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
+                <div class="bar" style="width: 45.22352941176471%; background: linear-gradient(90deg, #ffab00, #ff9100);"></div>
             </div>
-            <div class="score-value score-low">0.15</div>
+            <div class="score-value score-mid">0.45</div>
         </div>
         
         <div class="category-bar">
             <div class="label">Reagent/Material Flaw</div>
             <div class="bar-container">
-                <div class="bar" style="width: 23.000000000000004%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
+                <div class="bar" style="width: 40.465%; background: linear-gradient(90deg, #ffab00, #ff9100);"></div>
             </div>
-            <div class="score-value score-low">0.23</div>
+            <div class="score-value score-mid">0.40</div>
         </div>
         
         </div>
@@ -277,6 +277,36 @@
                 <tbody>
                     
         <tr>
+            <td><strong>FH-014</strong></td>
+            <td>FH-014</td>
+            <td>FH</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low"><strong>0.33</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-017</strong></td>
+            <td>FH-017</td>
+            <td>FH</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-019</strong></td>
+            <td>RF-019</td>
+            <td>RF</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.23</strong></td>
+        </tr>
+        
+        <tr>
             <td><strong>FH-003</strong></td>
             <td>FH-003</td>
             <td>FH</td>
@@ -290,10 +320,10 @@
             <td><strong>FH-005</strong></td>
             <td>FH-005</td>
             <td>FH</td>
+            <td class="score-good">0.75</td>
             <td class="score-low">0.25</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.07</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
         </tr>
         
         <tr>
@@ -301,9 +331,9 @@
             <td>FH-009</td>
             <td>FH</td>
             <td class="score-mid">0.50</td>
+            <td class="score-low">0.25</td>
             <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.15</strong></td>
+            <td class="score-low"><strong>0.25</strong></td>
         </tr>
         
         <tr>
@@ -327,13 +357,223 @@
         </tr>
         
         <tr>
+            <td><strong>FH-012</strong></td>
+            <td>FH-012</td>
+            <td>FH</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-013</strong></td>
+            <td>FH-013</td>
+            <td>FH</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-015</strong></td>
+            <td>FH-015</td>
+            <td>FH</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-019</strong></td>
+            <td>FH-019</td>
+            <td>FH</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-020</strong></td>
+            <td>FH-020</td>
+            <td>FH</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-021</strong></td>
+            <td>FH-021</td>
+            <td>FH</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-022</strong></td>
+            <td>FH-022</td>
+            <td>FH</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-016</strong></td>
+            <td>FH-016</td>
+            <td>FH</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.55</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>FH-018</strong></td>
+            <td>FH-018</td>
+            <td>FH</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-015</strong></td>
+            <td>IN-015</td>
+            <td>IN</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-016</strong></td>
+            <td>IN-016</td>
+            <td>IN</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low"><strong>0.23</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-017</strong></td>
+            <td>IN-017</td>
+            <td>IN</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-018</strong></td>
+            <td>IN-018</td>
+            <td>IN</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-020</strong></td>
+            <td>IN-020</td>
+            <td>IN</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-023</strong></td>
+            <td>IN-023</td>
+            <td>IN</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.55</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-010</strong></td>
+            <td>PL-010</td>
+            <td>PL</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-014</strong></td>
+            <td>PL-014</td>
+            <td>PL</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.55</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-016</strong></td>
+            <td>PL-016</td>
+            <td>PL</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.55</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-015</strong></td>
+            <td>RF-015</td>
+            <td>RF</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-016</strong></td>
+            <td>RF-016</td>
+            <td>RF</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-017</strong></td>
+            <td>RF-017</td>
+            <td>RF</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
             <td><strong>IN-001</strong></td>
             <td>IN-001</td>
             <td>IN</td>
             <td class="score-mid">0.50</td>
             <td class="score-low">0.25</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.25</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
         </tr>
         
         <tr>
@@ -341,9 +581,9 @@
             <td>IN-005</td>
             <td>IN</td>
             <td class="score-mid">0.50</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.15</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
         </tr>
         
         <tr>
@@ -351,14 +591,34 @@
             <td>IN-007</td>
             <td>IN</td>
             <td class="score-mid">0.50</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.15</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
         </tr>
         
         <tr>
             <td><strong>IN-009</strong></td>
             <td>IN-009</td>
+            <td>IN</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low"><strong>0.23</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-011</strong></td>
+            <td>IN-011</td>
+            <td>IN</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-012</strong></td>
+            <td>IN-012</td>
             <td>IN</td>
             <td class="score-mid">0.50</td>
             <td class="score-low">0.00</td>
@@ -367,13 +627,93 @@
         </tr>
         
         <tr>
+            <td><strong>IN-013</strong></td>
+            <td>IN-013</td>
+            <td>IN</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-014</strong></td>
+            <td>IN-014</td>
+            <td>IN</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-019</strong></td>
+            <td>IN-019</td>
+            <td>IN</td>
+            <td class="score-good">0.75</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.57</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-021</strong></td>
+            <td>IN-021</td>
+            <td>IN</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-022</strong></td>
+            <td>IN-022</td>
+            <td>IN</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-024</strong></td>
+            <td>IN-024</td>
+            <td>IN</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.23</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-025</strong></td>
+            <td>IN-025</td>
+            <td>IN</td>
+            <td class="score-good">0.75</td>
+            <td class="score-good">0.91</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-good"><strong>0.74</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>IN-026</strong></td>
+            <td>IN-026</td>
+            <td>IN</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
+        </tr>
+        
+        <tr>
             <td><strong>PL-001</strong></td>
             <td>PL-001</td>
             <td>PL</td>
             <td class="score-good">0.75</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.23</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
         </tr>
         
         <tr>
@@ -392,28 +732,118 @@
             <td>PL</td>
             <td class="score-mid">0.50</td>
             <td class="score-low">0.25</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.25</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
         </tr>
         
         <tr>
             <td><strong>PL-007</strong></td>
             <td>PL-007</td>
             <td>PL</td>
+            <td class="score-good">1.00</td>
             <td class="score-low">0.25</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.07</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
         </tr>
         
         <tr>
             <td><strong>PL-008</strong></td>
             <td>PL-008</td>
             <td>PL</td>
+            <td class="score-good">1.00</td>
             <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.55</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-009</strong></td>
+            <td>PL-009</td>
+            <td>PL</td>
+            <td class="score-mid">0.50</td>
             <td class="score-low">0.00</td>
             <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.07</strong></td>
+            <td class="score-low"><strong>0.15</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-011</strong></td>
+            <td>PL-011</td>
+            <td>PL</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-012</strong></td>
+            <td>PL-012</td>
+            <td>PL</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-013</strong></td>
+            <td>PL-013</td>
+            <td>PL</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.23</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-015</strong></td>
+            <td>PL-015</td>
+            <td>PL</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-017</strong></td>
+            <td>PL-017</td>
+            <td>PL</td>
+            <td class="score-good">0.75</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.57</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-018</strong></td>
+            <td>PL-018</td>
+            <td>PL</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-good">0.80</td>
+            <td class="score-mid"><strong>0.64</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-019</strong></td>
+            <td>PL-019</td>
+            <td>PL</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-good">0.91</td>
+            <td class="score-good"><strong>0.77</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>PL-020</strong></td>
+            <td>PL-020</td>
+            <td>PL</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
         </tr>
         
         <tr>
@@ -442,18 +872,18 @@
             <td>RF</td>
             <td class="score-good">0.75</td>
             <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.23</strong></td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.30</strong></td>
         </tr>
         
         <tr>
             <td><strong>RF-009</strong></td>
             <td>RF-009</td>
             <td>RF</td>
+            <td class="score-good">1.00</td>
             <td class="score-low">0.25</td>
             <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
-            <td class="score-low"><strong>0.07</strong></td>
+            <td class="score-mid"><strong>0.40</strong></td>
         </tr>
         
         <tr>
@@ -461,9 +891,119 @@
             <td>RF-010</td>
             <td>RF</td>
             <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-011</strong></td>
+            <td>RF-011</td>
+            <td>RF</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-012</strong></td>
+            <td>RF-012</td>
+            <td>RF</td>
+            <td class="score-mid">0.50</td>
             <td class="score-low">0.00</td>
-            <td class="score-low">0.00</td>
+            <td class="score-low">0.25</td>
             <td class="score-low"><strong>0.23</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-013</strong></td>
+            <td>RF-013</td>
+            <td>RF</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.33</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-014</strong></td>
+            <td>RF-014</td>
+            <td>RF</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-018</strong></td>
+            <td>RF-018</td>
+            <td>RF</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-020</strong></td>
+            <td>RF-020</td>
+            <td>RF</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.30</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-021</strong></td>
+            <td>RF-021</td>
+            <td>RF</td>
+            <td class="score-good">1.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low">0.25</td>
+            <td class="score-mid"><strong>0.47</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-022</strong></td>
+            <td>RF-022</td>
+            <td>RF</td>
+            <td class="score-good">0.75</td>
+            <td class="score-low">0.00</td>
+            <td class="score-low">0.25</td>
+            <td class="score-low"><strong>0.30</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-023</strong></td>
+            <td>RF-023</td>
+            <td>RF</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-024</strong></td>
+            <td>RF-024</td>
+            <td>RF</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-good">0.81</td>
+            <td class="score-good"><strong>0.74</strong></td>
+        </tr>
+        
+        <tr>
+            <td><strong>RF-025</strong></td>
+            <td>RF-025</td>
+            <td>RF</td>
+            <td class="score-good">1.00</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid">0.50</td>
+            <td class="score-mid"><strong>0.65</strong></td>
         </tr>
         
                 </tbody>
@@ -477,32 +1017,32 @@
         <div class="category-bar">
             <div class="label">Root Cause Identification</div>
             <div class="bar-container">
-                <div class="bar" style="width: 51.31578947368421%; background: linear-gradient(90deg, #ffab00, #ff9100);"></div>
+                <div class="bar" style="width: 77.05479452054794%; background: linear-gradient(90deg, #00e676, #00c853);"></div>
             </div>
-            <div class="score-value score-mid">0.51</div>
+            <div class="score-value score-good">0.77</div>
         </div>
         
         <div class="category-bar">
             <div class="label">Causal Chain Reasoning</div>
             <div class="bar-container">
-                <div class="bar" style="width: 3.9473684210526314%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
+                <div class="bar" style="width: 24.876712328767123%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
             </div>
-            <div class="score-value score-low">0.04</div>
+            <div class="score-value score-low">0.25</div>
         </div>
         
         <div class="category-bar">
             <div class="label">Intervention Strategy</div>
             <div class="bar-container">
-                <div class="bar" style="width: 2.631578947368421%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
+                <div class="bar" style="width: 30.50684931506849%; background: linear-gradient(90deg, #ff5252, #d50000);"></div>
             </div>
-            <div class="score-value score-low">0.03</div>
+            <div class="score-value score-low">0.31</div>
         </div>
         
         </div>
     </div>
 
     <footer>
-        <p>Generated by EpiDebug v0.1.0 on 2026-09-10 22:53:12</p>
+        <p>Generated by EpiDebug v0.1.0 on 2026-12-23 08:00:58</p>
     </footer>
 </body>
 </html>

@@ -147,6 +147,46 @@ def test_engine_scores_as_model(all_cases):
             "instrumentation_artifact",
             ("prometheus", "counter", "reset", "scrape", "grafana"),
         ),
+        (
+            "RF-024",
+            "reagent_material_flaw",
+            ("edta", "potassium", "calcium", "tube", "contamination"),
+        ),
+        (
+            "PL-018",
+            "protocol_human_loophole",
+            ("glucose", "glycolysis", "fluoride", "separat", "delay"),
+        ),
+        (
+            "IN-025",
+            "instrumentation_artifact",
+            ("lipem", "ise", "sodium", "osmolality", "pseudohyponatremia"),
+        ),
+        (
+            "FH-022",
+            "flawed_hypothesis",
+            ("rebound", "hammer", "core", "strength", "carbonat"),
+        ),
+        (
+            "IN-026",
+            "instrumentation_artifact",
+            ("gpr", "antenna", "frequency", "tendon", "cover"),
+        ),
+        (
+            "PL-020",
+            "protocol_human_loophole",
+            ("upv", "couplant", "coupling", "transducer", "velocity"),
+        ),
+        (
+            "PL-019",
+            "protocol_human_loophole",
+            ("co2", "incubator", "phenol", "alkaline", "bicarbonate"),
+        ),
+        (
+            "RF-025",
+            "reagent_material_flaw",
+            ("mycoplasma", "pcr", "hoechst", "glutamine", "contamination"),
+        ),
     ],
 )
 def test_heuristic_covers_new_domain_cases(all_cases, case_id, category, keywords):

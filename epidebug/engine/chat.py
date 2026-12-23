@@ -120,13 +120,25 @@ def _wants_diagnosis(text: str) -> bool:
     return any(cue in low for cue in DIAGNOSE_CUES)
 
 
+CATALOG_PRESENT_SLOTS = ("failure", "objective", "process", "sensors", "context")
+
+
 def missing_slots(session: DiagnosisSession) -> list[dict[str, str]]:
+    if session.case_id:
+        # Catalog cases already carry the presented objective, protocol,
+        # telemetry, and context. Optional dump files stay optional.
+        return []
     coverage = coverage_from_experiment(session.experiment)
     return [slot for slot in coverage if not slot["present"]]
 
 
 def present_slot_ids(session: DiagnosisSession) -> list[str]:
-    return [slot["id"] for slot in coverage_from_experiment(session.experiment) if slot["present"]]
+    present = [slot["id"] for slot in coverage_from_experiment(session.experiment) if slot["present"]]
+    if session.case_id:
+        for slot_id in CATALOG_PRESENT_SLOTS:
+            if slot_id not in present:
+                present.append(slot_id)
+    return present
 
 
 def evidence_ready(session: DiagnosisSession) -> bool:
