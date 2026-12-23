@@ -46,6 +46,7 @@ const ROLE_TO_SLOT = {
 
 const GALLERY_GROUPS = [
   { key: "images", label: "Photos", icon: "photos" },
+  { key: "videos", label: "Video", icon: "photos" },
   { key: "tables", label: "Tables / sensors", icon: "sensors" },
   { key: "logs", label: "Logs", icon: "logs" },
   { key: "cad", label: "CAD", icon: "cad" },
@@ -113,6 +114,11 @@ const SAMPLE = {
 
 function guessRole(name) {
   const n = name.toLowerCase();
+  if (/\.(mp4|m4v|mov|webm|mkv|avi|mpg|mpeg|wmv|ogv)$/.test(n)) {
+    if (/fail|crack|vent|burn|scrap|defect|result/.test(n)) return "result_image";
+    if (/setup|bench|rig|lab/.test(n)) return "setup_photo";
+    return "other";
+  }
   if (/\.(stl|step|stp|iges|igs|dxf|obj|3mf|ply)$/.test(n) || /cad|fixture|drawing/.test(n)) return "cad";
   if (/\.(nc|gcode|tap|cnc|ngc)$/.test(n) || /protocol|sop|traveler|gcode|recipe/.test(n)) return "process_doc";
   if (/\.(csv|tsv|json|dat)$/.test(n) || /sensor|telemetry|thermistor|cycle/.test(n)) return "sensor";
@@ -143,8 +149,12 @@ function formatApiError(text) {
   }
 }
 
+// Required on every state-changing API call (server CSRF guard).
+const CLIENT_HEADERS = { "X-EpiDebug-Client": "web" };
+
 async function api(path, options = {}) {
-  const res = await fetch(path, options);
+  const headers = { ...CLIENT_HEADERS, ...(options.headers || {}) };
+  const res = await fetch(path, { ...options, headers });
   if (!res.ok) {
     const text = await res.text();
     throw new Error(formatApiError(text) || res.statusText);
@@ -171,8 +181,18 @@ function chatRoleLabel(role) {
 function renderChat(messages) {
   const root = $("chatLog");
   if (!root) return;
-  const rows = (messages && messages.length) ? messages : [CHAT_WELCOME];
-  root.innerHTML = rows.map((msg) => {
+  const panel = $("chatPanel");
+  const hasThread = (messages || []).some((msg) => msg && String(msg.content || "").trim());
+  if (panel) panel.classList.toggle("has-thread", hasThread);
+
+  if (!messages || !messages.length) {
+    root.classList.add("is-idle");
+    root.innerHTML = `<p class="chat-idle-hint">${escapeHtml(CHAT_WELCOME.content)}</p>`;
+    return;
+  }
+
+  root.classList.remove("is-idle");
+  root.innerHTML = messages.map((msg) => {
     const role = msg.role || "assistant";
     return `<div class="chat-bubble ${escapeHtml(role)}" data-role="${escapeHtml(role)}">
       <small>${escapeHtml(chatRoleLabel(role))}</small>
@@ -470,6 +490,8 @@ function pickView(data) {
     fileCount: v && v.file_count != null ? v.file_count : artifacts.length,
     confidence,
     confidencePct,
+    confidenceBand: v && v.confidence_band,
+    disclaimer: v && v.disclaimer,
     entropy: v && v.entropy != null ? v.entropy : u.entropy,
     competingCount: v && v.competing_count != null ? v.competing_count : activeCount,
     uncertaintyNote: (v && v.uncertainty_note) || u.note || "",
@@ -485,6 +507,7 @@ function pickView(data) {
     history: (v && v.history) || data.history || [],
     messages: (v && v.messages) || data.messages || [],
     chat: (v && v.chat) || {},
+    selfCheck: (v && v.self_check) || d.self_correction || null,
     selfAudit: (v && v.self_audit) || null,
     mistakeLog: (v && v.mistake_log) || data.mistake_log || [],
   };
@@ -506,6 +529,10 @@ function galleryCard(a) {
     .map((f) => `<li>${escapeHtml(f)}</li>`).join("");
   const preview = a.extracted_preview && !a.preview_url
     ? `<pre>${escapeHtml(a.extracted_preview)}</pre>` : "";
+  const omitted = (a.evidence && a.evidence.omitted) || [];
+  const omitNote = omitted.length
+    ? `<p class="omit-notes"><b>Kept out of the model:</b> ${escapeHtml(omitted.slice(0, 2).join("; "))}</p>`
+    : "";
   const isStubImage = a.kind === "image" && (!a.size_bytes || a.size_bytes < 200);
   const isImage = (a.kind === "image" || !!a.preview_url) && !isStubImage;
   const icon = ROLE_TO_SLOT[a.role] || (a.kind === "sensor" ? "sensors" : a.kind === "log" ? "logs" : a.kind === "cad" ? "cad" : "file");
@@ -520,6 +547,7 @@ function galleryCard(a) {
       ${caption}
       ${summary}
       ${flags ? `<ul class="gallery-flags">${flags}</ul>` : ""}
+      ${omitNote}
       ${preview}
     </div>
   </article>`;
@@ -561,7 +589,11 @@ function renderGallery(view) {
   if (ingest && Array.isArray(ingest.coverage)) {
     renderCoverageList($("ingestCoverage"), ingest.coverage);
     const pct = ingest.completeness == null ? "" : ` · ${Math.round(ingest.completeness * 100)}% complete`;
-    $("ingestMeta").textContent = `${view.fileCount} file(s)${pct}. Summaries below are what the engine actually read.`;
+    const extracts = (view.artifacts || []).filter((a) => a.evidence).length;
+    const extractNote = extracts
+      ? ` Compact extracts (${extracts}) go to the model; raw files stay in the gallery.`
+      : " Summaries below are what the engine actually read.";
+    $("ingestMeta").textContent = `${view.fileCount} file(s)${pct}.${extractNote}`;
   } else {
     $("ingestCoverage").innerHTML = "";
     $("ingestMeta").textContent = `${view.fileCount} file(s) attached.`;
@@ -589,6 +621,55 @@ function renderGallery(view) {
     const role = ROLE_LABEL[a.role] || a.role || a.kind || "file";
     return `<span class="chip"><b>${escapeHtml(role)}</b> · ${escapeHtml(a.filename)}</span>`;
   }).join("");
+}
+
+function renderSelfCheck(view) {
+  const card = $("selfCheckCard");
+  const details = $("selfCheckDetails");
+  const summary = $("selfCheckSummary");
+  const body = $("selfCheckBody");
+  const disclaimer = $("selfCheckDisclaimer");
+  if (!card || !summary || !body) return;
+  const trace = view.selfCheck;
+  if (!trace) {
+    card.hidden = true;
+    body.innerHTML = "";
+    return;
+  }
+  card.hidden = false;
+  const occurred = !!trace.occurred;
+  card.classList.toggle("is-corrected", occurred);
+  card.classList.toggle("is-confirmed", !!trace.confirmed && !occurred);
+  const code = (trace.mistakes && trace.mistakes[0] && trace.mistakes[0].defect_code) || trace.stop_reason || "checked";
+  summary.textContent = occurred
+    ? `Self-corrected · ${code.replaceAll("_", " ")}`
+    : "Self-check confirmed the diagnosis";
+  if (details) details.open = occurred;
+  const mistakes = trace.mistakes || [];
+  const mistakeHtml = mistakes.length
+    ? mistakes.map((item) => {
+      const cites = (item.cited_evidence || []).map((line) => `<li>${escapeHtml(line)}</li>`).join("");
+      return `<section class="self-check-mistake">
+        <h4>${escapeHtml((item.defect_code || "defect").replaceAll("_", " "))}</h4>
+        <p>${escapeHtml(item.detail || "")}</p>
+        ${cites ? `<ul>${cites}</ul>` : ""}
+      </section>`;
+    }).join("")
+    : "<p class='muted'>No contradiction with the evidence. The draft was left unchanged.</p>";
+  const initial = trace.initial_cause || (trace.initial_draft && trace.initial_draft.leading_cause) || "";
+  const finalCause = trace.final_cause || (trace.final_diagnosis && trace.final_diagnosis.leading_cause) || "";
+  body.innerHTML = `
+    <div class="self-check-grid">
+      <div><h4>Initial draft</h4><p>${escapeHtml(initial || "—")}</p></div>
+      <div><h4>Final diagnosis</h4><p>${escapeHtml(finalCause || "—")}</p></div>
+    </div>
+    ${mistakeHtml}
+    ${trace.rationale ? `<p class="self-check-why"><b>Why</b> ${escapeHtml(trace.rationale)}</p>` : ""}
+  `;
+  if (disclaimer) {
+    disclaimer.textContent = trace.disclaimer
+      || "Self-check confidence is an uncalibrated ranking, not a probability.";
+  }
 }
 
 function renderSelfAudit(view) {
@@ -653,7 +734,7 @@ function renderSelfAudit(view) {
         const why = row.why_it_fails || "";
         return claim + (why ? " — " + why : "");
       });
-      logEl.textContent = "Mistake log (" + log.length + "): " + recent.join(" | ");
+      logEl.textContent = "Mistake log: " + recent.join(" · ");
     }
   }
 }
@@ -672,12 +753,15 @@ function renderSession(data) {
   $("caseMeta").textContent = `${view.caseId} · ${view.engineMode} · ${view.fileCount} file(s) · session ${view.sessionId}`;
   $("leadTitle").textContent = view.title;
   $("leadCause").textContent = view.leadCause;
-  renderSelfAudit(view);
-  $("confidenceValue").textContent = view.confidencePct == null ? "—" : `${view.confidencePct}%`;
+  $("confidenceValue").textContent = view.confidencePct == null ? "—" : `${view.confidencePct}% · ${view.confidenceBand || "uncalibrated"}`;
+  const disc = document.getElementById("safetyBanner");
+  if (disc && view.disclaimer) disc.textContent = view.disclaimer;
   $("uncertaintyNote").textContent = view.uncertaintyNote;
   $("entropyValue").textContent = view.entropy == null ? "—" : Number(view.entropy).toFixed(2);
   $("competingCount").textContent = String(view.competingCount);
   setGauge(view.confidence);
+  renderSelfCheck(view);
+  renderSelfAudit(view);
   renderGallery(view);
 
   $("anomalies").innerHTML = view.anomalies.length
@@ -709,10 +793,7 @@ function renderSession(data) {
     const pct = h.posterior_pct != null ? h.posterior_pct : Math.round((h.posterior || h.score || 0) * 100);
     const isLead = h.id === leadId && h.status === "active";
     const cls = ["hyp", isLead ? "is-lead" : "", h.status === "rejected" ? "is-rejected" : ""].filter(Boolean).join(" ");
-    const selfRejected = (h.rejected_reason || "").indexOf("rejected-by-self") === 0;
-    const statusTag = selfRejected
-      ? `<span class="tag rejected">Rejected by self</span>`
-      : h.status === "rejected"
+    const statusTag = h.status === "rejected"
       ? `<span class="tag rejected">Rejected</span>`
       : h.status === "confirmed"
         ? `<span class="tag confirmed">Confirmed</span>`
@@ -824,7 +905,7 @@ const FULL_DUMP_FIXTURES = [
   { path: "/mock_data/full_dump_demo/spindle_telemetry.csv", role: "sensor", caption: "Spindle load and temp trend", type: "text/csv" },
   { path: "/mock_data/full_dump_demo/cnc_console.log", role: "log", caption: "CNC console during bore cycle", type: "text/plain" },
   { path: "/mock_data/full_dump_demo/materials_and_process.md", role: "process_doc", caption: "Materials and process traveler", type: "text/markdown" },
-  { path: "/mock_data/full_dump_demo/setup_fixture.svg", role: "setup_photo", caption: "Fixture layout (SVG stand-in)", type: "image/svg+xml" },
+  { path: "/mock_data/full_dump_demo/setup_fixture.png", role: "setup_photo", caption: "Fixture layout", type: "image/png" },
   { path: "/mock_data/full_dump_demo/fixture_stub.stl", role: "cad", caption: "STL fixture stub", type: "model/stl" },
 ];
 
@@ -904,24 +985,19 @@ function addSampleDumpFiles() {
   });
 }
 
-function applySampleFields(sample) {
-  $("title").value = sample.title;
-  $("domain").value = sample.domain;
-  $("unexpected").value = sample.unexpected;
-  $("objective").value = sample.objective;
-  $("materials").value = sample.materials;
-  $("processing").value = sample.processing;
-  $("protocol").value = sample.protocol;
-  $("setup").value = sample.setup;
-  $("telemetry").value = sample.telemetry;
-  $("logs").value = sample.logs;
-  $("context").value = sample.context;
-  document.querySelectorAll(".dossier details.disclose").forEach((el) => { el.open = true; });
-}
-
 async function fillSample() {
-  clearPendingFiles();
-  applySampleFields(SAMPLE);
+  $("title").value = SAMPLE.title;
+  $("domain").value = SAMPLE.domain;
+  $("unexpected").value = SAMPLE.unexpected;
+  $("objective").value = SAMPLE.objective;
+  $("materials").value = SAMPLE.materials;
+  $("processing").value = SAMPLE.processing;
+  $("protocol").value = SAMPLE.protocol;
+  $("setup").value = SAMPLE.setup;
+  $("telemetry").value = SAMPLE.telemetry;
+  $("logs").value = SAMPLE.logs;
+  $("context").value = SAMPLE.context;
+  document.querySelectorAll(".dossier details.disclose").forEach((el) => { el.open = true; });
   const before = pendingFiles.length;
   try {
     await addFixtureFiles(SAMPLE_FIXTURES);
@@ -940,22 +1016,30 @@ async function fillSample() {
   $("unexpected").focus();
 }
 
+function applySampleFields(sample) {
+  $("title").value = sample.title;
+  $("domain").value = sample.domain;
+  $("unexpected").value = sample.unexpected;
+  $("objective").value = sample.objective;
+  $("materials").value = sample.materials;
+  $("processing").value = sample.processing;
+  $("protocol").value = sample.protocol;
+  $("setup").value = sample.setup;
+  $("telemetry").value = sample.telemetry;
+  $("logs").value = sample.logs;
+  $("context").value = sample.context;
+  document.querySelectorAll(".dossier details.disclose").forEach((el) => { el.open = true; });
+}
+
 function addFullDumpFallbackFiles() {
   const makers = [
     () => [
-      makeTextFile(
-        "spindle_telemetry.csv",
-        "cycle,spindle_rpm,feed_mm_min,load_pct,temp_c\n1,12000,450,62,41.2\n2,12000,450,64,42.0\n3,11850,450,71,44.8\n4,11700,450,78,47.1\n5,11500,450,85,49.6\n",
-        "text/csv",
-      ),
+      makeTextFile("spindle_telemetry.csv", "t_s,spindle_load_pct,spindle_temp_C\n0,62,28\n1,71,34\n2,78,41\n3,85,46\n", "text/csv"),
       "sensor",
       "Spindle load and temp trend",
     ],
     () => [
-      makeTextFile(
-        "cnc_console.log",
-        "[12:01:02] TOOL_CHANGE OK T04\n[12:14:18] WARN: spindle load 78% sustained >30s\n[12:15:02] ALARM: dimensional drift bore undersize -0.18mm\n[12:15:03] HOLD: program paused by operator\n",
-      ),
+      makeTextFile("cnc_console.log", "[12:14:18] WARN: spindle load 78% sustained >30s\n[12:15:02] ALARM: dimensional drift bore undersize -0.18mm\n"),
       "log",
       "CNC console during bore cycle",
     ],
@@ -968,15 +1052,7 @@ function addFullDumpFallbackFiles() {
       "process_doc",
       "Materials and process traveler",
     ],
-    () => [
-      makeTextFile(
-        "setup_fixture.svg",
-        "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><rect width='240' height='160' fill='#e8e0d4'/><text x='20' y='80' font-size='14'>setup: housing bore fixture</text></svg>",
-        "image/svg+xml",
-      ),
-      "setup_photo",
-      "Fixture layout (SVG)",
-    ],
+    () => [tinyPngFile("setup_fixture.png"), "setup_photo", "Fixture layout"],
     () => [
       makeTextFile("fixture_stub.stl", "solid mock_fixture\nendsolid mock_fixture\n", "model/stl"),
       "cad",
@@ -1235,6 +1311,10 @@ document.querySelectorAll(".role-file").forEach((input) => {
 $("diagnoseBtn").addEventListener("click", () => diagnoseBundle().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("diagnoseCase").addEventListener("click", () => diagnoseCase().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("rejectBtn").addEventListener("click", () => rejectHyp().catch((e) => { showError(e.message); restoreWorkspace(); }));
+$("addInfoBtn").addEventListener("click", () => addInfo().catch((e) => { showError(e.message); restoreWorkspace(); }));
+$("followupBtn").addEventListener("click", () => followup().catch((e) => { showError(e.message); restoreWorkspace(); }));
+$("moreFilesBtn").addEventListener("click", () => addMoreFiles().catch((e) => { showError(e.message); restoreWorkspace(); }));
+$("moreFiles").addEventListener("change", (e) => addMorePending(e.target.files));
 const teamAuditBtn = $("teamAuditBtn");
 if (teamAuditBtn) {
   teamAuditBtn.addEventListener("click", () => {
@@ -1244,10 +1324,6 @@ if (teamAuditBtn) {
     ).catch((e) => { showError(e.message); restoreWorkspace(); });
   });
 }
-$("addInfoBtn").addEventListener("click", () => addInfo().catch((e) => { showError(e.message); restoreWorkspace(); }));
-$("followupBtn").addEventListener("click", () => followup().catch((e) => { showError(e.message); restoreWorkspace(); }));
-$("moreFilesBtn").addEventListener("click", () => addMoreFiles().catch((e) => { showError(e.message); restoreWorkspace(); }));
-$("moreFiles").addEventListener("change", (e) => addMorePending(e.target.files));
 $("sampleFill").addEventListener("click", () => fillSample().catch((e) => showError(e.message)));
 const sampleFillCnc = $("sampleFillCnc");
 if (sampleFillCnc) {
@@ -1279,12 +1355,74 @@ function applyChatSession(data) {
   renderChat(view.messages);
 }
 
+function isComposerExpanded() {
+  const form = $("chatForm");
+  return !!(form && form.classList.contains("is-expanded"));
+}
+
+function expandComposer() {
+  const form = $("chatForm");
+  const input = $("chatInput");
+  const collapse = $("chatCollapse");
+  const panel = $("chatPanel");
+  if (!form || !input) return;
+  form.classList.add("is-expanded");
+  form.classList.remove("is-compact");
+  form.setAttribute("aria-expanded", "true");
+  input.rows = 8;
+  if (panel) panel.classList.add("is-composing");
+  if (collapse) {
+    collapse.hidden = false;
+    collapse.setAttribute("aria-label", "Collapse to one line");
+    collapse.setAttribute("title", "Collapse to one line");
+  }
+}
+
+function collapseComposer() {
+  const form = $("chatForm");
+  const input = $("chatInput");
+  const collapse = $("chatCollapse");
+  const panel = $("chatPanel");
+  if (!form || !input) return;
+  form.classList.remove("is-expanded");
+  form.classList.add("is-compact");
+  form.setAttribute("aria-expanded", "false");
+  input.rows = 1;
+  input.style.height = "";
+  input.scrollTop = 0;
+  if (panel) panel.classList.remove("is-composing");
+  if (collapse) {
+    collapse.hidden = false;
+    collapse.setAttribute("aria-label", "Expand compose box");
+    collapse.setAttribute("title", "Expand compose box");
+  }
+}
+
+function insertChatNewline() {
+  const input = $("chatInput");
+  if (!input) return;
+  const start = input.selectionStart ?? input.value.length;
+  const end = input.selectionEnd ?? input.value.length;
+  const value = input.value;
+  input.value = `${value.slice(0, start)}\n${value.slice(end)}`;
+  input.selectionStart = input.selectionEnd = start + 1;
+}
+
+function maybeExpandComposerFromContent() {
+  const input = $("chatInput");
+  if (!input || isComposerExpanded()) return;
+  if (input.value.includes("\n") || input.scrollHeight > input.clientHeight + 2) {
+    expandComposer();
+  }
+}
+
 async function sendChat() {
   const input = $("chatInput");
   const text = (input.value || "").trim();
   if (!text) return;
   clearError();
   input.value = "";
+  collapseComposer();
   const pending = [];
   if (session) {
     const existing = (pickView(session).messages || []).slice();
@@ -1323,10 +1461,25 @@ $("chatForm").addEventListener("submit", (e) => {
   sendChat().catch((err) => { showError(err.message); restoreWorkspace(); });
 });
 $("chatInput").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
+  if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+  if (e.metaKey || e.ctrlKey) {
     e.preventDefault();
     sendChat().catch((err) => { showError(err.message); restoreWorkspace(); });
+    return;
   }
+  if (!e.shiftKey && !isComposerExpanded()) {
+    e.preventDefault();
+    if (!(e.target.value || "").trim()) return;
+    expandComposer();
+    insertChatNewline();
+  }
+});
+$("chatInput").addEventListener("input", maybeExpandComposerFromContent);
+$("chatCollapse").addEventListener("click", () => {
+  if (isComposerExpanded()) collapseComposer();
+  else expandComposer();
+  const input = $("chatInput");
+  if (input) input.focus();
 });
 
 bindHitlTabs();

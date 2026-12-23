@@ -1,7 +1,5 @@
 # Deploy the EpiDebug website on Vercel
 
-Production: [https://epidebug.vercel.app](https://epidebug.vercel.app)
-
 The researcher UI is FastAPI (`web.app:app`) serving `web/static/`. Vercel
 runs that ASGI app as one Python function. This path does **not** need
 Hugging Face Spaces or Docker.
@@ -90,7 +88,8 @@ Uploads still land in `./uploads` unless `EPIDEBUG_UPLOAD_DIR` is set.
   `413 FUNCTION_PAYLOAD_TOO_LARGE`.
 - **Duration:** `vercel.json` sets `maxDuration` to 60 seconds for diagnosis
   uploads. Hobby Fluid compute allows up to 300 seconds if you raise this.
-- **Bundle:** `includeFiles` keeps `test_cases/` and `mock_data/` with the
-  function. `excludeFiles` drops tests, paper, results, docs, and scripts.
-  `epidebug/` and `web/static/` stay in the bundle. `/api/health` should
-  report the loaded case count, not zero.
+- **Bundle:** `excludeFiles` drops tests, paper, results, docs, and scripts
+  from the function. `includeFiles` keeps `test_cases/` and `mock_data/`
+  in the function so `/api/health` can report the catalog. The app also
+  searches the repo root, the process cwd, and `/var/task/test_cases`.
+  `epidebug/` and `web/static/` stay in the bundle.

@@ -1,11 +1,7 @@
 # Multi-file dump fixtures
 
-## `dump_demo/`
+`dump_demo/` is a complete machining / battery record for “dump everything → diagnose”.
 
-Machining / battery mix. Use **Sample: machining/battery** in the UI, or the `curl` recipes in [`TEST.md`](../TEST.md).
+`full_dump_demo/` is the CNC coordinator mix: sensor CSV, console log, markdown traveler, PNG setup stand-in, and an STL stub. SVG uploads are blocked.
 
-## `full_dump_demo/`
-
-CNC coordinator mix: `spindle_telemetry.csv`, `cnc_console.log`, `materials_and_process.md`, `setup_fixture.svg`, `fixture_stub.stl`. Use **Sample: CNC full dump** in the UI, or [`TEST.md`](../TEST.md) section 5.
-
-Both folders are copied into the Docker image (`COPY mock_data`).
+Use them from the UI (**Sample: machining/battery** and **Sample: CNC full dump**) or with the exact `curl` in [`TEST.md`](../TEST.md).

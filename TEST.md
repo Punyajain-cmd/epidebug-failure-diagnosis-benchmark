@@ -11,10 +11,11 @@ python scripts/serve.py
 ```
 
 ```bash
-curl -s http://127.0.0.1:8000/api/health | python3 -c "import sys,json; h=json.load(sys.stdin); print(h['contract_version'], h.get('fixtures'))"
+curl -s http://127.0.0.1:8000/api/health | python3 -c "import sys,json; h=json.load(sys.stdin); print(h['contract_version'], h.get('cases'))"
+curl -s http://127.0.0.1:8000/api/fixtures | python3 -c "import sys,json; h=json.load(sys.stdin); print(h.get('fixtures'))"
 ```
 
-Expect `0.6` and a `dump_demo` file list.
+Expect `0.6`, a catalog size of at least 60, and a `dump_demo` file list.
 
 ## 2. UI (sample fill)
 
@@ -97,14 +98,14 @@ python -m pytest tests/test_ingest.py tests/test_present.py tests/test_web_api.p
 
 ## 5. Optional `full_dump_demo` (coordinator local fixtures)
 
-`mock_data/full_dump_demo/` (csv, log, md, svg, STL stub) is in the repo. `/api/health` lists it, and the UI **Sample: CNC full dump** button loads those files (with in-browser fallbacks if static fetch fails). Ingest must classify those types without crashing:
+`mock_data/full_dump_demo/` (csv, log, md, png, STL stub) is in the repo. `/api/fixtures` lists it, and the UI **Sample: CNC full dump** button loads those files (with in-browser fallbacks if static fetch fails). Ingest must classify those types without crashing:
 
 | File | Expected |
 |------|----------|
 | `*.csv` | sensor + numeric stats / anomalies |
 | `*.log` | log + `error_samples` |
 | `*.md` | document, first heading in summary |
-| `*.svg` | image (`image/svg+xml`), viewBox/title/labels |
+| `*.png` | image |
 | `*.stl` stub | cad, `stats.stub`, 0 facets/triangles |
 
 ```bash

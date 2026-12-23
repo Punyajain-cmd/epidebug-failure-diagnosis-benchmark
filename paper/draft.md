@@ -30,11 +30,11 @@ The expansion adds:
 
 ## 4. Engine
 
-The engine follows a fixed pipeline. A heuristic pattern library scores domain failure modes against the presented text without reading ground truth. When an API key is present, an LLM is asked for the same structured diagnosis and the heuristic path remains the fallback. Sessions support rejection, added information, and follow-up outcomes.
+The engine follows a fixed pipeline. A heuristic pattern library scores domain failure modes against the presented text without reading ground truth. When an API key is present, an LLM is asked for the same structured diagnosis and the heuristic path remains the fallback. Every draft then runs an autonomous self-check against evidence spans and quantity cues, and may revise within a hard cap of two rounds. A separate external audit commits the lead with a falsifier and retracts it if the dump, the visible catalog record, or a follow-up already shows the claim is wrong. Sessions support rejection, added information, follow-up outcomes, and a three-role team audit.
 
 ## 5. Prototype
 
-A local web application (FastAPI) lets a researcher load a catalog case or paste a new experiment, inspect ranked hypotheses with evidence for and against, and remain in the decision loop.
+A local web application (FastAPI) lets a researcher load a catalog case or dump the full experimental record — photos, CAD, logs, sensor files, materials, and process notes — inspect ranked hypotheses with evidence for and against, and remain in the decision loop. Uploads are reduced to a bounded evidence extract before they reach a model.
 
 ## 6. Evaluation protocol
 
@@ -52,7 +52,7 @@ Failed experiments are a large, poorly captured part of the scientific record. A
 
 ## 8. Limitations
 
-Heuristic patterns cannot cover every domain. Expert validation of ground-truth chains is still incomplete (`expert_validated: false` on starter cases). LLM evaluation requires API spend and a frozen judge prompt. Ambiguous cases have a designated scoring target even when a second mechanism remains scientifically live.
+Heuristic patterns cannot cover every domain. Expert validation of ground-truth chains is still incomplete (`expert_validated: false` on starter cases). LLM evaluation requires API spend and a frozen judge prompt. Ambiguous cases have a designated scoring target even when a second mechanism remains scientifically live. The heuristic auditor only catches checks it can compute from text. A fluent wrong story that quotes the dump accurately, and that the dump does not deny, can still stand. Standing means the latest check did not land, not that the claim is true.
 
 ## References
 

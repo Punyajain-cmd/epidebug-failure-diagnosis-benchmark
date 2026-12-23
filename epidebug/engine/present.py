@@ -14,8 +14,21 @@ from epidebug.engine.session import DiagnosisSession
 from epidebug.schema import ArtifactKind, ArtifactRole, Diagnosis, ExperimentInput
 
 VIEW_CONTRACT = "0.6"
+
 # self_audit and mistake_log are additive view fields. They do not change
-# this version; older clients ignore unknown keys.
+# the contract version.
+
+
+def _self_audit_view(session: DiagnosisSession) -> dict[str, Any]:
+    from epidebug.engine.awareness import serialize_audit
+
+    return serialize_audit(session)
+
+
+def _mistake_log_view(session: DiagnosisSession) -> list[dict[str, Any]]:
+    from epidebug.engine.awareness import serialize_mistakes
+
+    return serialize_mistakes(session)
 
 # Coordinator smoke-test set: photo / CAD / sensor / log / material / process.
 CORE_EVIDENCE_IDS = ("photos", "cad", "sensors", "logs", "materials", "process")
@@ -75,16 +88,60 @@ EVIDENCE_SLOTS: list[dict[str, str]] = [
 ]
 
 
-def _self_audit_view(session: DiagnosisSession) -> dict[str, Any]:
-    from epidebug.engine.awareness import serialize_audit
+DISCLAIMER = (
+    "EpiDebug scores are uncalibrated relative rankings, not probabilities. "
+    "Do not rely on them for safety-critical decisions (batteries, pressure, "
+    "medical, structural, robotics); verify with a qualified engineer and a "
+    "discriminating test."
+)
 
-    return serialize_audit(session)
+
+def _self_check_view(diagnosis: Diagnosis) -> dict[str, Any] | None:
+    trace = diagnosis.self_correction
+    if trace is None:
+        return None
+    return {
+        "occurred": trace.occurred,
+        "confirmed": trace.confirmed,
+        "stop_reason": trace.stop_reason,
+        "rounds_used": trace.rounds_used,
+        "max_rounds": trace.max_rounds,
+        "verifier_mode": trace.verifier_mode,
+        "initial_cause": trace.initial_draft.leading_cause,
+        "final_cause": trace.final_diagnosis.leading_cause,
+        "rationale": trace.revision_rationale,
+        "mistakes": [
+            {
+                "defect_code": item.defect_code,
+                "finding_codes": list(item.finding_codes),
+                "evidence_ids": list(item.evidence_ids),
+                "cited_evidence": list(item.cited_evidence),
+                "detail": item.detail,
+            }
+            for item in trace.mistakes
+        ],
+        "rounds": [item.model_dump(mode="json") for item in trace.rounds],
+        "disclaimer": DISCLAIMER,
+    }
 
 
-def _mistake_log_view(session: DiagnosisSession) -> list[dict[str, Any]]:
-    from epidebug.engine.awareness import serialize_mistakes
+def _selfcorr_view(diagnosis: Diagnosis) -> dict[str, Any] | None:
+    """Eval-shaped trace. Transition labels are added by the eval utility."""
+    trace = diagnosis.self_correction
+    if trace is None:
+        return None
+    payload = trace.model_dump(mode="json")
+    payload["initial"] = payload.get("initial_draft")
+    payload["final"] = payload.get("final_diagnosis")
+    return payload
 
-    return serialize_mistakes(session)
+
+def confidence_band(confidence: float) -> str:
+    if confidence >= 0.7:
+        return "higher"
+    if confidence >= 0.45:
+        return "moderate"
+    return "low"
 
 
 def session_payload(session: DiagnosisSession) -> dict[str, Any]:
@@ -117,6 +174,9 @@ def build_view(session: DiagnosisSession) -> dict[str, Any]:
         "file_count": len(artifacts),
         "confidence": round(confidence, 3),
         "confidence_pct": int(round(confidence * 100)),
+        "confidence_band": confidence_band(confidence),
+        "confidence_calibrated": False,
+        "disclaimer": DISCLAIMER,
         "entropy": round(float(uncertainty.entropy or 0.0), 3),
         "competing_count": uncertainty.competing_count or len(active),
         "uncertainty_note": uncertainty.note,
@@ -153,11 +213,16 @@ def build_view(session: DiagnosisSession) -> dict[str, Any]:
         "missing": list(uncertainty.missing_information),
         "hypotheses": [_hypothesis_card(h) for h in diagnosis.hypotheses],
         "artifacts": artifacts,
+        "extracts": [card["evidence"] for card in artifacts if card.get("evidence")],
         "gallery": ingest["gallery"],
         "ingest": ingest,
         "history": list(session.history),
         "followups": [item.model_dump(mode="json") for item in session.followups],
         "rejected": dict(session.rejected),
+        "self_check": _self_check_view(diagnosis),
+        "selfcorr": _selfcorr_view(diagnosis),
+        "self_audit": _self_audit_view(session),
+        "mistake_log": _mistake_log_view(session),
         "messages": [item.model_dump(mode="json") for item in session.messages],
         "chat": {
             "turn_count": sum(1 for m in session.messages if m.role == "user"),
@@ -170,9 +235,6 @@ def build_view(session: DiagnosisSession) -> dict[str, Any]:
                 diagnosis.engine_mode,
             ),
         },
-        # Additive. Older clients ignore these. Contract version stays 0.6.
-        "self_audit": _self_audit_view(session),
-        "mistake_log": _mistake_log_view(session),
     }
 
 
@@ -255,7 +317,7 @@ def coverage_from_experiment(experiment: ExperimentInput | None) -> list[dict[st
             or ArtifactRole.SENSOR.value in roles
         ),
         "logs": ArtifactKind.LOG.value in kinds or ArtifactRole.LOG.value in roles,
-        "photos": ArtifactKind.IMAGE.value in kinds,
+        "photos": ArtifactKind.IMAGE.value in kinds or ArtifactKind.VIDEO.value in kinds,
         "context": notes["context"],
     }
     return [
@@ -374,6 +436,9 @@ def _artifact_cards(experiment: ExperimentInput | None) -> list[dict[str, Any]]:
                 "stats": art.stats or {},
                 "extracted_preview": extracted[:360],
                 "flags": _artifact_flags(art),
+                "evidence": (
+                    art.evidence.model_dump(mode="json") if art.evidence is not None else None
+                ),
             }
         )
     return cards
@@ -388,6 +453,7 @@ def _gallery(cards: list[dict[str, Any]]) -> dict[str, Any]:
         "logs": [],
         "cad": [],
         "documents": [],
+        "videos": [],
         "other": [],
     }
     group_for = {
@@ -397,6 +463,7 @@ def _gallery(cards: list[dict[str, Any]]) -> dict[str, Any]:
         "cad": "cad",
         "document": "documents",
         "notebook": "documents",
+        "video": "videos",
     }
     for card in cards:
         by_role.setdefault(card["role"], []).append(card["id"])
