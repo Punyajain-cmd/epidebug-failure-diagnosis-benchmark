@@ -1,0 +1,96 @@
+id: IN-031
+title: Unsealed Strain Gauge Drifted After Waterproofing Failed
+version: '1.0'
+domain: civil_engineering
+subdomain: structural_monitoring
+failure_category: instrumentation_artifact
+difficulty: medium
+objective: Explain a drifting strain channel on a bridge girder that shows no matching
+  deflection change.
+protocol:
+- step: 1
+  action: Bond foil gauges to the bottom flange
+  details: The waterproof coating is nicked during cable routing.
+- step: 2
+  action: Log strain through a wet week
+  details: The suspect channel walks upward.
+- step: 3
+  action: Compare with deflection and a sister gauge
+  details: Only the wet gauge drifts.
+telemetry:
+  strain:
+    description: Bottom-flange strain
+    data_type: timeseries
+    values:
+    - 120.0
+    - 122.0
+    - 180.0
+    - 240.0
+    units: microstrain
+    observations:
+    - The suspect channel climbs through the wet week.
+    - The sister gauge on the same flange stays near 120 microstrain.
+  inspection:
+    description: Gauge and deflection checks
+    data_type: text
+    observations:
+    - The waterproof coating is nicked and the gauge backing is damp.
+    - Girder deflection did not change with the strain walk.
+    - Drying and resealing the gauge returns the channel to the sister-gauge level.
+contextual_clues:
+- Traffic counts did not jump that week.
+- The logger self-test passed.
+- Temperature compensation is enabled on both channels.
+- A structural overload would have moved deflection and the sister gauge.
+ground_truth:
+  root_cause: The strain-gauge waterproofing was nicked, so moisture leaked into the
+    gauge and drifted the channel even though deflection and the sister gauge stayed
+    stable.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - Cable routing nicked the waterproof coating
+  - Rain reached the gauge backing
+  - The wet gauge drifted upward over the week
+  - Deflection and the sister gauge stayed stable until the gauge was dried and resealed
+  intervention: Dry and reseal the gauge, compare it with the sister channel under
+    the same traffic, and confirm the drift disappears.
+  key_evidence:
+  - Coating nicked and backing damp
+  - Only the suspect channel drifts
+  - Deflection unchanged
+  - Resealing restores the sister-gauge level
+  alternative_diagnoses:
+  - A real girder overload
+  - Logger failure
+  - Missing temperature compensation
+  why_alternatives_fail:
+    A real girder overload: Deflection and the sister gauge did not move.
+    Logger failure: The self-test passed and the sister channel is stable.
+    Missing temperature compensation: Compensation is enabled on both channels.
+  difficulty_justification: 'Medium: a rising strain channel looks structural unless
+    deflection and the sister gauge are compared.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - strain
+  - gauge
+  - waterproof
+  - moisture
+  - drift
+  partial_credit_causes:
+    wet strain gauge: 0.85
+    waterproofing: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by field strain-gauge waterproofing practice
+source_url: https://www.nist.gov/programs-projects/dimensional-metrology
+expert_validated: false
+tags:
+- civil
+- strain-gauge
+- waterproofing
+- monitoring
+author: EpiDebug Team

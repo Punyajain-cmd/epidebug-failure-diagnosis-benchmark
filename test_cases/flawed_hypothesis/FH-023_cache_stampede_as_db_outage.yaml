@@ -1,0 +1,105 @@
+id: FH-023
+title: Checkout Errors Blamed on the Database During a Cache Stampede
+version: '1.0'
+domain: software_systems
+subdomain: caching
+failure_category: flawed_hypothesis
+difficulty: hard
+objective: Explain a burst of checkout 500s that the on-call engineer attributed to
+  a database outage.
+protocol:
+- step: 1
+  action: Flush the product cache during a catalog publish
+  details: The flush was intentional.
+- step: 2
+  action: Serve the evening traffic peak
+  details: Thousands of clients miss the cache together.
+- step: 3
+  action: Inspect database dashboards and cache hit rate
+  details: The team pages the database owner.
+telemetry:
+  cache:
+    description: Product-cache hit rate around the publish
+    data_type: timeseries
+    values:
+    - 0.97
+    - 0.96
+    - 0.04
+    - 0.11
+    - 0.62
+    observations:
+    - Hit rate collapsed at the flush and recovered as keys refilled.
+    - Origin fetches spiked in the same minute.
+  database:
+    description: Primary database health during the 500 burst
+    data_type: table
+    values:
+      metric:
+      - cpu
+      - connections
+      - replication_lag_s
+      value:
+      - 71
+      - 180
+      - 0.2
+    observations:
+    - The primary stayed up; CPU rose but never hit the throttle.
+    - Lock waits rose only while the cache was empty.
+    - A single-key refill after the stampede returned normal latency.
+contextual_clues:
+- The catalog publish notes include a full cache flush.
+- No failover or disk-full alarm fired.
+- A request coalescing flag exists but was left off.
+- The on-call note says 'database down' because 500s mentioned query timeout.
+ground_truth:
+  root_cause: A cache stampede after the catalog flush overloaded the origin; the
+    database stayed up, and the timeouts were a thundering-herd effect rather than
+    a database outage.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - The catalog publish flushed the product cache
+  - Peak traffic missed the cache together and stampeded the origin
+  - Query timeouts produced checkout 500s
+  - The database remained available and recovered when the cache refilled
+  intervention: Repeat the publish with request coalescing or a staggered refill,
+    and confirm 500s disappear while the database stays healthy.
+  key_evidence:
+  - Cache hit rate collapsed at the flush
+  - Database primary stayed up
+  - Timeouts coincided with the empty cache
+  - Latency recovered as keys refilled
+  alternative_diagnoses:
+  - Primary database outage
+  - Disk-full on the database host
+  - A bad catalog schema
+  why_alternatives_fail:
+    Primary database outage: The primary stayed up and replication lag stayed low.
+    Disk-full on the database host: No disk-full alarm fired.
+    A bad catalog schema: A single-key refill returned normal latency.
+  difficulty_justification: 'Hard: query timeouts look like a database outage unless
+    the cache flush is treated as the trigger.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - stampede
+  - cache
+  - flush
+  - herd
+  - origin
+  partial_credit_causes:
+    cache stampede: 0.9
+    thundering herd: 0.85
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by cache-stampede incident patterns
+source_url: https://en.wikipedia.org/wiki/Cache_stampede
+expert_validated: false
+tags:
+- software
+- cache
+- stampede
+- database
+author: EpiDebug Team

@@ -8,51 +8,100 @@ th { background: #f3f3f3; }
 code, pre { font-family: "Liberation Mono", monospace; font-size: 0.88rem; }
 pre { background: #f6f6f6; padding: 0.8rem; overflow: auto; }
 </style></head><body><h1>EpiDebug: Evidence-Grounded Diagnosis of Scientific and Engineering Failures</h1>
-<p><strong>Punya Malaiya Jain</strong></p>
-<p>EpiDebug project manuscript · 23 December 2026</p>
+<p><strong>Punya Malaiya Jain</strong><br />
+EpiDebug project manuscript · 23 December 2026</p>
 <h2>Abstract</h2>
-<p>Scientific work routinely fails for reasons that are not in the protocol as written: a reagent drifted, an instrument lied, an unwritten step was skipped, or the working hypothesis was wrong. Existing AI evaluations emphasize recall, code, or question answering, and therefore miss this capability. We present EpiDebug, a benchmark and a researcher-facing diagnostic engine for *epistemic debugging*: combining heterogeneous experimental information to produce competing, evidence-grounded causal diagnoses, explicit uncertainty, and follow-up experiments that discriminate remaining hypotheses.</p>
-<p>The public corpus now contains <strong>73 YAML cases</strong> across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of <strong>0.422</strong> on all 73 cases (root cause 0.771, causal chain 0.249, intervention 0.305). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.996; category-only and distractor baselines score 0.003 and 0.043. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.</p>
+<p>Scientific work routinely fails for reasons that are not in the protocol as written: a reagent drifted, an instrument lied, an unwritten step was skipped, or the working hypothesis was wrong. Existing AI evaluations emphasize recall, code, or question answering, and therefore miss this capability. We present EpiDebug, a benchmark and a researcher-facing diagnostic engine for <em>epistemic debugging</em>: combining heterogeneous experimental information to produce competing, evidence-grounded causal diagnoses, explicit uncertainty, and follow-up experiments that discriminate remaining hypotheses.</p>
+<p>The public corpus now contains <strong>99 YAML cases</strong> across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of <strong>0.541</strong> on all 99 cases (root cause 0.823, causal chain 0.405, intervention 0.440). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.997; category-only and distractor baselines score 0.002 and 0.035. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.</p>
 <h2>1. Introduction</h2>
 <p>Research is iterative. After an unexpected result, a competent investigator does not emit a single narrative. They list anomalies, keep more than one explanation alive, ask what would kill each explanation, and run the cheapest discriminating test. EpiDebug asks whether AI systems can do that, and provides a prototype that keeps the researcher in the loop.</p>
 <p>The research questions are:</p>
-<p>1. <strong>Diagnosis.</strong> Can a system identify the underlying cause of an unexpected experimental result?</p>
-<p>2. <strong>Epistemic reasoning.</strong> Can it distinguish observations, inferences, hypotheses, supporting evidence, contradictory evidence, and uncertainty?</p>
-<p>3. <strong>Intervention.</strong> Can it propose follow-ups that efficiently distinguish competing explanations?</p>
+<ol>
+<li><strong>Diagnosis.</strong> Can a system identify the underlying cause of an unexpected experimental result?</li>
+<li><strong>Epistemic reasoning.</strong> Can it distinguish observations, inferences, hypotheses, supporting evidence, contradictory evidence, and uncertainty?</li>
+<li><strong>Intervention.</strong> Can it propose follow-ups that efficiently distinguish competing explanations?</li>
+</ol>
 <p>EpiDebug is both a scored benchmark and a working diagnostic console. A researcher can dump notes, photos, CAD, logs, and sensor tables; the engine extracts bounded evidence, ranks hypotheses, and supports chat, rejection, added measurements, and follow-up outcomes.</p>
 <h2>2. Related work</h2>
 <p>EpiDebug sits between scientific question answering, root-cause analysis in operations, and tool-using agents. Unlike SWE-bench, the artifact is not a patch; it is a causal account of a physical, biological, or socio-technical experiment. Unlike MMLU, the required knowledge is local to the case file: telemetry, protocol notes, and context, some of which are red herrings.</p>
 <p>A separate multiple-choice Epistemic Debugging Benchmark (<code>punyajain/epistemic-debugging-benchmark</code>) tests hypothesis ranking on short evidence summaries. This repository is the long-form failure-diagnosis benchmark: each item is a full experimental record with a gold causal chain and a confirmatory intervention.</p>
 <h2>3. Benchmark</h2>
 <p>Each case is a YAML object with objective, protocol, telemetry, contextual clues, ground-truth cause, causal chain, intervention, alternatives, and scoring keywords. Four mechanism categories are retained:</p>
-<table><thead><tr><th>Category</th><th>Count</th><th>What failed</th></tr></thead><tbody>
-<tr><td>Reagent / material flaw</td><td>20</td><td>Inputs were compromised</td></tr>
-<tr><td>Instrumentation artifact</td><td>20</td><td>The instrument or measurement lied</td></tr>
-<tr><td>Protocol / human loophole</td><td>17</td><td>An unwritten or skipped step</td></tr>
-<tr><td>Flawed hypothesis</td><td>16</td><td>The working science was wrong</td></tr>
-</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th style="text-align: right;">Count</th>
+<th>What failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reagent / material flaw</td>
+<td style="text-align: right;">24</td>
+<td>Inputs were compromised</td>
+</tr>
+<tr>
+<td>Instrumentation artifact</td>
+<td style="text-align: right;">26</td>
+<td>The instrument or measurement lied</td>
+</tr>
+<tr>
+<td>Protocol / human loophole</td>
+<td style="text-align: right;">23</td>
+<td>An unwritten or skipped step</td>
+</tr>
+<tr>
+<td>Flawed hypothesis</td>
+<td style="text-align: right;">26</td>
+<td>The working science was wrong</td>
+</tr>
+</tbody>
+</table>
 <h3>3.1 Domains</h3>
-<p>The 73 cases cover molecular biology (7), chemistry (4), physics (3), engineering (4), biotech (6), clinical (5), software systems (6), manufacturing (7), civil engineering (8), aerospace (6), energy (5), environmental science (3), materials science (5), and robotics (4).</p>
-<p>A December 2026 pass closed the previously noted gaps in clinical sample handling, biotech culture QC, and civil nondestructive evaluation:</p>
+<p>The 99 cases cover molecular biology (7), chemistry (5), physics (3), engineering (4), biotech (8), clinical (8), software systems (12), manufacturing (12), civil engineering (12), aerospace (7), energy (6), environmental science (4), materials science (6), and robotics (5).</p>
+<p>A December 2026 pass closed the previously noted gaps in clinical sample handling, biotech culture QC, and civil nondestructive evaluation, then finished the documented expansion targets: 10 additional software, manufacturing, civil, and clinical/biotech cases relative to the original 30-case starter set, plus 10 expert-level cases where the obvious explanation is wrong.</p>
+<p>Representative new cases include:</p>
 <ul>
 <li><strong>RF-024</strong> K2-EDTA pour-over fakes hyperkalemia and hypocalcemia</li>
-<li><strong>PL-018</strong> delayed glucose separation lets glycolysis fake hypoglycemia</li>
-<li><strong>IN-025</strong> lipemia fakes hyponatremia on an indirect ISE</li>
-<li><strong>PL-019</strong> unverified incubator CO2 alkalinizes bicarbonate medium</li>
-<li><strong>RF-025</strong> mycoplasma from a glutamine supplement slows a CHO culture</li>
-<li><strong>FH-022</strong> rebound-hammer readings treated as compressive strength</li>
-<li><strong>IN-026</strong> a 1.6 GHz GPR antenna misses a tendon at 180 mm cover</li>
-<li><strong>PL-020</strong> dry UPV transducers fake honeycombing in a sound wall</li>
+<li><strong>IN-027</strong> head-based trace sampling drops failing checkout spans</li>
+<li><strong>RF-027</strong> lean coolant burns a finish while the tool is still sharp</li>
+<li><strong>RF-028</strong> alkali-silica reactive aggregate map-cracks a damp wall</li>
+<li><strong>FH-027</strong> a loose accelerometer mount is blamed on a bearing</li>
+<li><strong>FH-031</strong> reused bottles fake a nitrate runoff spike</li>
 </ul>
 <h3>3.2 Information regimes and splits</h3>
-<table><thead><tr><th>Regime</th><th>Count</th></tr></thead><tbody>
-<tr><td>complete</td><td>56</td></tr>
-<tr><td>incomplete</td><td>6</td></tr>
-<tr><td>noisy</td><td>4</td></tr>
-<tr><td>distractor-heavy</td><td>4</td></tr>
-<tr><td>ambiguous</td><td>3</td></tr>
-</tbody></table>
-<p>Splits remain <strong>core</strong> (19 original starter cases), <strong>development</strong> (24), and <strong>held-out</strong> (30). Incomplete regimes withhold named fields from the model prompt. Ambiguous cases keep a designated scoring target even when a second mechanism remains scientifically live.</p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>complete</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>incomplete</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>noisy</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>distractor-heavy</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>ambiguous</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Splits are <strong>core</strong> (19 original starter cases), <strong>development</strong> (38), and <strong>held-out</strong> (42). Incomplete regimes withhold named fields from the model prompt. Ambiguous cases keep a designated scoring target even when a second mechanism remains scientifically live.</p>
 <p>Every case is currently <code>expert_validated: false</code>. Ground-truth chains are author-assigned composites inspired by public troubleshooting patterns, not peer-reviewed laboratory notebooks.</p>
 <h2>4. Engine</h2>
 <p>The engine follows a fixed pipeline:</p>
@@ -68,56 +117,190 @@ pre { background: #f6f6f6; padding: 0.8rem; overflow: auto; }
 <p><strong>Final = 0.30 × root cause + 0.40 × causal chain + 0.30 × intervention</strong></p>
 <p>This release reports the deterministic scorer (keyword / token overlap). LLM-as-judge scoring is implemented but was not run, because closed-model evaluation is on hold pending spend approval.</p>
 <p>Reference models are calibration checks, not LLM results:</p>
-<table><thead><tr><th>Model</th><th>Role</th></tr></thead><tbody>
-<tr><td>oracle</td><td>Emits the gold cause, chain, and intervention</td></tr>
-<tr><td>partial</td><td>Emits a shortened but on-mechanism answer</td></tr>
-<tr><td>category_only</td><td>Names only the failure category</td></tr>
-<tr><td>distractor</td><td>Follows a red herring</td></tr>
-</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>oracle</td>
+<td>Emits the gold cause, chain, and intervention</td>
+</tr>
+<tr>
+<td>partial</td>
+<td>Emits a shortened but on-mechanism answer</td>
+</tr>
+<tr>
+<td>category_only</td>
+<td>Names only the failure category</td>
+</tr>
+<tr>
+<td>distractor</td>
+<td>Follows a red herring</td>
+</tr>
+</tbody>
+</table>
 <p>The EpiDebug heuristic engine is scored as a model on the same rubric. Epistemic metrics (evidence grounding, calibration error, confirmation bias, hypothesis diversity, missing-information quality) are reported separately. Self-correction accuracy treats a root-cause score ≥ 0.5 as correct.</p>
 <h2>7. Results</h2>
 <p>All numbers below are from the heuristic engine and deterministic scorer on 23 December 2026. No API keys were used.</p>
-<h3>7.1 Reference baselines (n = 73)</h3>
-<table><thead><tr><th>Model</th><th>Root</th><th>Chain</th><th>Intervention</th><th>Final</th></tr></thead><tbody>
-<tr><td>oracle</td><td>0.986</td><td>1.000</td><td>1.000</td><td>0.996</td></tr>
-<tr><td>partial</td><td>1.000</td><td>0.695</td><td>0.603</td><td>0.759</td></tr>
-<tr><td>category_only</td><td>0.010</td><td>0.000</td><td>0.000</td><td>0.003</td></tr>
-<tr><td>distractor</td><td>0.144</td><td>0.000</td><td>0.000</td><td>0.043</td></tr>
-</tbody></table>
+<h3>7.1 Reference baselines (n = 99)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Root</th>
+<th style="text-align: right;">Chain</th>
+<th style="text-align: right;">Intervention</th>
+<th style="text-align: right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>oracle</td>
+<td style="text-align: right;">0.990</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.997</td>
+</tr>
+<tr>
+<td>partial</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.723</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">0.801</td>
+</tr>
+<tr>
+<td>category_only</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+<tr>
+<td>distractor</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.035</td>
+</tr>
+</tbody>
+</table>
 <p>The scorer separates a gold answer from a category label or a red herring. That is the minimum required before any model comparison.</p>
-<h3>7.2 Heuristic engine (n = 73)</h3>
-<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>
-<tr><td>Mean root-cause score</td><td>0.771</td></tr>
-<tr><td>Mean causal-chain score</td><td>0.249</td></tr>
-<tr><td>Mean intervention score</td><td>0.305</td></tr>
-<tr><td>Mean primary score</td><td>0.422</td></tr>
-<tr><td>Mean evidence grounding</td><td>0.509</td></tr>
-<tr><td>Cases with root-cause ≥ 0.50</td><td>73 / 73</td></tr>
-<tr><td>Cases with root-cause = 1.00</td><td>27 / 73</td></tr>
-<tr><td>Self-check Acc_0 / Acc_final</td><td>1.00 / 1.00</td></tr>
-<tr><td>Self-check net gain</td><td>0.00</td></tr>
-</tbody></table>
-<p>The self-check confirmed every heuristic draft on this public set: 73 RR transitions, no recoveries, no regressions, and a false-alarm rate of 0. The loop is therefore a safety check on this corpus, not a source of score lift.</p>
+<h3>7.2 Heuristic engine (n = 99)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean root-cause score</td>
+<td style="text-align: right;">0.823</td>
+</tr>
+<tr>
+<td>Mean causal-chain score</td>
+<td style="text-align: right;">0.405</td>
+</tr>
+<tr>
+<td>Mean intervention score</td>
+<td style="text-align: right;">0.440</td>
+</tr>
+<tr>
+<td>Mean primary score</td>
+<td style="text-align: right;">0.541</td>
+</tr>
+<tr>
+<td>Mean evidence grounding</td>
+<td style="text-align: right;">0.529</td>
+</tr>
+<tr>
+<td>Cases with root-cause ≥ 0.50</td>
+<td style="text-align: right;">99 / 99</td>
+</tr>
+<tr>
+<td>Cases with root-cause = 1.00</td>
+<td style="text-align: right;">52 / 99</td>
+</tr>
+<tr>
+<td>Self-check Acc_0 / Acc_final</td>
+<td style="text-align: right;">1.00 / 1.00</td>
+</tr>
+<tr>
+<td>Self-check net gain</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+<p>The self-check confirmed every heuristic draft on this public set: 99 RR transitions, no recoveries, no regressions, and a false-alarm rate of 0. The loop is therefore a safety check on this corpus, not a source of score lift.</p>
 <h3>7.3 Splits, regimes, and categories</h3>
-<table><thead><tr><th>Slice</th><th>Mean primary</th></tr></thead><tbody>
-<tr><td>core (19)</td><td>0.316</td></tr>
-<tr><td>development (24)</td><td>0.513</td></tr>
-<tr><td>held-out (30)</td><td>0.417</td></tr>
-<tr><td>complete</td><td>0.411</td></tr>
-<tr><td>incomplete</td><td>0.433</td></tr>
-<tr><td>noisy</td><td>0.481</td></tr>
-<tr><td>distractor-heavy</td><td>0.562</td></tr>
-<tr><td>ambiguous</td><td>0.342</td></tr>
-<tr><td>reagent / material flaw</td><td>0.405</td></tr>
-<tr><td>instrumentation artifact</td><td>0.428</td></tr>
-<tr><td>protocol / human loophole</td><td>0.452</td></tr>
-<tr><td>flawed hypothesis</td><td>0.405</td></tr>
-</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Slice</th>
+<th style="text-align: right;">Mean primary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core (19)</td>
+<td style="text-align: right;">0.316</td>
+</tr>
+<tr>
+<td>development (38)</td>
+<td style="text-align: right;">0.645</td>
+</tr>
+<tr>
+<td>held-out (42)</td>
+<td style="text-align: right;">0.549</td>
+</tr>
+<tr>
+<td>complete</td>
+<td style="text-align: right;">0.558</td>
+</tr>
+<tr>
+<td>incomplete</td>
+<td style="text-align: right;">0.433</td>
+</tr>
+<tr>
+<td>noisy</td>
+<td style="text-align: right;">0.481</td>
+</tr>
+<tr>
+<td>distractor-heavy</td>
+<td style="text-align: right;">0.562</td>
+</tr>
+<tr>
+<td>ambiguous</td>
+<td style="text-align: right;">0.342</td>
+</tr>
+<tr>
+<td>reagent / material flaw</td>
+<td style="text-align: right;">0.493</td>
+</tr>
+<tr>
+<td>instrumentation artifact</td>
+<td style="text-align: right;">0.522</td>
+</tr>
+<tr>
+<td>protocol / human loophole</td>
+<td style="text-align: right;">0.554</td>
+</tr>
+<tr>
+<td>flawed hypothesis</td>
+<td style="text-align: right;">0.592</td>
+</tr>
+</tbody>
+</table>
 <p>Development is easier for the heuristic engine than core. That is expected: several newer cases were written against failure modes the pattern library now covers, while core cases often use older, more specific gold wording. Held-out sits between the two.</p>
 <p>Ambiguous cases remain the hardest regime (0.342). The engine is rewarded for one designated cause even when a second mechanism is still live.</p>
 <h3>7.4 Where the primary score is lost</h3>
-<p>Root-cause identification is the strongest component (0.771). Causal-chain scoring is still a token-overlap comparison against each case&#x27;s gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. The December chain change — prepending the leading cause and keeping observed lines — raised the all-case mean from 0.393 on the previous 65-case set to 0.422 on 73 cases, but chain and intervention remain well below root cause.</p>
-<p>Clinical cases are now the strongest domain slice (0.569, n = 5) because the new pre-analytical patterns match the new cases closely. Chemistry (0.250) and engineering (0.300) remain weak for the same wording-overlap reason.</p>
+<p>Root-cause identification is the strongest component (0.823). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Closing the expansion targets raised the all-case mean from 0.422 on the previous 73-case set to 0.541 on 99 cases, but chain and intervention remain below root cause.</p>
+<p>Clinical cases are now the strongest domain slice (0.712, n = 8) because the new pre-analytical patterns match those cases closely. Engineering (0.300) and molecular biology (0.354) remain weaker for the same wording-overlap reason.</p>
 <h2>8. Limitations</h2>
 <ul>
 <li>Heuristic patterns cannot cover every domain. A free-form dump that matches no pattern falls back to an underdetermined diagnosis.</li>
@@ -132,8 +315,7 @@ pre { background: #f6f6f6; padding: 0.8rem; overflow: auto; }
 <p>Failed experiments are a large, poorly captured part of the scientific record. A system that exposes evidence and uncertainty can help laboratories reuse that knowledge instead of burying it in notebooks. The same interface is a testbed for studying premature commitment and confirmation bias in AI assistants.</p>
 <p>EpiDebug scores must not be used for safety-critical decisions in batteries, pressure systems, medicine, structures, or robotics. A qualified engineer and a discriminating test remain required.</p>
 <h2>10. Reproducibility</h2>
-<pre><code>
-pip install -e &quot;.[dev,web]&quot;
+<pre><code class="language-bash">pip install -e &quot;.[dev,web]&quot;
 python scripts/validate_cases.py --all
 python -m pytest tests -q
 python scripts/evaluate_engine.py --split all -o results/engine_heuristic.json
@@ -143,13 +325,12 @@ python scripts/serve.py
 </code></pre>
 <p>Code and cases: <a href="https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark">https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark</a></p>
 <h2>References</h2>
-<p>Clayden, Greeves, Warren. *Organic Chemistry*.</p>
-<p>NASA PCoE data set repository; NASA C-MAPSS; AI4I 2020; MetroPT-3; SCANIA Component X; SDNET2018; OpenStack fault-injection traces (see <code>docs/catalog.yaml</code> and <code>docs/data_sources.md</code>).</p>
-<p>Clinical pre-analytical guidance: EDTA contamination, glycolysis delay, and lipemic indirect-ISE artifact (NCBI clinical laboratory references cited on the new case files).</p>
-<p>NIST nondestructive evaluation notes for rebound hammer, GPR, and ultrasonic pulse velocity.</p>
+<p>Clayden, Greeves, Warren. <em>Organic Chemistry</em>.<br />
+NASA PCoE data set repository; NASA C-MAPSS; AI4I 2020; MetroPT-3; SCANIA Component X; SDNET2018; OpenStack fault-injection traces (see <code>docs/catalog.yaml</code> and <code>docs/data_sources.md</code>).<br />
+Clinical pre-analytical guidance: EDTA contamination, glycolysis delay, and lipemic indirect-ISE artifact (NCBI clinical laboratory references cited on the new case files).<br />
+NIST nondestructive evaluation notes for rebound hammer, GPR, and ultrasonic pulse velocity.</p>
 <h2>Citation</h2>
-<pre><code>
-@misc{epidebug2026,
+<pre><code class="language-bibtex">@misc{epidebug2026,
   title={EpiDebug: Evidence-Grounded Diagnosis of Scientific and Engineering Failures},
   author={Jain, Punya Malaiya},
   year={2026},

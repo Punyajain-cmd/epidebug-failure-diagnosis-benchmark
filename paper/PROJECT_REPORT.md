@@ -14,14 +14,15 @@ The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sen
 
 | Component | Status |
 |-----------|--------|
-| 73 validated YAML cases, 14 domains, 4 categories, 5 regimes | Complete |
-| Splits: core 19 / development 24 / held-out 30 | Complete |
+| 99 validated YAML cases, 14 domains, 4 categories, 5 regimes | Complete |
+| Splits: core 19 / development 38 / held-out 42 | Complete |
+| Documented expansion targets | Complete |
 | Heuristic engine with pattern library, self-check, evidence grounding | Complete |
 | Optional OpenAI / Anthropic routing with heuristic fallback | Complete; no paid run in this release |
 | Multimodal ingest and bounded evidence extracts | Complete |
 | FastAPI researcher UI, chat, HITL, dump fixtures | Complete |
 | Deterministic scorer, reference models, HTML reports | Complete |
-| Test suite | 257 passed, 1 skipped |
+| Test suite | 270 passed, 1 skipped |
 | Manuscript | `paper/draft.md` |
 
 ## How to run
@@ -41,28 +42,56 @@ python scripts/serve.py
 
 | System | Mean primary score |
 |--------|-------------------:|
-| Oracle reference | 0.996 |
-| Partial reference | 0.759 |
-| EpiDebug heuristic engine | 0.422 |
-| Distractor reference | 0.043 |
-| Category-only reference | 0.003 |
+| Oracle reference | 0.997 |
+| Partial reference | 0.801 |
+| EpiDebug heuristic engine | 0.541 |
+| Distractor reference | 0.035 |
+| Category-only reference | 0.002 |
 
-Engine component means: root cause **0.771**, causal chain **0.249**, intervention **0.305**. Every public case scores at least 0.50 on root cause.
+Engine component means: root cause **0.823**, causal chain **0.405**, intervention **0.440**. Every public case scores at least 0.50 on root cause.
 
 ## Case inventory
 
-73 cases. New in this completion pass:
+99 cases. The documented expansion targets in `docs/data_sources.md` are now met:
+
+| Target | Status |
+|--------|--------|
+| 10 additional software/system cases | software_systems now 12 (was 2 in the starter set) |
+| 10 additional manufacturing cases | manufacturing now 12 (was 2) |
+| 10 additional civil/structural cases | civil_engineering now 12 (was 2) |
+| 10 additional clinical/biotech cases | clinical + biotech now 16 (was 6) |
+| 10 expert-level cases where the obvious explanation is wrong | 10 cases marked `difficulty: expert` |
+
+New in this expansion-completion pass:
 
 | ID | Domain | Failure |
 |----|--------|---------|
-| RF-024 | clinical | EDTA pour-over |
-| PL-018 | clinical | delayed glucose separation |
-| IN-025 | clinical | lipemic indirect ISE |
-| PL-019 | biotech | unverified incubator CO2 |
-| RF-025 | biotech | mycoplasma from supplement |
-| FH-022 | civil | rebound hammer as strength |
-| IN-026 | civil | GPR antenna penetration |
-| PL-020 | civil | UPV poor coupling |
+| IN-027 | software | head sampling dropped error spans |
+| PL-021 | software | liveness probe timeout restarts |
+| FH-023 | software | cache stampede blamed on the database |
+| RF-026 | software | stale CA bundle |
+| IN-028 | software | coarse histogram buckets |
+| PL-022 | software | canary flag left on |
+| IN-029 | manufacturing | CMM stylus used after a crash |
+| PL-023 | manufacturing | skipped first-article inspection |
+| RF-027 | manufacturing | lean coolant concentration |
+| FH-024 | manufacturing | SPC wrong subgroup size |
+| IN-030 | manufacturing | laser tracker without atmosphere compensation |
+| PL-024 | civil | forms stripped before cure strength |
+| RF-028 | civil | alkali-silica reactive aggregate |
+| FH-025 | civil | deflection treated as strength failure |
+| IN-031 | civil | strain-gauge waterproofing leak |
+| IN-032 | clinical | icteric Jaffe creatinine |
+| RF-029 | clinical | expired immunoassay calibrator |
+| PL-025 | clinical | prolonged tourniquet |
+| PL-026 | biotech | culture kept past passage limit |
+| FH-026 | biotech | over-confluence mistaken for contamination |
+| FH-027 | aerospace | loose accelerometer blamed on a bearing |
+| FH-028 | energy | hot storage fade blamed on cycling |
+| FH-029 | robotics | wheel slip blamed on the map |
+| FH-030 | chemistry | leftover Boc blamed on the catalyst |
+| FH-031 | environmental | bottle contamination blamed on runoff |
+| FH-032 | materials | hardness scale mix-up |
 
 ## Limits that remain
 

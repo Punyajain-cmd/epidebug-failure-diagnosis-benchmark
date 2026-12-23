@@ -1,0 +1,96 @@
+id: FH-029
+title: Localization Failure Blamed on the Map After Wheel Slip
+version: '1.0'
+domain: robotics
+subdomain: mobile_localization
+failure_category: flawed_hypothesis
+difficulty: expert
+objective: Explain why a warehouse robot lost localization on a wet aisle after a
+  map update.
+protocol:
+- step: 1
+  action: Upload a routine map refresh
+  details: The refresh does not change the wet aisle geometry.
+- step: 2
+  action: Drive the robot through a recently mopped aisle
+  details: Wheel odometry jumps ahead of lidar.
+- step: 3
+  action: Blame the new map and roll it back
+  details: The dry aisle still localizes on the new map.
+telemetry:
+  odometry:
+    description: Wheel odometry versus lidar pose
+    data_type: timeseries
+    values:
+    - 0.0
+    - 0.4
+    - 1.6
+    - 2.4
+    units: m disagreement
+    observations:
+    - Wheel travel exceeds lidar displacement on the wet floor.
+    - The disagreement starts at the mopped section, not at the map boundary.
+  map:
+    description: Map and floor checks
+    data_type: text
+    observations:
+    - The new map matches the aisle walls.
+    - The dry aisle localizes on the same new map.
+    - Drying the floor restores agreement between wheels and lidar.
+contextual_clues:
+- The obvious story is a bad map because the failure followed a map upload.
+- The floor was mopped just before the run.
+- Lidar still sees the walls.
+- Wheel slip inflates odometry without moving the robot as far.
+ground_truth:
+  root_cause: Wheel slip on the wet floor inflated odometry and broke localization;
+    the new map was consistent, and the dry aisle still worked.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - The aisle was mopped and left wet
+  - Drive wheels slipped and odometry over-counted travel
+  - The pose filter disagreed with lidar and localization failed
+  - The same new map worked on the dry aisle and after the floor dried
+  intervention: Dry the aisle or reduce acceleration, repeat the run on the new map,
+    and compare wheel travel with lidar displacement.
+  key_evidence:
+  - Floor recently mopped
+  - Wheel travel exceeds lidar displacement
+  - Dry aisle localizes on the new map
+  - Drying the floor restores agreement
+  alternative_diagnoses:
+  - A bad map update
+  - Lidar failure
+  - A planner bug
+  why_alternatives_fail:
+    A bad map update: The dry aisle works on the same map and the walls match.
+    Lidar failure: Lidar still sees the walls.
+    A planner bug: The disagreement starts at the wet section.
+  difficulty_justification: 'Expert: the failure follows a map upload, so the obvious
+    map rollback is the wrong fix.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - slip
+  - wheel
+  - wet
+  - odometry
+  - lidar
+  partial_credit_causes:
+    wheel slip: 0.9
+    wet floor: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by mobile-robot wheel-slip localization failures
+source_url: https://www.nist.gov/programs-projects/dimensional-metrology
+expert_validated: false
+tags:
+- robotics
+- slip
+- localization
+- odometry
+- expert
+author: EpiDebug Team

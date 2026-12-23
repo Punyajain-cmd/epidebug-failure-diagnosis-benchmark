@@ -187,6 +187,71 @@ def test_engine_scores_as_model(all_cases):
             "reagent_material_flaw",
             ("mycoplasma", "pcr", "hoechst", "glutamine", "contamination"),
         ),
+        (
+            "IN-027",
+            "instrumentation_artifact",
+            ("sampling", "trace", "span", "head"),
+        ),
+        (
+            "PL-021",
+            "protocol_human_loophole",
+            ("liveness", "probe", "timeout", "restart"),
+        ),
+        (
+            "FH-023",
+            "flawed_hypothesis",
+            ("stampede", "cache", "flush", "herd"),
+        ),
+        (
+            "RF-026",
+            "reagent_material_flaw",
+            ("bundle", "certificate", "tls", "authority"),
+        ),
+        (
+            "IN-029",
+            "instrumentation_artifact",
+            ("cmm", "stylus", "crash", "qualification"),
+        ),
+        (
+            "RF-027",
+            "reagent_material_flaw",
+            ("coolant", "concentration", "refractometer", "lean"),
+        ),
+        (
+            "PL-024",
+            "protocol_human_loophole",
+            ("strip", "forms", "cure", "cylinder"),
+        ),
+        (
+            "RF-028",
+            "reagent_material_flaw",
+            ("alkali", "silica", "aggregate", "gel"),
+        ),
+        (
+            "IN-032",
+            "instrumentation_artifact",
+            ("icteric", "jaffe", "creatinine", "bilirubin"),
+        ),
+        (
+            "PL-026",
+            "protocol_human_loophole",
+            ("passage", "bank", "reporter", "culture"),
+        ),
+        (
+            "FH-027",
+            "flawed_hypothesis",
+            ("accelerometer", "mount", "bearing", "vibration"),
+        ),
+        (
+            "FH-029",
+            "flawed_hypothesis",
+            ("slip", "wheel", "odometry", "lidar"),
+        ),
+        (
+            "FH-032",
+            "flawed_hypothesis",
+            ("hardness", "hrc", "hrb", "rockwell"),
+        ),
     ],
 )
 def test_heuristic_covers_new_domain_cases(all_cases, case_id, category, keywords):

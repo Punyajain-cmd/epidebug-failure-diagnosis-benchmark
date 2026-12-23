@@ -7,7 +7,7 @@ EpiDebug project manuscript · 23 December 2026
 
 Scientific work routinely fails for reasons that are not in the protocol as written: a reagent drifted, an instrument lied, an unwritten step was skipped, or the working hypothesis was wrong. Existing AI evaluations emphasize recall, code, or question answering, and therefore miss this capability. We present EpiDebug, a benchmark and a researcher-facing diagnostic engine for *epistemic debugging*: combining heterogeneous experimental information to produce competing, evidence-grounded causal diagnoses, explicit uncertainty, and follow-up experiments that discriminate remaining hypotheses.
 
-The public corpus now contains **73 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.422** on all 73 cases (root cause 0.771, causal chain 0.249, intervention 0.305). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.996; category-only and distractor baselines score 0.003 and 0.043. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
+The public corpus now contains **99 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.541** on all 99 cases (root cause 0.823, causal chain 0.405, intervention 0.440). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.997; category-only and distractor baselines score 0.002 and 0.035. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
 
 ## 1. Introduction
 
@@ -33,37 +33,37 @@ Each case is a YAML object with objective, protocol, telemetry, contextual clues
 
 | Category | Count | What failed |
 |----------|------:|-------------|
-| Reagent / material flaw | 20 | Inputs were compromised |
-| Instrumentation artifact | 20 | The instrument or measurement lied |
-| Protocol / human loophole | 17 | An unwritten or skipped step |
-| Flawed hypothesis | 16 | The working science was wrong |
+| Reagent / material flaw | 24 | Inputs were compromised |
+| Instrumentation artifact | 26 | The instrument or measurement lied |
+| Protocol / human loophole | 23 | An unwritten or skipped step |
+| Flawed hypothesis | 26 | The working science was wrong |
 
 ### 3.1 Domains
 
-The 73 cases cover molecular biology (7), chemistry (4), physics (3), engineering (4), biotech (6), clinical (5), software systems (6), manufacturing (7), civil engineering (8), aerospace (6), energy (5), environmental science (3), materials science (5), and robotics (4).
+The 99 cases cover molecular biology (7), chemistry (5), physics (3), engineering (4), biotech (8), clinical (8), software systems (12), manufacturing (12), civil engineering (12), aerospace (7), energy (6), environmental science (4), materials science (6), and robotics (5).
 
-A December 2026 pass closed the previously noted gaps in clinical sample handling, biotech culture QC, and civil nondestructive evaluation:
+A December 2026 pass closed the previously noted gaps in clinical sample handling, biotech culture QC, and civil nondestructive evaluation, then finished the documented expansion targets: 10 additional software, manufacturing, civil, and clinical/biotech cases relative to the original 30-case starter set, plus 10 expert-level cases where the obvious explanation is wrong.
+
+Representative new cases include:
 
 - **RF-024** K2-EDTA pour-over fakes hyperkalemia and hypocalcemia
-- **PL-018** delayed glucose separation lets glycolysis fake hypoglycemia
-- **IN-025** lipemia fakes hyponatremia on an indirect ISE
-- **PL-019** unverified incubator CO2 alkalinizes bicarbonate medium
-- **RF-025** mycoplasma from a glutamine supplement slows a CHO culture
-- **FH-022** rebound-hammer readings treated as compressive strength
-- **IN-026** a 1.6 GHz GPR antenna misses a tendon at 180 mm cover
-- **PL-020** dry UPV transducers fake honeycombing in a sound wall
+- **IN-027** head-based trace sampling drops failing checkout spans
+- **RF-027** lean coolant burns a finish while the tool is still sharp
+- **RF-028** alkali-silica reactive aggregate map-cracks a damp wall
+- **FH-027** a loose accelerometer mount is blamed on a bearing
+- **FH-031** reused bottles fake a nitrate runoff spike
 
 ### 3.2 Information regimes and splits
 
 | Regime | Count |
 |--------|------:|
-| complete | 56 |
+| complete | 82 |
 | incomplete | 6 |
 | noisy | 4 |
 | distractor-heavy | 4 |
 | ambiguous | 3 |
 
-Splits remain **core** (19 original starter cases), **development** (24), and **held-out** (30). Incomplete regimes withhold named fields from the model prompt. Ambiguous cases keep a designated scoring target even when a second mechanism remains scientifically live.
+Splits are **core** (19 original starter cases), **development** (38), and **held-out** (42). Incomplete regimes withhold named fields from the model prompt. Ambiguous cases keep a designated scoring target even when a second mechanism remains scientifically live.
 
 Every case is currently `expert_validated: false`. Ground-truth chains are author-assigned composites inspired by public troubleshooting patterns, not peer-reviewed laboratory notebooks.
 
@@ -108,49 +108,49 @@ The EpiDebug heuristic engine is scored as a model on the same rubric. Epistemic
 
 All numbers below are from the heuristic engine and deterministic scorer on 23 December 2026. No API keys were used.
 
-### 7.1 Reference baselines (n = 73)
+### 7.1 Reference baselines (n = 99)
 
 | Model | Root | Chain | Intervention | Final |
 |-------|-----:|------:|-------------:|------:|
-| oracle | 0.986 | 1.000 | 1.000 | 0.996 |
-| partial | 1.000 | 0.695 | 0.603 | 0.759 |
-| category_only | 0.010 | 0.000 | 0.000 | 0.003 |
-| distractor | 0.144 | 0.000 | 0.000 | 0.043 |
+| oracle | 0.990 | 1.000 | 1.000 | 0.997 |
+| partial | 1.000 | 0.723 | 0.707 | 0.801 |
+| category_only | 0.008 | 0.000 | 0.000 | 0.002 |
+| distractor | 0.111 | 0.000 | 0.005 | 0.035 |
 
 The scorer separates a gold answer from a category label or a red herring. That is the minimum required before any model comparison.
 
-### 7.2 Heuristic engine (n = 73)
+### 7.2 Heuristic engine (n = 99)
 
 | Metric | Value |
 |--------|------:|
-| Mean root-cause score | 0.771 |
-| Mean causal-chain score | 0.249 |
-| Mean intervention score | 0.305 |
-| Mean primary score | 0.422 |
-| Mean evidence grounding | 0.509 |
-| Cases with root-cause ≥ 0.50 | 73 / 73 |
-| Cases with root-cause = 1.00 | 27 / 73 |
+| Mean root-cause score | 0.823 |
+| Mean causal-chain score | 0.405 |
+| Mean intervention score | 0.440 |
+| Mean primary score | 0.541 |
+| Mean evidence grounding | 0.529 |
+| Cases with root-cause ≥ 0.50 | 99 / 99 |
+| Cases with root-cause = 1.00 | 52 / 99 |
 | Self-check Acc_0 / Acc_final | 1.00 / 1.00 |
 | Self-check net gain | 0.00 |
 
-The self-check confirmed every heuristic draft on this public set: 73 RR transitions, no recoveries, no regressions, and a false-alarm rate of 0. The loop is therefore a safety check on this corpus, not a source of score lift.
+The self-check confirmed every heuristic draft on this public set: 99 RR transitions, no recoveries, no regressions, and a false-alarm rate of 0. The loop is therefore a safety check on this corpus, not a source of score lift.
 
 ### 7.3 Splits, regimes, and categories
 
 | Slice | Mean primary |
 |-------|-------------:|
 | core (19) | 0.316 |
-| development (24) | 0.513 |
-| held-out (30) | 0.417 |
-| complete | 0.411 |
+| development (38) | 0.645 |
+| held-out (42) | 0.549 |
+| complete | 0.558 |
 | incomplete | 0.433 |
 | noisy | 0.481 |
 | distractor-heavy | 0.562 |
 | ambiguous | 0.342 |
-| reagent / material flaw | 0.405 |
-| instrumentation artifact | 0.428 |
-| protocol / human loophole | 0.452 |
-| flawed hypothesis | 0.405 |
+| reagent / material flaw | 0.493 |
+| instrumentation artifact | 0.522 |
+| protocol / human loophole | 0.554 |
+| flawed hypothesis | 0.592 |
 
 Development is easier for the heuristic engine than core. That is expected: several newer cases were written against failure modes the pattern library now covers, while core cases often use older, more specific gold wording. Held-out sits between the two.
 
@@ -158,9 +158,9 @@ Ambiguous cases remain the hardest regime (0.342). The engine is rewarded for on
 
 ### 7.4 Where the primary score is lost
 
-Root-cause identification is the strongest component (0.771). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. The December chain change — prepending the leading cause and keeping observed lines — raised the all-case mean from 0.393 on the previous 65-case set to 0.422 on 73 cases, but chain and intervention remain well below root cause.
+Root-cause identification is the strongest component (0.823). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Closing the expansion targets raised the all-case mean from 0.422 on the previous 73-case set to 0.541 on 99 cases, but chain and intervention remain below root cause.
 
-Clinical cases are now the strongest domain slice (0.569, n = 5) because the new pre-analytical patterns match the new cases closely. Chemistry (0.250) and engineering (0.300) remain weak for the same wording-overlap reason.
+Clinical cases are now the strongest domain slice (0.712, n = 8) because the new pre-analytical patterns match those cases closely. Engineering (0.300) and molecular biology (0.354) remain weaker for the same wording-overlap reason.
 
 ## 8. Limitations
 

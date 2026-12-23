@@ -1,0 +1,107 @@
+id: FH-025
+title: Serviceability Deflection Treated as a Strength Failure
+version: '1.0'
+domain: civil_engineering
+subdomain: structural_assessment
+failure_category: flawed_hypothesis
+difficulty: hard
+objective: Decide whether a floor beam that deflects more than the service limit has
+  lost strength.
+protocol:
+- step: 1
+  action: Load-test the beam to the service load
+  details: Deflection exceeds L/360.
+- step: 2
+  action: Stop the test and declare a strength failure
+  details: No ultimate-load test is run.
+- step: 3
+  action: Review mill certs, section, and residual deflection
+  details: The beam returns close to its original camber.
+telemetry:
+  deflection:
+    description: Midspan deflection under service load
+    data_type: numeric
+    values:
+    - 8.0
+    - 22.0
+    - 4.0
+    units: mm
+    observations:
+    - Service deflection is 22 mm; L/360 for this span is 14 mm.
+    - Residual deflection after unloading is 4 mm.
+  capacity:
+    description: Section and material checks
+    data_type: table
+    values:
+      item:
+      - fy_mpa
+      - section_ok
+      - cracks
+      value:
+      - 355
+      - 1
+      - 0
+    observations:
+    - Mill cert yield matches the design grade.
+    - The as-built section matches the drawing.
+    - No flexural or shear cracks are found.
+    - A stiffness calculation with the measured camber predicts the observed service
+      deflection.
+contextual_clues:
+- The complaint is a vibrating, sagging floor, not a collapse.
+- The service limit is a comfort and finish criterion.
+- No connection slip is measured.
+- The engineer treated any limit exceedance as a strength failure.
+ground_truth:
+  root_cause: The beam exceeded a serviceability deflection limit but recovered on
+    unloading and showed no strength distress; the failure was a stiffness and comfort
+    issue, not a strength failure.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - Service-load deflection exceeded the L/360 comfort limit
+  - The assessment treated that exceedance as a strength failure
+  - The beam recovered on unloading and showed no cracks or yield loss
+  - A stiffness check explained the deflection without a strength deficit
+  intervention: Unload the beam, measure residual deflection and cracks, and compare
+    service deflection with a stiffness calculation before any strength condemnation.
+  key_evidence:
+  - Deflection exceeds L/360
+  - Residual deflection is small
+  - No cracks and mill certs match
+  - Stiffness calculation predicts the service deflection
+  alternative_diagnoses:
+  - Yielding and strength loss
+  - Wrong steel grade
+  - Connection slip
+  why_alternatives_fail:
+    Yielding and strength loss: The beam recovered and no cracks were found.
+    Wrong steel grade: Mill certs match the design grade.
+    Connection slip: No connection slip was measured.
+  difficulty_justification: 'Hard: exceeding a published limit looks like failure
+    unless residual deflection and cracking are checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - deflection
+  - serviceability
+  - stiffness
+  - limit
+  - strength
+  partial_credit_causes:
+    serviceability deflection: 0.9
+    not a strength failure: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by serviceability versus strength assessment
+  practice
+source_url: https://www.aisc.org/publications/
+expert_validated: false
+tags:
+- civil
+- deflection
+- serviceability
+- steel
+author: EpiDebug Team

@@ -1,0 +1,105 @@
+id: FH-028
+title: Capacity Fade Blamed on Cycle Aging After Hot Warehouse Storage
+version: '1.0'
+domain: energy
+subdomain: battery_storage
+failure_category: flawed_hypothesis
+difficulty: expert
+objective: Explain capacity loss in packs that barely cycled but sat in a hot warehouse.
+protocol:
+- step: 1
+  action: Store spare packs at 100% state of charge
+  details: The warehouse has no climate control.
+- step: 2
+  action: Leave them for eight months with only monthly health checks
+  details: Cycle count stays under 15.
+- step: 3
+  action: Measure capacity and blame cycle aging
+  details: A sister lot stored cool retains capacity.
+telemetry:
+  capacity:
+    description: Discharge capacity versus the nameplate
+    data_type: numeric
+    values:
+    - 0.99
+    - 0.98
+    - 0.86
+    - 0.85
+    observations:
+    - Capacity fell to about 85% of nameplate.
+    - Cycle count is under 15.
+  storage:
+    description: Storage conditions and sister lot
+    data_type: table
+    values:
+      lot:
+      - hot_warehouse
+      - cool_room
+      temp_C:
+      - 38
+      - 22
+      capacity:
+      - 0.85
+      - 0.98
+    observations:
+    - Warehouse loggers show weeks above 35 C at full charge.
+    - The cool-room sister lot kept 98% capacity at a similar cycle count.
+    - Impedance rose in the hot lot without a matching cycle history.
+contextual_clues:
+- The obvious story is cycle aging because capacity faded.
+- Cycle count is too low for the observed fade.
+- High state of charge plus heat is a known calendar-aging stress.
+- No overcharge event is logged.
+ground_truth:
+  root_cause: The packs lost capacity from hot high-SOC warehouse storage, not from
+    cycling; a cool sister lot with the same low cycle count kept its capacity.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - Spare packs sat at full charge in a hot warehouse
+  - Calendar aging accelerated at high temperature and high SOC
+  - Capacity fell even though cycle count stayed under 15
+  - The cool sister lot with similar cycling retained capacity
+  intervention: Compare capacity and impedance of the hot lot with the cool sister
+    lot, and store a witness pack cool at mid SOC before attributing fade to cycling.
+  key_evidence:
+  - Cycle count under 15
+  - Warehouse weeks above 35 C
+  - Packs stored at 100% SOC
+  - Cool sister lot kept capacity
+  alternative_diagnoses:
+  - Ordinary cycle aging
+  - An overcharge event
+  - A manufacturing defect in every pack
+  why_alternatives_fail:
+    Ordinary cycle aging: Cycle count is too low and the cool lot cycled similarly.
+    An overcharge event: No overcharge event is logged.
+    A manufacturing defect in every pack: The cool sister lot from the same build
+      kept capacity.
+  difficulty_justification: 'Expert: capacity fade looks like cycle aging unless cycle
+    count and storage temperature are compared.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - storage
+  - calendar
+  - warehouse
+  - soc
+  - temperature
+  partial_credit_causes:
+    calendar aging: 0.85
+    hot storage: 0.9
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by lithium-ion calendar-aging storage practice
+source_url: https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/
+expert_validated: false
+tags:
+- energy
+- battery
+- calendar-aging
+- storage
+- expert
+author: EpiDebug Team

@@ -1,0 +1,97 @@
+id: FH-026
+title: Over-Confluent Culture Mistaken for Bacterial Contamination
+version: '1.0'
+domain: biotech
+subdomain: cell_culture
+failure_category: flawed_hypothesis
+difficulty: medium
+objective: Decide whether a cloudy, acidic flask is contaminated or simply overgrown.
+protocol:
+- step: 1
+  action: Seed cells and leave the flask over a long weekend
+  details: The planned split is missed.
+- step: 2
+  action: Find yellow medium and floating debris on Tuesday
+  details: The team assumes bacteria.
+- step: 3
+  action: Run a Gram stain, sterility plate, and confluence check
+  details: The monolayer is over-confluent.
+telemetry:
+  flask:
+    description: Flask appearance and confluence
+    data_type: text
+    observations:
+    - The monolayer is over-confluent and peeling.
+    - Medium is yellow from spent nutrients, not from a sudden turbidity bloom.
+  microbiology:
+    description: Contamination checks
+    data_type: table
+    values:
+      test:
+      - gram
+      - plate_24h
+      - mycoplasma
+      result:
+      - no organisms
+      - no growth
+      - negative
+    observations:
+    - Gram stain shows no bacteria.
+    - The sterility plate has no growth at 24 h.
+    - A sister flask split on time stayed healthy in the same medium lot.
+contextual_clues:
+- The weekend split was missed.
+- Incubator CO2 and temperature logs are normal.
+- The medium lot matches the healthy sister flask.
+- Cloudiness from detached overgrown cells is easy to call contamination.
+ground_truth:
+  root_cause: The culture was left to over-confluence after a missed split; detached
+    cells and spent medium looked like contamination, but stains and plates were negative.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - The planned split was missed over the weekend
+  - The monolayer became over-confluent and began peeling
+  - Spent medium turned yellow and debris clouded the flask
+  - Gram stain, sterility plate, and mycoplasma PCR stayed negative
+  intervention: Split a fresh flask on schedule from a healthy sister culture and
+    compare appearance with the over-confluent flask after sterility checks.
+  key_evidence:
+  - Missed weekend split
+  - Monolayer over-confluent and peeling
+  - Gram stain and plate negative
+  - Sister flask on the same medium stayed healthy
+  alternative_diagnoses:
+  - Bacterial contamination
+  - A bad medium lot
+  - Incubator failure
+  why_alternatives_fail:
+    Bacterial contamination: Gram stain and the sterility plate are negative.
+    A bad medium lot: The sister flask on the same lot stayed healthy.
+    Incubator failure: CO2 and temperature logs are normal.
+  difficulty_justification: 'Medium: cloudy yellow medium is the classic contamination
+    picture, but the missed split and negative plates decide it.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - confluent
+  - split
+  - overgrown
+  - flask
+  - sterility
+  partial_credit_causes:
+    over-confluence: 0.9
+    missed split: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by routine cell-culture confluence practice
+source_url: https://www.atcc.org/resources/culture-guides
+expert_validated: false
+tags:
+- biotech
+- confluence
+- culture
+- contamination
+author: EpiDebug Team

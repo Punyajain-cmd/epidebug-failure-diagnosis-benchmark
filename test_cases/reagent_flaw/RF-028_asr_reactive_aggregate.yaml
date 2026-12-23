@@ -1,0 +1,98 @@
+id: RF-028
+title: Alkali-Silica Reactive Aggregate Cracked an Otherwise Sound Mix
+version: '1.0'
+domain: civil_engineering
+subdomain: concrete_durability
+failure_category: reagent_material_flaw
+difficulty: hard
+objective: Diagnose map cracking in a two-year-old retaining wall with adequate cover
+  and low chloride.
+protocol:
+- step: 1
+  action: Place the wall with the specified mix
+  details: The aggregate source changed mid-project.
+- step: 2
+  action: Inspect at two years
+  details: Map cracks and gel exudation appear on the wet face.
+- step: 3
+  action: Test cores for chloride, cover, and petrography
+  details: Cover and chloride are acceptable.
+telemetry:
+  cracks:
+    description: Crack survey on the wet face
+    data_type: text
+    observations:
+    - Map cracking and clear gel are visible at joints and the wet face.
+    - The dry face of the same wall is much less cracked.
+  cores:
+    description: Core tests
+    data_type: table
+    values:
+      test:
+      - cover_mm
+      - chloride_pct
+      - asr_gel
+      value:
+      - 52
+      - 0.02
+      - 1
+    observations:
+    - Cover is 52 mm and chloride is 0.02%, both acceptable.
+    - Petrography reports alkali-silica gel in the reactive aggregate.
+    - Walls from the earlier aggregate source on the same project are uncracked.
+contextual_clues:
+- The aggregate ticket changes source at station 12+00.
+- Drainage behind the wall keeps the wet face damp.
+- No deicing salt program is recorded.
+- A chloride-corrosion hypothesis does not fit the low chloride result.
+ground_truth:
+  root_cause: Alkali-silica reactive aggregate from the later source expanded in the
+    damp wall, producing map cracks and gel even though cover and chloride were acceptable.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The project switched to a reactive aggregate source
+  - Alkali in the cement reacted with that silica in the damp wall
+  - Expansive gel formed and map-cracked the wet face
+  - Cover and chloride stayed acceptable, ruling out ordinary chloride corrosion
+  intervention: Compare petrography and crack maps between the two aggregate sources,
+    and keep a core from the earlier source as the control.
+  key_evidence:
+  - Aggregate source changed mid-project
+  - Map cracks and gel on the wet face
+  - Chloride and cover are acceptable
+  - Earlier-source walls are uncracked
+  alternative_diagnoses:
+  - Chloride-induced corrosion
+  - Plastic-shrinkage cracking
+  - Settlement
+  why_alternatives_fail:
+    Chloride-induced corrosion: Chloride is 0.02% and cover is adequate.
+    Plastic-shrinkage cracking: The cracks appeared at two years, not at placement.
+    Settlement: The dry face is less cracked and gel is present.
+  difficulty_justification: 'Hard: map cracks invite a corrosion story unless chloride,
+    cover, and petrography are read together.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - alkali
+  - silica
+  - aggregate
+  - gel
+  - asr
+  partial_credit_causes:
+    ASR: 0.85
+    reactive aggregate: 0.9
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by alkali-silica reaction field patterns
+source_url: https://www.fhwa.dot.gov/pavement/concrete/asr.cfm
+expert_validated: false
+tags:
+- civil
+- concrete
+- asr
+- aggregate
+author: EpiDebug Team

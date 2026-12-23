@@ -1,4 +1,4 @@
-version: "0.3.0"
+version: "0.4.0"
 description: >
   Evaluation splits for EpiDebug. Core cases are the original validated starter
   set. Development cases add incomplete, noisy, distractor, and ambiguous
@@ -51,6 +51,20 @@ development:
   - FH-016
   - FH-017
   - FH-018
+  - IN-027
+  - FH-023
+  - IN-028
+  - IN-029
+  - RF-027
+  - IN-030
+  - PL-024
+  - FH-025
+  - IN-032
+  - PL-025
+  - FH-026
+  - FH-028
+  - FH-030
+  - FH-032
 
 held_out:
   - RF-011
@@ -83,3 +97,15 @@ held_out:
   - FH-020
   - FH-021
   - FH-022
+  - PL-021
+  - RF-026
+  - PL-022
+  - PL-023
+  - FH-024
+  - RF-028
+  - IN-031
+  - RF-029
+  - PL-026
+  - FH-027
+  - FH-029
+  - FH-031

@@ -1,0 +1,105 @@
+id: PL-025
+title: Tourniquet Left On Too Long Raised Potassium and Lactate
+version: '1.0'
+domain: clinical
+subdomain: phlebotomy
+failure_category: protocol_human_loophole
+difficulty: medium
+objective: Interpret a chemistry panel drawn after a difficult, prolonged venipuncture.
+protocol:
+- step: 1
+  action: Apply a tourniquet and search for a vein
+  details: The tourniquet stays on for about four minutes.
+- step: 2
+  action: Draw chemistry and lactate
+  details: The fist is clenched throughout.
+- step: 3
+  action: Redraw with a short tourniquet time
+  details: Potassium and lactate normalize.
+telemetry:
+  first:
+    description: First-draw chemistry
+    data_type: table
+    values:
+      analyte:
+      - K_mmol_L
+      - lactate_mmol_L
+      - hemolysis
+      value:
+      - 5.8
+      - 3.6
+      - 6
+    observations:
+    - Potassium and lactate are both high.
+    - Hemolysis index is normal.
+  redraw:
+    description: Redraw after a short tourniquet time
+    data_type: table
+    values:
+      analyte:
+      - K_mmol_L
+      - lactate_mmol_L
+      value:
+      - 4.2
+      - 1.1
+    observations:
+    - The redraw is within reference intervals.
+    - The ECG is unchanged.
+    - The phlebotomy note records a four-minute tourniquet and a clenched fist.
+contextual_clues:
+- Prolonged venous stasis raises potassium and lactate.
+- The patient was asymptomatic.
+- No potassium infusion was running.
+- A hemolyzed-sample story does not fit the normal hemolysis index.
+ground_truth:
+  root_cause: The tourniquet was left on for about four minutes with a clenched fist,
+    so venous stasis falsely raised potassium and lactate on an otherwise non-hemolyzed
+    specimen.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The tourniquet stayed on for about four minutes
+  - Venous stasis and fist clenching concentrated potassium and lactate
+  - The first panel reported hyperkalemia and high lactate
+  - A short-tourniquet redraw restored both values
+  intervention: Redraw with the tourniquet released within one minute and without
+    prolonged fist clenching, then compare potassium and lactate.
+  key_evidence:
+  - Four-minute tourniquet note
+  - Potassium and lactate both high
+  - Hemolysis index normal
+  - Short-tourniquet redraw is normal
+  alternative_diagnoses:
+  - True hyperkalemia
+  - In-vitro hemolysis
+  - Tissue hypoxia
+  why_alternatives_fail:
+    True hyperkalemia: The redraw and ECG are normal.
+    In-vitro hemolysis: The hemolysis index is normal.
+    Tissue hypoxia: Lactate normalizes on the clean redraw.
+  difficulty_justification: 'Medium: high potassium looks clinical unless the draw
+    note and redraw are used.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - tourniquet
+  - stasis
+  - potassium
+  - lactate
+  - fist
+  partial_credit_causes:
+    prolonged tourniquet: 0.9
+    venous stasis: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by phlebotomy tourniquet-time guidance
+source_url: https://www.ncbi.nlm.nih.gov/books/NBK470273/
+expert_validated: false
+tags:
+- clinical
+- tourniquet
+- potassium
+- phlebotomy
+author: EpiDebug Team

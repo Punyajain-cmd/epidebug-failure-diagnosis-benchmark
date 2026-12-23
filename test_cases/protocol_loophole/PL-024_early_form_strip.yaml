@@ -1,0 +1,105 @@
+id: PL-024
+title: Forms Stripped Before the Slab Reached Cure Strength
+version: '1.0'
+domain: civil_engineering
+subdomain: concrete_construction
+failure_category: protocol_human_loophole
+difficulty: medium
+objective: Explain sagging and cracking in a slab whose cylinders later reach the
+  design strength.
+protocol:
+- step: 1
+  action: Place the slab and cure with wet burlap
+  details: The spec requires 7 days before stripping forms.
+- step: 2
+  action: Strip forms on day 3 to free the crew
+  details: Field cylinders have not been broken.
+- step: 3
+  action: Shore only the midspan after cracks appear
+  details: 28-day cylinders later pass.
+telemetry:
+  deflection:
+    description: Midspan deflection after stripping
+    data_type: numeric
+    values:
+    - 2.0
+    - 3.0
+    - 18.0
+    - 19.0
+    units: mm
+    observations:
+    - Deflection jumped after the day-3 strip.
+    - Soffit cracks run across the midspan.
+  strength:
+    description: Cylinder strengths
+    data_type: table
+    values:
+      age_d:
+      - 3
+      - 7
+      - 28
+      mpa:
+      - 14.2
+      - 24.8
+      - 36.1
+    observations:
+    - Day-3 strength is well below the stripping requirement.
+    - Day-7 and day-28 strengths meet the later targets.
+    - A sister bay stripped on day 7 did not crack.
+contextual_clues:
+- The strip log is dated day 3.
+- The mix ticket matches the approved design.
+- No overload was stored on the slab.
+- Rebound readings taken later are not the issue; the early strip is documented.
+ground_truth:
+  root_cause: Forms were stripped on day 3, before the slab reached the specified
+    cure strength, so the young concrete sagged and cracked even though later cylinders
+    passed.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - Forms were stripped on day 3 instead of day 7
+  - Day-3 cylinder strength was below the stripping requirement
+  - The young slab carried its own weight too early
+  - Midspan deflection and soffit cracks appeared while later cylinders still passed
+  intervention: Compare the day-3 strip bay with the sister bay stripped on day 7,
+    and confirm cracking tracks strip age rather than mix identity.
+  key_evidence:
+  - Strip log dated day 3
+  - Day-3 strength below the requirement
+  - Sister bay stripped on day 7 did not crack
+  - 28-day cylinders later pass
+  alternative_diagnoses:
+  - A weak mix
+  - Construction overload
+  - A survey error
+  why_alternatives_fail:
+    A weak mix: The mix ticket matches and 28-day cylinders pass.
+    Construction overload: No overload was stored on the slab.
+    A survey error: Soffit cracks accompany the deflection jump.
+  difficulty_justification: 'Medium: later passing cylinders hide an early-age stripping
+    error.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - strip
+  - forms
+  - cure
+  - day
+  - strength
+  partial_credit_causes:
+    early form strip: 0.9
+    insufficient cure: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by concrete form-stripping and curing practice
+source_url: https://www.concrete.org/topicsinconcrete/topicdetail/curing
+expert_validated: false
+tags:
+- civil
+- concrete
+- curing
+- formwork
+author: EpiDebug Team

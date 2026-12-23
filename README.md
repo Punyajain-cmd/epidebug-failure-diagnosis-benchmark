@@ -49,7 +49,7 @@ The AI or engine must then provide:
 - Civil engineering (structural inspection, concrete defect detection, field validation)
 - Aerospace, energy, environmental science, materials science, and robotics seed cases
 
-The current set contains **73 YAML cases** across these domains, including incomplete and ambiguous information-regime cases.
+The current set contains **99 YAML cases** across these domains, including incomplete and ambiguous information-regime cases. The December 2026 expansion closed the documented targets of 10 additional software, manufacturing, civil, and clinical/biotech cases, plus 10 expert-level cases where the obvious explanation is wrong.
 
 ---
 

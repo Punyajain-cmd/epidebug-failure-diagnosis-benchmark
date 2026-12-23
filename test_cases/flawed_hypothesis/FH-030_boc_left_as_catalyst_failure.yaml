@@ -1,0 +1,94 @@
+id: FH-030
+title: Failed Amide Coupling Blamed on the Catalyst While the Boc Group Remained
+version: '1.0'
+domain: chemistry
+subdomain: peptide_coupling
+failure_category: flawed_hypothesis
+difficulty: expert
+objective: Explain a failed amide coupling after a deprotection step that the chemist
+  assumed was complete.
+protocol:
+- step: 1
+  action: Deprotect a Boc-amine with TFA
+  details: The flask is worked up after the usual time.
+- step: 2
+  action: Run the coupling with a fresh catalyst lot
+  details: Conversion stays low.
+- step: 3
+  action: Blame the catalyst and repeat with another lot
+  details: The second lot also fails.
+telemetry:
+  conversion:
+    description: Coupling conversion by HPLC
+    data_type: numeric
+    values:
+    - 0.92
+    - 0.18
+    - 0.16
+    observations:
+    - Historical conversion is about 92%.
+    - Both catalyst lots stall near 17%.
+  nmr:
+    description: Proton NMR of the amine intermediate
+    data_type: spectrum
+    observations:
+    - A tert-butyl singlet remains near 1.4 ppm.
+    - The Boc carbonyl is still present.
+    - A fully deprotected control amine couples normally with the same catalyst.
+contextual_clues:
+- The obvious story is a bad catalyst because conversion collapsed.
+- Two catalyst lots fail the same way.
+- The deprotection workup was rushed.
+- Leftover Boc blocks the amine and stops the coupling.
+ground_truth:
+  root_cause: The Boc protecting group was not fully removed, so the amine stayed
+    blocked and the coupling failed with two different catalyst lots.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - The TFA deprotection was incomplete
+  - A Boc group remained on the amine
+  - The blocked amine could not couple
+  - A fully deprotected control coupled with the same catalyst
+  intervention: Repeat deprotection, confirm loss of the tert-butyl NMR signal, and
+    rerun the coupling with the original catalyst lot.
+  key_evidence:
+  - Conversion stalls with two catalyst lots
+  - NMR still shows the tert-butyl singlet
+  - Boc carbonyl remains
+  - Deprotected control couples normally
+  alternative_diagnoses:
+  - A bad catalyst lot
+  - Wet solvent
+  - Wrong coupling reagent
+  why_alternatives_fail:
+    A bad catalyst lot: Two lots fail and the control coupling works.
+    Wet solvent: The control reaction uses the same solvent and succeeds.
+    Wrong coupling reagent: The same reagent works on the deprotected control.
+  difficulty_justification: 'Expert: low conversion looks like a catalyst failure
+    unless the protecting group is checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - boc
+  - deprotect
+  - amine
+  - coupling
+  - tert-butyl
+  partial_credit_causes:
+    incomplete deprotection: 0.9
+    leftover Boc: 0.85
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by incomplete Boc-deprotection coupling failures
+source_url: https://www.organic-chemistry.org/protectivegroups/amino.shtm
+expert_validated: false
+tags:
+- chemistry
+- boc
+- coupling
+- deprotection
+- expert
+author: EpiDebug Team

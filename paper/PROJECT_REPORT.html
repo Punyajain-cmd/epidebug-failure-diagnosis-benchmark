@@ -8,27 +8,65 @@ th { background: #f3f3f3; }
 code, pre { font-family: "Liberation Mono", monospace; font-size: 0.88rem; }
 pre { background: #f6f6f6; padding: 0.8rem; overflow: auto; }
 </style></head><body><h1>EpiDebug complete project report</h1>
-<p><strong>Date:</strong> 23 December 2026 (IST)</p>
-<p><strong>Repository:</strong> <code>Punyajain-cmd/epidebug-failure-diagnosis-benchmark</code></p>
-<p><strong>Release contents:</strong> benchmark cases, heuristic/LLM diagnostic engine, researcher UI, tests, evaluation reports, and manuscript.</p>
+<p><strong>Date:</strong> 23 December 2026 (IST)<br />
+<strong>Repository:</strong> <code>Punyajain-cmd/epidebug-failure-diagnosis-benchmark</code><br />
+<strong>Release contents:</strong> benchmark cases, heuristic/LLM diagnostic engine, researcher UI, tests, evaluation reports, and manuscript.</p>
 <h2>What the project is</h2>
 <p>EpiDebug is a benchmark and a researcher-facing diagnostic system for failed experiments and engineering processes. Each case presents an objective, protocol, telemetry, and contextual clues. The required answer is a root cause, a causal chain, and a confirmatory intervention.</p>
 <p>The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sensor files. It ranks competing hypotheses, cites supporting and contradictory evidence, reports missing information, and stays in the loop through chat and human-in-the-loop actions.</p>
 <h2>What is complete in this release</h2>
-<table><thead><tr><th>Component</th><th>Status</th></tr></thead><tbody>
-<tr><td>73 validated YAML cases, 14 domains, 4 categories, 5 regimes</td><td>Complete</td></tr>
-<tr><td>Splits: core 19 / development 24 / held-out 30</td><td>Complete</td></tr>
-<tr><td>Heuristic engine with pattern library, self-check, evidence grounding</td><td>Complete</td></tr>
-<tr><td>Optional OpenAI / Anthropic routing with heuristic fallback</td><td>Complete; no paid run in this release</td></tr>
-<tr><td>Multimodal ingest and bounded evidence extracts</td><td>Complete</td></tr>
-<tr><td>FastAPI researcher UI, chat, HITL, dump fixtures</td><td>Complete</td></tr>
-<tr><td>Deterministic scorer, reference models, HTML reports</td><td>Complete</td></tr>
-<tr><td>Test suite</td><td>257 passed, 1 skipped</td></tr>
-<tr><td>Manuscript</td><td>`paper/draft.md`</td></tr>
-</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99 validated YAML cases, 14 domains, 4 categories, 5 regimes</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Splits: core 19 / development 38 / held-out 42</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Documented expansion targets</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Heuristic engine with pattern library, self-check, evidence grounding</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Optional OpenAI / Anthropic routing with heuristic fallback</td>
+<td>Complete; no paid run in this release</td>
+</tr>
+<tr>
+<td>Multimodal ingest and bounded evidence extracts</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>FastAPI researcher UI, chat, HITL, dump fixtures</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Deterministic scorer, reference models, HTML reports</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Test suite</td>
+<td>270 passed, 1 skipped</td>
+</tr>
+<tr>
+<td>Manuscript</td>
+<td><code>paper/draft.md</code></td>
+</tr>
+</tbody>
+</table>
 <h2>How to run</h2>
-<pre><code>
-python -m pip install -e &quot;.[dev,web]&quot;
+<pre><code class="language-bash">python -m pip install -e &quot;.[dev,web]&quot;
 python scripts/validate_cases.py --all
 python -m pytest tests -q
 python scripts/evaluate_engine.py --split all
@@ -38,26 +76,211 @@ python scripts/serve.py
 # open http://127.0.0.1:8000
 </code></pre>
 <h2>Evaluation snapshot (heuristic, no API key)</h2>
-<table><thead><tr><th>System</th><th>Mean primary score</th></tr></thead><tbody>
-<tr><td>Oracle reference</td><td>0.996</td></tr>
-<tr><td>Partial reference</td><td>0.759</td></tr>
-<tr><td>EpiDebug heuristic engine</td><td>0.422</td></tr>
-<tr><td>Distractor reference</td><td>0.043</td></tr>
-<tr><td>Category-only reference</td><td>0.003</td></tr>
-</tbody></table>
-<p>Engine component means: root cause <strong>0.771</strong>, causal chain <strong>0.249</strong>, intervention <strong>0.305</strong>. Every public case scores at least 0.50 on root cause.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th style="text-align: right;">Mean primary score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oracle reference</td>
+<td style="text-align: right;">0.997</td>
+</tr>
+<tr>
+<td>Partial reference</td>
+<td style="text-align: right;">0.801</td>
+</tr>
+<tr>
+<td>EpiDebug heuristic engine</td>
+<td style="text-align: right;">0.541</td>
+</tr>
+<tr>
+<td>Distractor reference</td>
+<td style="text-align: right;">0.035</td>
+</tr>
+<tr>
+<td>Category-only reference</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+</tbody>
+</table>
+<p>Engine component means: root cause <strong>0.823</strong>, causal chain <strong>0.405</strong>, intervention <strong>0.440</strong>. Every public case scores at least 0.50 on root cause.</p>
 <h2>Case inventory</h2>
-<p>73 cases. New in this completion pass:</p>
-<table><thead><tr><th>ID</th><th>Domain</th><th>Failure</th></tr></thead><tbody>
-<tr><td>RF-024</td><td>clinical</td><td>EDTA pour-over</td></tr>
-<tr><td>PL-018</td><td>clinical</td><td>delayed glucose separation</td></tr>
-<tr><td>IN-025</td><td>clinical</td><td>lipemic indirect ISE</td></tr>
-<tr><td>PL-019</td><td>biotech</td><td>unverified incubator CO2</td></tr>
-<tr><td>RF-025</td><td>biotech</td><td>mycoplasma from supplement</td></tr>
-<tr><td>FH-022</td><td>civil</td><td>rebound hammer as strength</td></tr>
-<tr><td>IN-026</td><td>civil</td><td>GPR antenna penetration</td></tr>
-<tr><td>PL-020</td><td>civil</td><td>UPV poor coupling</td></tr>
-</tbody></table>
+<p>99 cases. The documented expansion targets in <code>docs/data_sources.md</code> are now met:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 additional software/system cases</td>
+<td>software_systems now 12 (was 2 in the starter set)</td>
+</tr>
+<tr>
+<td>10 additional manufacturing cases</td>
+<td>manufacturing now 12 (was 2)</td>
+</tr>
+<tr>
+<td>10 additional civil/structural cases</td>
+<td>civil_engineering now 12 (was 2)</td>
+</tr>
+<tr>
+<td>10 additional clinical/biotech cases</td>
+<td>clinical + biotech now 16 (was 6)</td>
+</tr>
+<tr>
+<td>10 expert-level cases where the obvious explanation is wrong</td>
+<td>10 cases marked <code>difficulty: expert</code></td>
+</tr>
+</tbody>
+</table>
+<p>New in this expansion-completion pass:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Domain</th>
+<th>Failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IN-027</td>
+<td>software</td>
+<td>head sampling dropped error spans</td>
+</tr>
+<tr>
+<td>PL-021</td>
+<td>software</td>
+<td>liveness probe timeout restarts</td>
+</tr>
+<tr>
+<td>FH-023</td>
+<td>software</td>
+<td>cache stampede blamed on the database</td>
+</tr>
+<tr>
+<td>RF-026</td>
+<td>software</td>
+<td>stale CA bundle</td>
+</tr>
+<tr>
+<td>IN-028</td>
+<td>software</td>
+<td>coarse histogram buckets</td>
+</tr>
+<tr>
+<td>PL-022</td>
+<td>software</td>
+<td>canary flag left on</td>
+</tr>
+<tr>
+<td>IN-029</td>
+<td>manufacturing</td>
+<td>CMM stylus used after a crash</td>
+</tr>
+<tr>
+<td>PL-023</td>
+<td>manufacturing</td>
+<td>skipped first-article inspection</td>
+</tr>
+<tr>
+<td>RF-027</td>
+<td>manufacturing</td>
+<td>lean coolant concentration</td>
+</tr>
+<tr>
+<td>FH-024</td>
+<td>manufacturing</td>
+<td>SPC wrong subgroup size</td>
+</tr>
+<tr>
+<td>IN-030</td>
+<td>manufacturing</td>
+<td>laser tracker without atmosphere compensation</td>
+</tr>
+<tr>
+<td>PL-024</td>
+<td>civil</td>
+<td>forms stripped before cure strength</td>
+</tr>
+<tr>
+<td>RF-028</td>
+<td>civil</td>
+<td>alkali-silica reactive aggregate</td>
+</tr>
+<tr>
+<td>FH-025</td>
+<td>civil</td>
+<td>deflection treated as strength failure</td>
+</tr>
+<tr>
+<td>IN-031</td>
+<td>civil</td>
+<td>strain-gauge waterproofing leak</td>
+</tr>
+<tr>
+<td>IN-032</td>
+<td>clinical</td>
+<td>icteric Jaffe creatinine</td>
+</tr>
+<tr>
+<td>RF-029</td>
+<td>clinical</td>
+<td>expired immunoassay calibrator</td>
+</tr>
+<tr>
+<td>PL-025</td>
+<td>clinical</td>
+<td>prolonged tourniquet</td>
+</tr>
+<tr>
+<td>PL-026</td>
+<td>biotech</td>
+<td>culture kept past passage limit</td>
+</tr>
+<tr>
+<td>FH-026</td>
+<td>biotech</td>
+<td>over-confluence mistaken for contamination</td>
+</tr>
+<tr>
+<td>FH-027</td>
+<td>aerospace</td>
+<td>loose accelerometer blamed on a bearing</td>
+</tr>
+<tr>
+<td>FH-028</td>
+<td>energy</td>
+<td>hot storage fade blamed on cycling</td>
+</tr>
+<tr>
+<td>FH-029</td>
+<td>robotics</td>
+<td>wheel slip blamed on the map</td>
+</tr>
+<tr>
+<td>FH-030</td>
+<td>chemistry</td>
+<td>leftover Boc blamed on the catalyst</td>
+</tr>
+<tr>
+<td>FH-031</td>
+<td>environmental</td>
+<td>bottle contamination blamed on runoff</td>
+</tr>
+<tr>
+<td>FH-032</td>
+<td>materials</td>
+<td>hardness scale mix-up</td>
+</tr>
+</tbody>
+</table>
 <h2>Limits that remain</h2>
 <ul>
 <li>Ground-truth chains are not expert-validated.</li>

@@ -1,0 +1,95 @@
+id: IN-029
+title: CMM Stylus Used After a Crash Without Requalification
+version: '1.0'
+domain: manufacturing
+subdomain: coordinate_metrology
+failure_category: instrumentation_artifact
+difficulty: hard
+objective: Explain a sudden 40 µm shift in bore location after a probe crash on a
+  production CMM.
+protocol:
+- step: 1
+  action: Crash the stylus on a fixture pin
+  details: The operator reseats the stylus and continues.
+- step: 2
+  action: Skip stylus qualification
+  details: The daily qualification had passed that morning.
+- step: 3
+  action: Measure the next ten housings
+  details: Bore location jumps relative to the morning lot.
+telemetry:
+  location:
+    description: Bore true-position deviation
+    data_type: numeric
+    values:
+    - 8.0
+    - 9.0
+    - 47.0
+    - 49.0
+    units: um
+    observations:
+    - Morning parts sit near 8-9 µm.
+    - After the crash, deviations sit near 48 µm in the same direction.
+  qualification:
+    description: Probe qualification record
+    data_type: text
+    observations:
+    - The last qualification is timestamped before the crash.
+    - A later requalification reports a 39 µm stylus-center shift.
+    - A second CMM measures the suspect parts inside the morning band.
+contextual_clues:
+- The fixture and program were not edited.
+- Room temperature stayed inside the CMM compensation band.
+- The crash alarm was acknowledged and cleared.
+- A new stylus from stores measures the same parts in family.
+ground_truth:
+  root_cause: The CMM stylus was used after a crash without requalification, so a
+    bent stylus center shifted every subsequent bore-location result.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The stylus crashed on a fixture pin
+  - The operator continued without requalifying the probe
+  - The stylus center shifted by about 39 µm
+  - Bore locations jumped even though a second CMM found the parts unchanged
+  intervention: Quarantine post-crash measurements, requalify or replace the stylus,
+    and remeasure the suspect housings on the same CMM.
+  key_evidence:
+  - Crash alarm before the shift
+  - No qualification after the crash
+  - Requalification shows a 39 µm center shift
+  - Second CMM finds the parts in family
+  alternative_diagnoses:
+  - A real process shift
+  - Thermal drift
+  - A program edit
+  why_alternatives_fail:
+    A real process shift: The second CMM finds the parts unchanged.
+    Thermal drift: Room temperature stayed inside the compensation band.
+    A program edit: The fixture and program were not edited.
+  difficulty_justification: 'Hard: a sudden location jump looks like a process shift
+    unless the crash and skipped qualification are connected.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - cmm
+  - stylus
+  - crash
+  - qualification
+  - probe
+  partial_credit_causes:
+    unqualified stylus: 0.85
+    probe crash: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by CMM probe-qualification practice
+source_url: https://www.nist.gov/programs-projects/dimensional-metrology
+expert_validated: false
+tags:
+- manufacturing
+- cmm
+- stylus
+- metrology
+author: EpiDebug Team

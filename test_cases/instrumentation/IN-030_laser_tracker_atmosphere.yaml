@@ -1,0 +1,106 @@
+id: IN-030
+title: Laser Tracker Measured Without Atmospheric Compensation
+version: '1.0'
+domain: manufacturing
+subdomain: large_volume_metrology
+failure_category: instrumentation_artifact
+difficulty: hard
+objective: Explain a 0.6 mm length error on a 12 m fixture survey taken on a hot afternoon.
+protocol:
+- step: 1
+  action: Survey the fixture with a laser tracker
+  details: The weather station is left disconnected.
+- step: 2
+  action: Use the morning temperature as a manual entry
+  details: Afternoon air is 7 C warmer.
+- step: 3
+  action: Compare with a scale bar measured the same afternoon
+  details: The scale bar also reads long.
+telemetry:
+  length:
+    description: Fixture length from the tracker
+    data_type: numeric
+    values:
+    - 12000.1
+    - 12000.2
+    - 12000.7
+    - 12000.8
+    units: mm
+    observations:
+    - Morning surveys sit near 12000.1 mm.
+    - The afternoon survey reads about 0.6 mm long.
+  environment:
+    description: Air temperature and scale-bar check
+    data_type: table
+    values:
+      item:
+      - morning_C
+      - afternoon_C
+      - scale_error_mm
+      value:
+      - 20.1
+      - 27.2
+      - 0.58
+    observations:
+    - The weather station was disconnected, so compensation used 20 C.
+    - A 1 m scale bar measured in the afternoon also reads long.
+    - Repeating the survey with live compensation recovers the morning length.
+contextual_clues:
+- The fixture was not moved or reworked.
+- A tape check is crude but does not show a 0.6 mm growth.
+- The tracker self-test passed.
+- Humidity and pressure also changed, but temperature is the logged miss.
+ground_truth:
+  root_cause: The laser tracker ran without live atmospheric compensation, so the
+    afternoon refractive index was wrong and both the fixture and the scale bar read
+    long.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The weather station was left disconnected
+  - Compensation kept the morning temperature while afternoon air warmed
+  - The refractive-index correction was wrong
+  - The fixture and the scale bar both read long until live compensation was restored
+  intervention: Reconnect the weather station, remeasure the scale bar and the fixture,
+    and compare with the morning survey.
+  key_evidence:
+  - Weather station disconnected
+  - Afternoon air 7 C warmer
+  - Scale bar also reads long
+  - Live compensation recovers the morning length
+  alternative_diagnoses:
+  - The fixture grew or moved
+  - Tracker hardware failure
+  - A real thermal growth of 0.6 mm
+  why_alternatives_fail:
+    The fixture grew or moved: The scale bar shows the same long reading.
+    Tracker hardware failure: Self-test passed and live compensation recovers the
+      length.
+    A real thermal growth of 0.6 mm: A tape check does not support that growth, and
+      compensation removes the error.
+  difficulty_justification: 'Hard: a long fixture survey looks like a moved tool unless
+    the scale bar and weather station are checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - tracker
+  - atmosphere
+  - compensation
+  - temperature
+  - scale
+  partial_credit_causes:
+    atmospheric compensation: 0.9
+    weather station: 0.75
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by laser-tracker atmospheric compensation practice
+source_url: https://www.nist.gov/programs-projects/dimensional-metrology
+expert_validated: false
+tags:
+- manufacturing
+- laser-tracker
+- atmosphere
+- metrology
+author: EpiDebug Team

@@ -1,0 +1,94 @@
+id: PL-026
+title: Culture Kept Past a Safe Passage Number Lost the Assay Phenotype
+version: '1.0'
+domain: biotech
+subdomain: cell_culture
+failure_category: protocol_human_loophole
+difficulty: medium
+objective: Explain why a reporter assay collapsed after the line had been passaged
+  far past the working bank.
+protocol:
+- step: 1
+  action: Revive a working bank at passage 8
+  details: The SOP limits the assay to passage 20.
+- step: 2
+  action: Keep passaging the same flask line for two months
+  details: The recorded passage reaches 34.
+- step: 3
+  action: Run the reporter assay
+  details: Induction is a fraction of the historical value.
+telemetry:
+  assay:
+    description: Reporter induction
+    data_type: numeric
+    values:
+    - 12.4
+    - 12.1
+    - 3.2
+    - 3.0
+    observations:
+    - Historical induction is about 12-fold.
+    - The current line induces about 3-fold.
+  culture:
+    description: Passage and contamination checks
+    data_type: text
+    observations:
+    - The notebook records passage 34.
+    - Mycoplasma PCR is negative.
+    - A fresh vial from the working bank at passage 9 restores induction.
+contextual_clues:
+- Morphology is flatter and growth is slower than the bank photos.
+- Medium, serum lot, and incubator logs are unchanged.
+- The SOP passage limit is 20.
+- A contamination hypothesis fails the negative PCR.
+ground_truth:
+  root_cause: The culture was kept to passage 34, past the SOP limit, so the line
+    lost the reporter phenotype even though mycoplasma PCR was negative.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The same line was passaged well past the working-bank limit
+  - High-passage cells changed morphology and growth
+  - Reporter induction collapsed
+  - A fresh low-passage vial restored the historical assay
+  intervention: Discard the high-passage line, revive a working-bank vial, and repeat
+    the assay at a documented low passage.
+  key_evidence:
+  - Notebook records passage 34
+  - SOP limit is passage 20
+  - Mycoplasma PCR is negative
+  - Fresh bank vial restores induction
+  alternative_diagnoses:
+  - Mycoplasma contamination
+  - A bad serum lot
+  - Incubator failure
+  why_alternatives_fail:
+    Mycoplasma contamination: PCR is negative and a fresh vial restores the assay.
+    A bad serum lot: The serum lot is unchanged.
+    Incubator failure: Incubator logs are unchanged.
+  difficulty_justification: 'Medium: a collapsed assay looks like contamination unless
+    passage number and PCR are both read.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - passage
+  - culture
+  - bank
+  - reporter
+  - sop
+  partial_credit_causes:
+    high passage: 0.9
+    passage number: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by cell-bank passage-limit practice
+source_url: https://www.atcc.org/resources/culture-guides
+expert_validated: false
+tags:
+- biotech
+- passage
+- cell-culture
+- assay
+author: EpiDebug Team

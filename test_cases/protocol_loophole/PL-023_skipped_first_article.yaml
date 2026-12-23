@@ -1,0 +1,95 @@
+id: PL-023
+title: First-Article Inspection Skipped After a Fixture Change
+version: '1.0'
+domain: manufacturing
+subdomain: first_article
+failure_category: protocol_human_loophole
+difficulty: medium
+objective: Find why a full shift of brackets failed hole-position checks after a fixture
+  swap.
+protocol:
+- step: 1
+  action: Replace a worn mill fixture
+  details: The new fixture uses the same program.
+- step: 2
+  action: Skip first-article inspection to recover schedule
+  details: The traveler still requires it.
+- step: 3
+  action: Run the shift and inspect at the end
+  details: Hole positions are all biased the same way.
+telemetry:
+  holes:
+    description: Hole-position error for the shift
+    data_type: numeric
+    values:
+    - 0.42
+    - 0.44
+    - 0.41
+    - 0.43
+    units: mm
+    observations:
+    - Every sampled bracket is biased about 0.42 mm in +X.
+    - The previous fixture held the same holes inside 0.05 mm.
+  fixture:
+    description: Fixture setup notes
+    data_type: text
+    observations:
+    - The new fixture dowel is 0.40 mm undersize versus the print.
+    - No first-article report exists for the new fixture.
+    - A later first article on a corrected dowel restores hole position.
+contextual_clues:
+- The NC program checksum matches the released file.
+- Tool wear stayed inside the usual band.
+- The schedule board shows first-article marked skipped.
+- Material certs match the previous lot family.
+ground_truth:
+  root_cause: First-article inspection was skipped after the fixture change, so an
+    undersize dowel biased every bracket until the shift-end check.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - A replacement fixture with an undersize dowel was installed
+  - First-article inspection required by the traveler was skipped
+  - The mill ran a full shift on the biased setup
+  - Every bracket showed the same hole-position offset
+  intervention: Stop the lot, inspect a first article on the current fixture, correct
+    the dowel, and confirm hole position before releasing more parts.
+  key_evidence:
+  - First article marked skipped
+  - New fixture installed the same morning
+  - All holes biased about 0.42 mm
+  - Corrected dowel restores position
+  alternative_diagnoses:
+  - Tool wear
+  - A bad NC program
+  - Material lot change
+  why_alternatives_fail:
+    Tool wear: Wear stayed inside the usual band and the bias appeared immediately.
+    A bad NC program: The checksum matches the released file.
+    Material lot change: Certs match the previous family.
+  difficulty_justification: 'Medium: a full-shift bias looks like a machine problem
+    unless the skipped first article is noticed.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - first-article
+  - fixture
+  - dowel
+  - skipped
+  - inspection
+  partial_credit_causes:
+    skipped first article: 0.9
+    fixture dowel: 0.75
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by AS9102 first-article practice
+source_url: https://www.sae.org/standards/content/as9102c/
+expert_validated: false
+tags:
+- manufacturing
+- first-article
+- fixture
+- inspection
+author: EpiDebug Team

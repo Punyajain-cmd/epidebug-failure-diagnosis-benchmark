@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "model": "oracle",
   "mode": "text",
-  "timestamp": "2026-12-23T08:00:58.205425+00:00",
-  "total_cases": 73,
+  "timestamp": "2026-12-23T12:10:47.536170+00:00",
+  "total_cases": 99,
   "reference_model": true,
   "results": [
     {
@@ -12,7 +12,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.178856+00:00",
+      "timestamp": "2026-12-23T12:10:47.503857+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-014",
@@ -86,7 +86,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.179286+00:00",
+      "timestamp": "2026-12-23T12:10:47.504308+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-017",
@@ -160,7 +160,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.179681+00:00",
+      "timestamp": "2026-12-23T12:10:47.504712+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-019",
@@ -234,7 +234,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.180260+00:00",
+      "timestamp": "2026-12-23T12:10:47.505373+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-003",
@@ -309,7 +309,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.181192+00:00",
+      "timestamp": "2026-12-23T12:10:47.506451+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-005",
@@ -384,7 +384,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.181689+00:00",
+      "timestamp": "2026-12-23T12:10:47.506930+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-009",
@@ -459,7 +459,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.181993+00:00",
+      "timestamp": "2026-12-23T12:10:47.507250+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-010",
@@ -534,7 +534,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.182260+00:00",
+      "timestamp": "2026-12-23T12:10:47.507518+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-011",
@@ -608,7 +608,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.182541+00:00",
+      "timestamp": "2026-12-23T12:10:47.507802+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-012",
@@ -682,7 +682,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.182859+00:00",
+      "timestamp": "2026-12-23T12:10:47.508118+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-013",
@@ -757,7 +757,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.183169+00:00",
+      "timestamp": "2026-12-23T12:10:47.508432+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-015",
@@ -831,7 +831,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.183489+00:00",
+      "timestamp": "2026-12-23T12:10:47.508716+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-019",
@@ -905,7 +905,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.183825+00:00",
+      "timestamp": "2026-12-23T12:10:47.509021+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-020",
@@ -979,7 +979,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.184233+00:00",
+      "timestamp": "2026-12-23T12:10:47.509340+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-021",
@@ -1053,7 +1053,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.184487+00:00",
+      "timestamp": "2026-12-23T12:10:47.509601+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-022",
@@ -1122,11 +1122,731 @@
       }
     },
     {
+      "test_case_id": "FH-023",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.509779+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-023",
+        "mode": "text",
+        "root_cause": "A cache stampede after the catalog flush overloaded the origin; the database stayed up, and the timeouts were a thundering-herd effect rather than a database outage.",
+        "causal_chain": [
+          "The catalog publish flushed the product cache",
+          "Peak traffic missed the cache together and stampeded the origin",
+          "Query timeouts produced checkout 500s",
+          "The database remained available and recovered when the cache refilled"
+        ],
+        "intervention": "Repeat the publish with request coalescing or a staggered refill, and confirm 500s disappear while the database stays healthy.",
+        "raw_response": "### Root Cause\nA cache stampede after the catalog flush overloaded the origin; the database stayed up, and the timeouts were a thundering-herd effect rather than a database outage.\n\n### Causal Chain\n1. The catalog publish flushed the product cache\n2. Peak traffic missed the cache together and stampeded the origin\n3. Query timeouts produced checkout 500s\n4. The database remained available and recovered when the cache refilled\n\n### Intervention\nRepeat the publish with request coalescing or a staggered refill, and confirm 500s disappear while the database stays healthy.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-023",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.183,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-024",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.509985+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-024",
+        "mode": "text",
+        "root_cause": "The SPC chart used subgroup size 2 while the process was sampled at size 5, so the limits were too wide and a real mean shift after the tool change went unalarmed.",
+        "causal_chain": [
+          "Hourly samples contained five shafts, but the chart assumed two",
+          "Control limits stayed too wide for the actual subgroup size",
+          "A mean shift after the tool change stayed inside those wide limits",
+          "The lot was released and assembly later found tight fits"
+        ],
+        "intervention": "Replot the same measurements with subgroup size 5 and the matching limits, then confirm the tool-change shift alarms.",
+        "raw_response": "### Root Cause\nThe SPC chart used subgroup size 2 while the process was sampled at size 5, so the limits were too wide and a real mean shift after the tool change went unalarmed.\n\n### Causal Chain\n1. Hourly samples contained five shafts, but the chart assumed two\n2. Control limits stayed too wide for the actual subgroup size\n3. A mean shift after the tool change stayed inside those wide limits\n4. The lot was released and assembly later found tight fits\n\n### Intervention\nReplot the same measurements with subgroup size 5 and the matching limits, then confirm the tool-change shift alarms.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-024",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.183,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-025",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.510157+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-025",
+        "mode": "text",
+        "root_cause": "The beam exceeded a serviceability deflection limit but recovered on unloading and showed no strength distress; the failure was a stiffness and comfort issue, not a strength failure.",
+        "causal_chain": [
+          "Service-load deflection exceeded the L/360 comfort limit",
+          "The assessment treated that exceedance as a strength failure",
+          "The beam recovered on unloading and showed no cracks or yield loss",
+          "A stiffness check explained the deflection without a strength deficit"
+        ],
+        "intervention": "Unload the beam, measure residual deflection and cracks, and compare service deflection with a stiffness calculation before any strength condemnation.",
+        "raw_response": "### Root Cause\nThe beam exceeded a serviceability deflection limit but recovered on unloading and showed no strength distress; the failure was a stiffness and comfort issue, not a strength failure.\n\n### Causal Chain\n1. Service-load deflection exceeded the L/360 comfort limit\n2. The assessment treated that exceedance as a strength failure\n3. The beam recovered on unloading and showed no cracks or yield loss\n4. A stiffness check explained the deflection without a strength deficit\n\n### Intervention\nUnload the beam, measure residual deflection and cracks, and compare service deflection with a stiffness calculation before any strength condemnation.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-025",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.15,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-026",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.510335+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-026",
+        "mode": "text",
+        "root_cause": "The culture was left to over-confluence after a missed split; detached cells and spent medium looked like contamination, but stains and plates were negative.",
+        "causal_chain": [
+          "The planned split was missed over the weekend",
+          "The monolayer became over-confluent and began peeling",
+          "Spent medium turned yellow and debris clouded the flask",
+          "Gram stain, sterility plate, and mycoplasma PCR stayed negative"
+        ],
+        "intervention": "Split a fresh flask on schedule from a healthy sister culture and compare appearance with the over-confluent flask after sterility checks.",
+        "raw_response": "### Root Cause\nThe culture was left to over-confluence after a missed split; detached cells and spent medium looked like contamination, but stains and plates were negative.\n\n### Causal Chain\n1. The planned split was missed over the weekend\n2. The monolayer became over-confluent and began peeling\n3. Spent medium turned yellow and debris clouded the flask\n4. Gram stain, sterility plate, and mycoplasma PCR stayed negative\n\n### Intervention\nSplit a fresh flask on schedule from a healthy sister culture and compare appearance with the over-confluent flask after sterility checks.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-026",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.162,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-027",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.510498+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-027",
+        "mode": "text",
+        "root_cause": "A loose accelerometer mount invented a vibration peak near the bearing frequency; the bearing itself was intact and a rigid second sensor never saw the peak.",
+        "causal_chain": [
+          "The accelerometer stud loosened on the stand",
+          "The loose mount added a narrow vibration peak",
+          "The peak fell near a bearing defect frequency and triggered a teardown call",
+          "Remounting removed the peak and the bearing was found intact"
+        ],
+        "intervention": "Remount and torque the accelerometer, repeat the stand run, and compare with the rigid second sensor before any teardown.",
+        "raw_response": "### Root Cause\nA loose accelerometer mount invented a vibration peak near the bearing frequency; the bearing itself was intact and a rigid second sensor never saw the peak.\n\n### Causal Chain\n1. The accelerometer stud loosened on the stand\n2. The loose mount added a narrow vibration peak\n3. The peak fell near a bearing defect frequency and triggered a teardown call\n4. Remounting removed the peak and the bearing was found intact\n\n### Intervention\nRemount and torque the accelerometer, repeat the stand run, and compare with the rigid second sensor before any teardown.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-027",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.281,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-028",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.510685+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-028",
+        "mode": "text",
+        "root_cause": "The packs lost capacity from hot high-SOC warehouse storage, not from cycling; a cool sister lot with the same low cycle count kept its capacity.",
+        "causal_chain": [
+          "Spare packs sat at full charge in a hot warehouse",
+          "Calendar aging accelerated at high temperature and high SOC",
+          "Capacity fell even though cycle count stayed under 15",
+          "The cool sister lot with similar cycling retained capacity"
+        ],
+        "intervention": "Compare capacity and impedance of the hot lot with the cool sister lot, and store a witness pack cool at mid SOC before attributing fade to cycling.",
+        "raw_response": "### Root Cause\nThe packs lost capacity from hot high-SOC warehouse storage, not from cycling; a cool sister lot with the same low cycle count kept its capacity.\n\n### Causal Chain\n1. Spare packs sat at full charge in a hot warehouse\n2. Calendar aging accelerated at high temperature and high SOC\n3. Capacity fell even though cycle count stayed under 15\n4. The cool sister lot with similar cycling retained capacity\n\n### Intervention\nCompare capacity and impedance of the hot lot with the cool sister lot, and store a witness pack cool at mid SOC before attributing fade to cycling.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-028",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.217,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-029",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.510845+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-029",
+        "mode": "text",
+        "root_cause": "Wheel slip on the wet floor inflated odometry and broke localization; the new map was consistent, and the dry aisle still worked.",
+        "causal_chain": [
+          "The aisle was mopped and left wet",
+          "Drive wheels slipped and odometry over-counted travel",
+          "The pose filter disagreed with lidar and localization failed",
+          "The same new map worked on the dry aisle and after the floor dried"
+        ],
+        "intervention": "Dry the aisle or reduce acceleration, repeat the run on the new map, and compare wheel travel with lidar displacement.",
+        "raw_response": "### Root Cause\nWheel slip on the wet floor inflated odometry and broke localization; the new map was consistent, and the dry aisle still worked.\n\n### Causal Chain\n1. The aisle was mopped and left wet\n2. Drive wheels slipped and odometry over-counted travel\n3. The pose filter disagreed with lidar and localization failed\n4. The same new map worked on the dry aisle and after the floor dried\n\n### Intervention\nDry the aisle or reduce acceleration, repeat the run on the new map, and compare wheel travel with lidar displacement.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-029",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.236,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-030",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.511022+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-030",
+        "mode": "text",
+        "root_cause": "The Boc protecting group was not fully removed, so the amine stayed blocked and the coupling failed with two different catalyst lots.",
+        "causal_chain": [
+          "The TFA deprotection was incomplete",
+          "A Boc group remained on the amine",
+          "The blocked amine could not couple",
+          "A fully deprotected control coupled with the same catalyst"
+        ],
+        "intervention": "Repeat deprotection, confirm loss of the tert-butyl NMR signal, and rerun the coupling with the original catalyst lot.",
+        "raw_response": "### Root Cause\nThe Boc protecting group was not fully removed, so the amine stayed blocked and the coupling failed with two different catalyst lots.\n\n### Causal Chain\n1. The TFA deprotection was incomplete\n2. A Boc group remained on the amine\n3. The blocked amine could not couple\n4. A fully deprotected control coupled with the same catalyst\n\n### Intervention\nRepeat deprotection, confirm loss of the tert-butyl NMR signal, and rerun the coupling with the original catalyst lot.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-030",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.148,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-031",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.511186+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-031",
+        "mode": "text",
+        "root_cause": "Reused sample bottles carried nitrate contamination, so the survey reported a false runoff spike; field blanks and clean-bottle repeats stayed near baseline.",
+        "causal_chain": [
+          "Bottles that had held a nitrate standard were reused after a rinse",
+          "Residual nitrate entered the stream samples",
+          "Reported nitrate jumped after the rain survey",
+          "Field blanks and clean-bottle repeats stayed near the baseline"
+        ],
+        "intervention": "Repeat the sites with certified clean bottles and field blanks, and compare with the reused-bottle results.",
+        "raw_response": "### Root Cause\nReused sample bottles carried nitrate contamination, so the survey reported a false runoff spike; field blanks and clean-bottle repeats stayed near baseline.\n\n### Causal Chain\n1. Bottles that had held a nitrate standard were reused after a rinse\n2. Residual nitrate entered the stream samples\n3. Reported nitrate jumped after the rain survey\n4. Field blanks and clean-bottle repeats stayed near the baseline\n\n### Intervention\nRepeat the sites with certified clean bottles and field blanks, and compare with the reused-bottle results.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-031",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.205,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-032",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.511381+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-032",
+        "mode": "text",
+        "root_cause": "Hardness was measured on HRB and recorded as HRC, so the lot looked out of family; an HRC retest and the microstructure showed a normal quench.",
+        "causal_chain": [
+          "The hardness tester was left on the HRB scale",
+          "The operator recorded the HRB number as HRC",
+          "The lot was rejected for an apparent hardness failure",
+          "An HRC retest and the microstructure matched the historical temper"
+        ],
+        "intervention": "Retest the same coupons on the specified HRC scale, confirm the tester setup, and compare with the heat-treat record.",
+        "raw_response": "### Root Cause\nHardness was measured on HRB and recorded as HRC, so the lot looked out of family; an HRC retest and the microstructure showed a normal quench.\n\n### Causal Chain\n1. The hardness tester was left on the HRB scale\n2. The operator recorded the HRB number as HRC\n3. The lot was rejected for an apparent hardness failure\n4. An HRC retest and the microstructure matched the historical temper\n\n### Intervention\nRetest the same coupons on the specified HRC scale, confirm the tester setup, and compare with the heat-treat record.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-032",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.2,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "FH-016",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.184826+00:00",
+      "timestamp": "2026-12-23T12:10:47.511709+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-016",
@@ -1200,7 +1920,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.185152+00:00",
+      "timestamp": "2026-12-23T12:10:47.512045+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-018",
@@ -1274,7 +1994,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.185643+00:00",
+      "timestamp": "2026-12-23T12:10:47.512565+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-015",
@@ -1349,7 +2069,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.185881+00:00",
+      "timestamp": "2026-12-23T12:10:47.512831+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-016",
@@ -1422,7 +2142,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.186211+00:00",
+      "timestamp": "2026-12-23T12:10:47.513168+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-017",
@@ -1496,7 +2216,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.186557+00:00",
+      "timestamp": "2026-12-23T12:10:47.513505+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-018",
@@ -1570,7 +2290,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.186873+00:00",
+      "timestamp": "2026-12-23T12:10:47.513815+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-020",
@@ -1644,7 +2364,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.187193+00:00",
+      "timestamp": "2026-12-23T12:10:47.514124+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-023",
@@ -1718,7 +2438,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.187715+00:00",
+      "timestamp": "2026-12-23T12:10:47.514650+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-010",
@@ -1794,7 +2514,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.188019+00:00",
+      "timestamp": "2026-12-23T12:10:47.514953+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-014",
@@ -1868,7 +2588,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.188339+00:00",
+      "timestamp": "2026-12-23T12:10:47.515275+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-016",
@@ -1942,7 +2662,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.188886+00:00",
+      "timestamp": "2026-12-23T12:10:47.515838+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-015",
@@ -2018,7 +2738,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.189323+00:00",
+      "timestamp": "2026-12-23T12:10:47.516271+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-016",
@@ -2093,7 +2813,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.189641+00:00",
+      "timestamp": "2026-12-23T12:10:47.516613+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-017",
@@ -2167,7 +2887,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.190122+00:00",
+      "timestamp": "2026-12-23T12:10:47.517114+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-001",
@@ -2242,7 +2962,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.191052+00:00",
+      "timestamp": "2026-12-23T12:10:47.518214+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-005",
@@ -2317,7 +3037,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.192054+00:00",
+      "timestamp": "2026-12-23T12:10:47.519306+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-007",
@@ -2392,7 +3112,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.192492+00:00",
+      "timestamp": "2026-12-23T12:10:47.519787+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-009",
@@ -2467,7 +3187,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.192781+00:00",
+      "timestamp": "2026-12-23T12:10:47.520077+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-011",
@@ -2541,7 +3261,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.193052+00:00",
+      "timestamp": "2026-12-23T12:10:47.520352+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-012",
@@ -2615,7 +3335,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.193309+00:00",
+      "timestamp": "2026-12-23T12:10:47.520629+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-013",
@@ -2689,7 +3409,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.193539+00:00",
+      "timestamp": "2026-12-23T12:10:47.520859+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-014",
@@ -2762,7 +3482,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.193840+00:00",
+      "timestamp": "2026-12-23T12:10:47.521170+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-019",
@@ -2836,7 +3556,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.194127+00:00",
+      "timestamp": "2026-12-23T12:10:47.521471+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-021",
@@ -2910,7 +3630,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.194430+00:00",
+      "timestamp": "2026-12-23T12:10:47.521782+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-022",
@@ -2984,7 +3704,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.194712+00:00",
+      "timestamp": "2026-12-23T12:10:47.522067+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-024",
@@ -3058,7 +3778,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.195009+00:00",
+      "timestamp": "2026-12-23T12:10:47.522304+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-025",
@@ -3131,7 +3851,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.195268+00:00",
+      "timestamp": "2026-12-23T12:10:47.522579+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-026",
@@ -3200,11 +3920,443 @@
       }
     },
     {
+      "test_case_id": "IN-027",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.522780+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-027",
+        "mode": "text",
+        "root_cause": "Head-based 1% trace sampling dropped the failing checkout spans, so the trace UI hid a real payment-timeout regression that unsampled error logs still recorded.",
+        "causal_chain": [
+          "The tracing agent switched to head-based 1% sampling",
+          "Failing checkout traces were discarded before the error was known",
+          "The trace UI showed only healthy retained requests",
+          "Service metrics and the unsampled error sidecar still showed payment timeouts"
+        ],
+        "intervention": "Turn on tail sampling or an error-priority sampler, replay the load test, and compare retained error traces with the sidecar error log.",
+        "raw_response": "### Root Cause\nHead-based 1% trace sampling dropped the failing checkout spans, so the trace UI hid a real payment-timeout regression that unsampled error logs still recorded.\n\n### Causal Chain\n1. The tracing agent switched to head-based 1% sampling\n2. Failing checkout traces were discarded before the error was known\n3. The trace UI showed only healthy retained requests\n4. Service metrics and the unsampled error sidecar still showed payment timeouts\n\n### Intervention\nTurn on tail sampling or an error-priority sampler, replay the load test, and compare retained error traces with the sidecar error log.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-027",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.173,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-028",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.522962+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-028",
+        "mode": "text",
+        "root_cause": "Histogram buckets were too coarse, so histogram_quantile reported an unchanged p99 even though raw logs and a finer histogram showed a real latency drop.",
+        "causal_chain": [
+          "Latency histograms used only 0.1, 0.5, 1, and 5 second buckets",
+          "Before and after traffic both landed in the 0.5-1.0 s bucket",
+          "The quantile estimate stayed near 1 s",
+          "Raw logs showed the true p99 drop that the coarse buckets hid"
+        ],
+        "intervention": "Recompute p99 from raw logs or from a histogram with buckets around the observed 600-850 ms band, and compare with the coarse dashboard.",
+        "raw_response": "### Root Cause\nHistogram buckets were too coarse, so histogram_quantile reported an unchanged p99 even though raw logs and a finer histogram showed a real latency drop.\n\n### Causal Chain\n1. Latency histograms used only 0.1, 0.5, 1, and 5 second buckets\n2. Before and after traffic both landed in the 0.5-1.0 s bucket\n3. The quantile estimate stayed near 1 s\n4. Raw logs showed the true p99 drop that the coarse buckets hid\n\n### Intervention\nRecompute p99 from raw logs or from a histogram with buckets around the observed 600-850 ms band, and compare with the coarse dashboard.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-028",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.217,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-029",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.523177+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-029",
+        "mode": "text",
+        "root_cause": "The CMM stylus was used after a crash without requalification, so a bent stylus center shifted every subsequent bore-location result.",
+        "causal_chain": [
+          "The stylus crashed on a fixture pin",
+          "The operator continued without requalifying the probe",
+          "The stylus center shifted by about 39 \u00b5m",
+          "Bore locations jumped even though a second CMM found the parts unchanged"
+        ],
+        "intervention": "Quarantine post-crash measurements, requalify or replace the stylus, and remeasure the suspect housings on the same CMM.",
+        "raw_response": "### Root Cause\nThe CMM stylus was used after a crash without requalification, so a bent stylus center shifted every subsequent bore-location result.\n\n### Causal Chain\n1. The stylus crashed on a fixture pin\n2. The operator continued without requalifying the probe\n3. The stylus center shifted by about 39 \u00b5m\n4. Bore locations jumped even though a second CMM found the parts unchanged\n\n### Intervention\nQuarantine post-crash measurements, requalify or replace the stylus, and remeasure the suspect housings on the same CMM.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-029",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.115,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-030",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.523355+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-030",
+        "mode": "text",
+        "root_cause": "The laser tracker ran without live atmospheric compensation, so the afternoon refractive index was wrong and both the fixture and the scale bar read long.",
+        "causal_chain": [
+          "The weather station was left disconnected",
+          "Compensation kept the morning temperature while afternoon air warmed",
+          "The refractive-index correction was wrong",
+          "The fixture and the scale bar both read long until live compensation was restored"
+        ],
+        "intervention": "Reconnect the weather station, remeasure the scale bar and the fixture, and compare with the morning survey.",
+        "raw_response": "### Root Cause\nThe laser tracker ran without live atmospheric compensation, so the afternoon refractive index was wrong and both the fixture and the scale bar read long.\n\n### Causal Chain\n1. The weather station was left disconnected\n2. Compensation kept the morning temperature while afternoon air warmed\n3. The refractive-index correction was wrong\n4. The fixture and the scale bar both read long until live compensation was restored\n\n### Intervention\nReconnect the weather station, remeasure the scale bar and the fixture, and compare with the morning survey.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-030",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.208,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-031",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.523524+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-031",
+        "mode": "text",
+        "root_cause": "The strain-gauge waterproofing was nicked, so moisture leaked into the gauge and drifted the channel even though deflection and the sister gauge stayed stable.",
+        "causal_chain": [
+          "Cable routing nicked the waterproof coating",
+          "Rain reached the gauge backing",
+          "The wet gauge drifted upward over the week",
+          "Deflection and the sister gauge stayed stable until the gauge was dried and resealed"
+        ],
+        "intervention": "Dry and reseal the gauge, compare it with the sister channel under the same traffic, and confirm the drift disappears.",
+        "raw_response": "### Root Cause\nThe strain-gauge waterproofing was nicked, so moisture leaked into the gauge and drifted the channel even though deflection and the sister gauge stayed stable.\n\n### Causal Chain\n1. Cable routing nicked the waterproof coating\n2. Rain reached the gauge backing\n3. The wet gauge drifted upward over the week\n4. Deflection and the sister gauge stayed stable until the gauge was dried and resealed\n\n### Intervention\nDry and reseal the gauge, compare it with the sister channel under the same traffic, and confirm the drift disappears.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-031",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.097,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-032",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.523721+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-032",
+        "mode": "text",
+        "root_cause": "Bilirubin in the icteric specimen interfered with the Jaffe creatinine assay, falsely raising creatinine; an enzymatic repeat matched the prior baseline.",
+        "causal_chain": [
+          "The serum was markedly icteric",
+          "Bilirubin interfered with the Jaffe reaction",
+          "Reported creatinine jumped without a clinical change",
+          "An enzymatic creatinine method restored the prior value"
+        ],
+        "intervention": "Repeat creatinine with an enzymatic method or after bilirubin interference is removed, and compare with the Jaffe result.",
+        "raw_response": "### Root Cause\nBilirubin in the icteric specimen interfered with the Jaffe creatinine assay, falsely raising creatinine; an enzymatic repeat matched the prior baseline.\n\n### Causal Chain\n1. The serum was markedly icteric\n2. Bilirubin interfered with the Jaffe reaction\n3. Reported creatinine jumped without a clinical change\n4. An enzymatic creatinine method restored the prior value\n\n### Intervention\nRepeat creatinine with an enzymatic method or after bilirubin interference is removed, and compare with the Jaffe result.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-032",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.172,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-001",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.195751+00:00",
+      "timestamp": "2026-12-23T12:10:47.524237+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-001",
@@ -3280,7 +4432,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.196593+00:00",
+      "timestamp": "2026-12-23T12:10:47.525146+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-004",
@@ -3355,7 +4507,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.196854+00:00",
+      "timestamp": "2026-12-23T12:10:47.525418+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-006",
@@ -3429,7 +4581,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.197121+00:00",
+      "timestamp": "2026-12-23T12:10:47.525695+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-007",
@@ -3503,7 +4655,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.197384+00:00",
+      "timestamp": "2026-12-23T12:10:47.525939+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-008",
@@ -3577,7 +4729,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.197621+00:00",
+      "timestamp": "2026-12-23T12:10:47.526198+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-009",
@@ -3651,7 +4803,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.197919+00:00",
+      "timestamp": "2026-12-23T12:10:47.526503+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-011",
@@ -3725,7 +4877,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.198224+00:00",
+      "timestamp": "2026-12-23T12:10:47.526816+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-012",
@@ -3799,7 +4951,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.198493+00:00",
+      "timestamp": "2026-12-23T12:10:47.527106+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-013",
@@ -3873,7 +5025,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.198779+00:00",
+      "timestamp": "2026-12-23T12:10:47.527390+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-015",
@@ -3947,7 +5099,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.199062+00:00",
+      "timestamp": "2026-12-23T12:10:47.527686+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-017",
@@ -4021,7 +5173,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.199302+00:00",
+      "timestamp": "2026-12-23T12:10:47.527931+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-018",
@@ -4094,7 +5246,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.199560+00:00",
+      "timestamp": "2026-12-23T12:10:47.528201+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-019",
@@ -4167,7 +5319,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.199798+00:00",
+      "timestamp": "2026-12-23T12:10:47.528450+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-020",
@@ -4236,11 +5388,443 @@
       }
     },
     {
+      "test_case_id": "PL-021",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.528650+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-021",
+        "mode": "text",
+        "root_cause": "The liveness probe timeout was cut to 1 s, so healthy checkout pods that answered slowly under load were killed and restarted.",
+        "causal_chain": [
+          "The liveness timeout was reduced from 5 s to 1 s",
+          "Health handlers under load sometimes exceeded 1 s",
+          "The kubelet treated the slow answers as failures and restarted the pods",
+          "Clients saw a restart loop even though the process was still serving"
+        ],
+        "intervention": "Restore the 5 s liveness timeout or raise it above the measured health-handler tail, then confirm restarts stop under the same load.",
+        "raw_response": "### Root Cause\nThe liveness probe timeout was cut to 1 s, so healthy checkout pods that answered slowly under load were killed and restarted.\n\n### Causal Chain\n1. The liveness timeout was reduced from 5 s to 1 s\n2. Health handlers under load sometimes exceeded 1 s\n3. The kubelet treated the slow answers as failures and restarted the pods\n4. Clients saw a restart loop even though the process was still serving\n\n### Intervention\nRestore the 5 s liveness timeout or raise it above the measured health-handler tail, then confirm restarts stop under the same load.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-021",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.176,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-022",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.528847+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-022",
+        "mode": "text",
+        "root_cause": "The canary feature flag was left on after the experiment ended, so 5% of users still skipped address validation on the retired path.",
+        "causal_chain": [
+          "The canary flag enabled a skip-address path for 5% of users",
+          "The review reverted the code but left the flag enabled",
+          "Flag evaluations continued to send that cohort down the retired path",
+          "Address-validation failures persisted only in the flag-on cohort"
+        ],
+        "intervention": "Disable the canary flag, confirm evaluations return false, and remeasure address-validation failures in the previously exposed cohort.",
+        "raw_response": "### Root Cause\nThe canary feature flag was left on after the experiment ended, so 5% of users still skipped address validation on the retired path.\n\n### Causal Chain\n1. The canary flag enabled a skip-address path for 5% of users\n2. The review reverted the code but left the flag enabled\n3. Flag evaluations continued to send that cohort down the retired path\n4. Address-validation failures persisted only in the flag-on cohort\n\n### Intervention\nDisable the canary flag, confirm evaluations return false, and remeasure address-validation failures in the previously exposed cohort.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-022",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.173,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-023",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.529022+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-023",
+        "mode": "text",
+        "root_cause": "First-article inspection was skipped after the fixture change, so an undersize dowel biased every bracket until the shift-end check.",
+        "causal_chain": [
+          "A replacement fixture with an undersize dowel was installed",
+          "First-article inspection required by the traveler was skipped",
+          "The mill ran a full shift on the biased setup",
+          "Every bracket showed the same hole-position offset"
+        ],
+        "intervention": "Stop the lot, inspect a first article on the current fixture, correct the dowel, and confirm hole position before releasing more parts.",
+        "raw_response": "### Root Cause\nFirst-article inspection was skipped after the fixture change, so an undersize dowel biased every bracket until the shift-end check.\n\n### Causal Chain\n1. A replacement fixture with an undersize dowel was installed\n2. First-article inspection required by the traveler was skipped\n3. The mill ran a full shift on the biased setup\n4. Every bracket showed the same hole-position offset\n\n### Intervention\nStop the lot, inspect a first article on the current fixture, correct the dowel, and confirm hole position before releasing more parts.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-023",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.17,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-024",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.529204+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-024",
+        "mode": "text",
+        "root_cause": "Forms were stripped on day 3, before the slab reached the specified cure strength, so the young concrete sagged and cracked even though later cylinders passed.",
+        "causal_chain": [
+          "Forms were stripped on day 3 instead of day 7",
+          "Day-3 cylinder strength was below the stripping requirement",
+          "The young slab carried its own weight too early",
+          "Midspan deflection and soffit cracks appeared while later cylinders still passed"
+        ],
+        "intervention": "Compare the day-3 strip bay with the sister bay stripped on day 7, and confirm cracking tracks strip age rather than mix identity.",
+        "raw_response": "### Root Cause\nForms were stripped on day 3, before the slab reached the specified cure strength, so the young concrete sagged and cracked even though later cylinders passed.\n\n### Causal Chain\n1. Forms were stripped on day 3 instead of day 7\n2. Day-3 cylinder strength was below the stripping requirement\n3. The young slab carried its own weight too early\n4. Midspan deflection and soffit cracks appeared while later cylinders still passed\n\n### Intervention\nCompare the day-3 strip bay with the sister bay stripped on day 7, and confirm cracking tracks strip age rather than mix identity.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-024",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.188,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-025",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.529376+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-025",
+        "mode": "text",
+        "root_cause": "The tourniquet was left on for about four minutes with a clenched fist, so venous stasis falsely raised potassium and lactate on an otherwise non-hemolyzed specimen.",
+        "causal_chain": [
+          "The tourniquet stayed on for about four minutes",
+          "Venous stasis and fist clenching concentrated potassium and lactate",
+          "The first panel reported hyperkalemia and high lactate",
+          "A short-tourniquet redraw restored both values"
+        ],
+        "intervention": "Redraw with the tourniquet released within one minute and without prolonged fist clenching, then compare potassium and lactate.",
+        "raw_response": "### Root Cause\nThe tourniquet was left on for about four minutes with a clenched fist, so venous stasis falsely raised potassium and lactate on an otherwise non-hemolyzed specimen.\n\n### Causal Chain\n1. The tourniquet stayed on for about four minutes\n2. Venous stasis and fist clenching concentrated potassium and lactate\n3. The first panel reported hyperkalemia and high lactate\n4. A short-tourniquet redraw restored both values\n\n### Intervention\nRedraw with the tourniquet released within one minute and without prolonged fist clenching, then compare potassium and lactate.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-025",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.25,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-026",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.529556+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-026",
+        "mode": "text",
+        "root_cause": "The culture was kept to passage 34, past the SOP limit, so the line lost the reporter phenotype even though mycoplasma PCR was negative.",
+        "causal_chain": [
+          "The same line was passaged well past the working-bank limit",
+          "High-passage cells changed morphology and growth",
+          "Reporter induction collapsed",
+          "A fresh low-passage vial restored the historical assay"
+        ],
+        "intervention": "Discard the high-passage line, revive a working-bank vial, and repeat the assay at a documented low passage.",
+        "raw_response": "### Root Cause\nThe culture was kept to passage 34, past the SOP limit, so the line lost the reporter phenotype even though mycoplasma PCR was negative.\n\n### Causal Chain\n1. The same line was passaged well past the working-bank limit\n2. High-passage cells changed morphology and growth\n3. Reporter induction collapsed\n4. A fresh low-passage vial restored the historical assay\n\n### Intervention\nDiscard the high-passage line, revive a working-bank vial, and repeat the assay at a documented low passage.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-026",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.232,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-001",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.200297+00:00",
+      "timestamp": "2026-12-23T12:10:47.530089+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-001",
@@ -4316,7 +5900,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.200730+00:00",
+      "timestamp": "2026-12-23T12:10:47.530525+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-002",
@@ -4391,7 +5975,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.201518+00:00",
+      "timestamp": "2026-12-23T12:10:47.531361+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-004",
@@ -4466,7 +6050,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.201926+00:00",
+      "timestamp": "2026-12-23T12:10:47.531774+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-009",
@@ -4541,7 +6125,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.202287+00:00",
+      "timestamp": "2026-12-23T12:10:47.532168+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-010",
@@ -4616,7 +6200,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.202598+00:00",
+      "timestamp": "2026-12-23T12:10:47.532523+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-011",
@@ -4690,7 +6274,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.202886+00:00",
+      "timestamp": "2026-12-23T12:10:47.532831+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-012",
@@ -4764,7 +6348,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.203132+00:00",
+      "timestamp": "2026-12-23T12:10:47.533098+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-013",
@@ -4838,7 +6422,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.203363+00:00",
+      "timestamp": "2026-12-23T12:10:47.533323+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-014",
@@ -4911,7 +6495,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.203704+00:00",
+      "timestamp": "2026-12-23T12:10:47.533657+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-018",
@@ -4985,7 +6569,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.204026+00:00",
+      "timestamp": "2026-12-23T12:10:47.533986+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-020",
@@ -5059,7 +6643,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.204322+00:00",
+      "timestamp": "2026-12-23T12:10:47.534302+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-021",
@@ -5133,7 +6717,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.204631+00:00",
+      "timestamp": "2026-12-23T12:10:47.534615+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-022",
@@ -5207,7 +6791,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.204909+00:00",
+      "timestamp": "2026-12-23T12:10:47.534908+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-023",
@@ -5281,7 +6865,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.205192+00:00",
+      "timestamp": "2026-12-23T12:10:47.535191+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-024",
@@ -5355,7 +6939,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T08:00:58.205414+00:00",
+      "timestamp": "2026-12-23T12:10:47.535422+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-025",
@@ -5411,6 +6995,294 @@
         },
         "epistemic": {
           "evidence_grounding": 0.279,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-026",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.535612+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-026",
+        "mode": "text",
+        "root_cause": "The worker image still carried a stale CA bundle, so the rotated payment certificate chain could not be trusted and TLS handshakes failed.",
+        "causal_chain": [
+          "The payment provider rotated to a newer intermediate CA",
+          "Old workers kept a CA bundle baked before that rotation",
+          "The handshake failed with an unknown-authority error",
+          "Workers with a current bundle authorized the same payment"
+        ],
+        "intervention": "Refresh the CA bundle on the old workers or roll the current image, then repeat the payment handshake against the rotated endpoint.",
+        "raw_response": "### Root Cause\nThe worker image still carried a stale CA bundle, so the rotated payment certificate chain could not be trusted and TLS handshakes failed.\n\n### Causal Chain\n1. The payment provider rotated to a newer intermediate CA\n2. Old workers kept a CA bundle baked before that rotation\n3. The handshake failed with an unknown-authority error\n4. Workers with a current bundle authorized the same payment\n\n### Intervention\nRefresh the CA bundle on the old workers or roll the current image, then repeat the payment handshake against the rotated endpoint.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-026",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.181,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-027",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.535807+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-027",
+        "mode": "text",
+        "root_cause": "Coolant concentration drifted lean after water-only top-ups, so lubrication failed, spindle load rose, and the finish burned even with a sharp tool.",
+        "causal_chain": [
+          "The sump was topped up with water and no concentrate",
+          "Refractometer concentration fell to about 3%",
+          "Lubrication and cooling collapsed at the cut",
+          "Spindle load rose and the finish burned while flank wear stayed low"
+        ],
+        "intervention": "Restore concentrate to the 8% target, confirm with the refractometer, and recut a witness part with the same tool.",
+        "raw_response": "### Root Cause\nCoolant concentration drifted lean after water-only top-ups, so lubrication failed, spindle load rose, and the finish burned even with a sharp tool.\n\n### Causal Chain\n1. The sump was topped up with water and no concentrate\n2. Refractometer concentration fell to about 3%\n3. Lubrication and cooling collapsed at the cut\n4. Spindle load rose and the finish burned while flank wear stayed low\n\n### Intervention\nRestore concentrate to the 8% target, confirm with the refractometer, and recut a witness part with the same tool.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-027",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.222,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-028",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.535981+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-028",
+        "mode": "text",
+        "root_cause": "Alkali-silica reactive aggregate from the later source expanded in the damp wall, producing map cracks and gel even though cover and chloride were acceptable.",
+        "causal_chain": [
+          "The project switched to a reactive aggregate source",
+          "Alkali in the cement reacted with that silica in the damp wall",
+          "Expansive gel formed and map-cracked the wet face",
+          "Cover and chloride stayed acceptable, ruling out ordinary chloride corrosion"
+        ],
+        "intervention": "Compare petrography and crack maps between the two aggregate sources, and keep a core from the earlier source as the control.",
+        "raw_response": "### Root Cause\nAlkali-silica reactive aggregate from the later source expanded in the damp wall, producing map cracks and gel even though cover and chloride were acceptable.\n\n### Causal Chain\n1. The project switched to a reactive aggregate source\n2. Alkali in the cement reacted with that silica in the damp wall\n3. Expansive gel formed and map-cracked the wet face\n4. Cover and chloride stayed acceptable, ruling out ordinary chloride corrosion\n\n### Intervention\nCompare petrography and crack maps between the two aggregate sources, and keep a core from the earlier source as the control.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-028",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.24,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-029",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-23T12:10:47.536159+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-029",
+        "mode": "text",
+        "root_cause": "An expired immunoassay calibrator shifted the calibration curve, raising QC and patient results until an in-date calibrator restored the prior mean.",
+        "causal_chain": [
+          "The analyzer was calibrated with an expired kit",
+          "The calibration curve shifted upward",
+          "QC and patient results rose together",
+          "An in-date calibrator restored the prior mean"
+        ],
+        "intervention": "Recalibrate with an in-date calibrator, rerun QC, and repeat the shifted patient samples.",
+        "raw_response": "### Root Cause\nAn expired immunoassay calibrator shifted the calibration curve, raising QC and patient results until an in-date calibrator restored the prior mean.\n\n### Causal Chain\n1. The analyzer was calibrated with an expired kit\n2. The calibration curve shifted upward\n3. QC and patient results rose together\n4. An in-date calibrator restored the prior mean\n\n### Intervention\nRecalibrate with an in-date calibrator, rerun QC, and repeat the shifted patient samples.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-029",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.236,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,

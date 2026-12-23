@@ -1,0 +1,97 @@
+id: IN-027
+title: Head-Based Trace Sampling Dropped the Failing Checkout Spans
+version: '1.0'
+domain: software_systems
+subdomain: distributed_tracing
+failure_category: instrumentation_artifact
+difficulty: hard
+objective: Find why checkout latency p99 jumped after a tracing-agent upgrade even
+  though error logs look unchanged.
+protocol:
+- step: 1
+  action: Upgrade the node tracing agent
+  details: The new default is head-based sampling at 1%.
+- step: 2
+  action: Keep the same checkout load test
+  details: Synthetic buyers place 2,000 orders.
+- step: 3
+  action: Inspect traces for the slow requests
+  details: The UI shows almost no error traces.
+telemetry:
+  latency:
+    description: Checkout p99 from the service metrics, not from traces
+    data_type: numeric
+    values:
+    - 180.0
+    - 190.0
+    - 920.0
+    - 940.0
+    units: ms
+    observations:
+    - p99 rose from about 185 ms to about 930 ms after the agent upgrade.
+    - Error-rate metrics from the service itself stayed near 0.4%.
+  trace_ui:
+    description: Trace search for checkout errors
+    data_type: text
+    observations:
+    - Head sampling kept 1% of traces and dropped spans whose root was not sampled.
+    - The few retained traces are healthy requests.
+    - A debug sidecar that records every error span still shows payment-timeout failures.
+contextual_clues:
+- Head-based sampling decides at the root span, before the error is known.
+- The payment provider status page was green.
+- CPU and memory on checkout pods stayed inside the usual band.
+- A teammate proposed rolling back the payment client.
+ground_truth:
+  root_cause: Head-based 1% trace sampling dropped the failing checkout spans, so
+    the trace UI hid a real payment-timeout regression that unsampled error logs still
+    recorded.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The tracing agent switched to head-based 1% sampling
+  - Failing checkout traces were discarded before the error was known
+  - The trace UI showed only healthy retained requests
+  - Service metrics and the unsampled error sidecar still showed payment timeouts
+  intervention: Turn on tail sampling or an error-priority sampler, replay the load
+    test, and compare retained error traces with the sidecar error log.
+  key_evidence:
+  - Agent upgrade enabled head sampling at 1%
+  - Trace UI shows almost no error traces
+  - Sidecar error log still records payment timeouts
+  - Service p99 rose while CPU stayed normal
+  alternative_diagnoses:
+  - Payment provider outage
+  - Checkout CPU saturation
+  - A real drop in error rate
+  why_alternatives_fail:
+    Payment provider outage: The provider status page was green and healthy retained
+      traces completed payment.
+    Checkout CPU saturation: CPU stayed inside the usual band.
+    A real drop in error rate: Service error metrics and the sidecar log did not improve.
+  difficulty_justification: 'Hard: empty error traces look like the outage vanished,
+    while metrics still show the regression.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - sampling
+  - trace
+  - head
+  - span
+  - dropped
+  partial_credit_causes:
+    trace sampling: 0.8
+    dropped error spans: 0.85
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by OpenTelemetry head-sampling incident patterns
+source_url: https://opentelemetry.io/docs/concepts/sampling/
+expert_validated: false
+tags:
+- software
+- tracing
+- sampling
+- observability
+author: EpiDebug Team
