@@ -2,6 +2,9 @@
 
 **Date:** 25 December 2026 (IST)  
 **Repository:** `Punyajain-cmd/epidebug-failure-diagnosis-benchmark`  
+**Dataset:** https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis  
+**Project page:** https://huggingface.co/spaces/punyajain/epidebug  
+**Researcher UI:** https://epidebug.vercel.app  
 **Release contents:** benchmark cases, heuristic/LLM diagnostic engine, researcher UI, tests, evaluation reports, and manuscript.
 
 ## What the project is

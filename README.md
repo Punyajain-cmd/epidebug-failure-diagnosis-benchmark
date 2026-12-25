@@ -51,6 +51,8 @@ The AI or engine must then provide:
 
 The current set contains **99 YAML cases** across these domains, including incomplete and ambiguous information-regime cases. The December 2026 expansion closed the documented targets of 10 additional software, manufacturing, civil, and clinical/biotech cases, plus 10 expert-level cases where the obvious explanation is wrong.
 
+Public copies: [researcher UI](https://epidebug.vercel.app), [Hugging Face dataset](https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis), and [project page](https://huggingface.co/spaces/punyajain/epidebug).
+
 ---
 
 ## 🚀 Quick Start

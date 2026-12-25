@@ -194,6 +194,12 @@ python scripts/serve.py
 
 Code and cases: [https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark](https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark)
 
+Dataset: [https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis](https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis)
+
+Project page: [https://huggingface.co/spaces/punyajain/epidebug](https://huggingface.co/spaces/punyajain/epidebug)
+
+Researcher UI: [https://epidebug.vercel.app](https://epidebug.vercel.app)
+
 ## References
 
 Clayden, Greeves, Warren. *Organic Chemistry*.  
