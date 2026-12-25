@@ -88,6 +88,9 @@ Uploads still land in `./uploads` unless `EPIDEBUG_UPLOAD_DIR` is set.
   `413 FUNCTION_PAYLOAD_TOO_LARGE`.
 - **Duration:** `vercel.json` sets `maxDuration` to 60 seconds for diagnosis
   uploads. Hobby Fluid compute allows up to 300 seconds if you raise this.
-- **Bundle:** `excludeFiles` drops tests, paper, results, docs, and scripts
-  from the function. `test_cases/`, `mock_data/`, `epidebug/`, and
-  `web/static/` stay in the bundle.
+- **Bundle:** `includeFiles` keeps `test_cases/`, `mock_data/`, and
+  `web/static/` inside the function. `excludeFiles` drops tests, paper,
+  results, docs, scripts, the local virtualenv, and uploads. A production
+  deploy that omits `test_cases/` serves an empty catalog (`/api/health`
+  reports `cases: 0`). The app also looks for those directories beside the
+  package, in the process working directory, and under `/var/task`.

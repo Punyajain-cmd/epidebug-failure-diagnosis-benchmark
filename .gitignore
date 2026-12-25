@@ -9,6 +9,7 @@ venv/
 .env.*
 results/*.json
 uploads/
+dist/
 results/sessions/
 !results/reference/
 !results/reference/**

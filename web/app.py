@@ -41,8 +41,28 @@ from web import security as sec
 log = logging.getLogger("epidebug.web")
 
 STATIC = Path(__file__).resolve().parent / "static"
-CASES_DIR = ROOT / "test_cases"
-MOCK_DATA = ROOT / "mock_data"
+
+
+def resolve_data_dir(name: str) -> Path:
+    """Find a bundled data directory on local uvicorn and on Vercel.
+
+    Vercel may start the function with a working directory that is not the
+    repository root. Prefer the path next to this package, then the process
+    working directory, then the serverless task root.
+    """
+    candidates = (
+        ROOT / name,
+        Path.cwd() / name,
+        Path("/var/task") / name,
+    )
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return ROOT / name
+
+
+CASES_DIR = resolve_data_dir("test_cases")
+MOCK_DATA = resolve_data_dir("mock_data")
 MAX_FILE_BYTES = sec.MAX_FILE_BYTES
 
 DOMAIN_ALIASES = {

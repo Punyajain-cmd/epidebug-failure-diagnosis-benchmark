@@ -1,6 +1,6 @@
 # EpiDebug complete project report
 
-**Date:** 23 December 2026 (IST)  
+**Date:** 25 December 2026 (IST)  
 **Repository:** `Punyajain-cmd/epidebug-failure-diagnosis-benchmark`  
 **Release contents:** benchmark cases, heuristic/LLM diagnostic engine, researcher UI, tests, evaluation reports, and manuscript.
 
@@ -22,8 +22,10 @@ The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sen
 | Multimodal ingest and bounded evidence extracts | Complete |
 | FastAPI researcher UI, chat, HITL, dump fixtures | Complete |
 | Deterministic scorer, reference models, HTML reports | Complete |
-| Test suite | 270 passed, 1 skipped |
+| Test suite | 273 passed, 1 skipped |
 | Manuscript | `paper/draft.md` |
+| Public dataset export | `python scripts/export_hf_dataset.py` |
+| Live catalog deploy | Vercel function includes `test_cases/` |
 
 ## How to run
 
@@ -93,6 +95,13 @@ New in this expansion-completion pass:
 | FH-031 | environmental | bottle contamination blamed on runoff |
 | FH-032 | materials | hardness scale mix-up |
 
+## Public distribution
+
+- GitHub: `Punyajain-cmd/epidebug-failure-diagnosis-benchmark`
+- Hugging Face: `punyajain/epidebug-failure-diagnosis` (long-form 99-case corpus)
+- Researcher UI: `https://epidebug.vercel.app`
+- The older Hugging Face set `punyajain/epistemic-debugging-benchmark` remains the separate multiple-choice release
+
 ## Limits that remain
 
 - Ground-truth chains are not expert-validated.
@@ -104,6 +113,8 @@ New in this expansion-completion pass:
 ## Files in this package
 
 - `paper/draft.md` — manuscript
+- `docs/hf_dataset_card.md` — Hugging Face dataset card
+- `scripts/export_hf_dataset.py` — public JSONL export
 - `paper/PROJECT_REPORT.md` — this report
 - `results/engine_report.html` — heuristic evaluation report
 - `results/reference_report.html` — reference-model report

@@ -1,14 +1,14 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>EpiDebug project report</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EpiDebug project report</title>
 <style>
-body { font-family: "Liberation Serif", Georgia, serif; max-width: 820px; margin: 2rem auto; line-height: 1.45; color: #111; }
-h1,h2,h3 { font-family: "Liberation Sans", Arial, sans-serif; }
-table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+body { font-family: Georgia, serif; max-width: 820px; margin: 2rem auto; line-height: 1.45; color: #1b1b1b; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
 th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; }
-th { background: #f3f3f3; }
-code, pre { font-family: "Liberation Mono", monospace; font-size: 0.88rem; }
+code { font-family: ui-monospace, monospace; font-size: 0.92em; }
 pre { background: #f6f6f6; padding: 0.8rem; overflow: auto; }
-</style></head><body><h1>EpiDebug complete project report</h1>
-<p><strong>Date:</strong> 23 December 2026 (IST)<br />
+</style></head><body>
+<h1>EpiDebug complete project report</h1>
+<p><strong>Date:</strong> 25 December 2026 (IST)<br />
 <strong>Repository:</strong> <code>Punyajain-cmd/epidebug-failure-diagnosis-benchmark</code><br />
 <strong>Release contents:</strong> benchmark cases, heuristic/LLM diagnostic engine, researcher UI, tests, evaluation reports, and manuscript.</p>
 <h2>What the project is</h2>
@@ -57,11 +57,19 @@ pre { background: #f6f6f6; padding: 0.8rem; overflow: auto; }
 </tr>
 <tr>
 <td>Test suite</td>
-<td>270 passed, 1 skipped</td>
+<td>273 passed, 1 skipped</td>
 </tr>
 <tr>
 <td>Manuscript</td>
 <td><code>paper/draft.md</code></td>
+</tr>
+<tr>
+<td>Public dataset export</td>
+<td><code>python scripts/export_hf_dataset.py</code></td>
+</tr>
+<tr>
+<td>Live catalog deploy</td>
+<td>Vercel function includes <code>test_cases/</code></td>
 </tr>
 </tbody>
 </table>
@@ -281,6 +289,13 @@ python scripts/serve.py
 </tr>
 </tbody>
 </table>
+<h2>Public distribution</h2>
+<ul>
+<li>GitHub: <code>Punyajain-cmd/epidebug-failure-diagnosis-benchmark</code></li>
+<li>Hugging Face: <code>punyajain/epidebug-failure-diagnosis</code> (long-form 99-case corpus)</li>
+<li>Researcher UI: <code>https://epidebug.vercel.app</code></li>
+<li>The older Hugging Face set <code>punyajain/epistemic-debugging-benchmark</code> remains the separate multiple-choice release</li>
+</ul>
 <h2>Limits that remain</h2>
 <ul>
 <li>Ground-truth chains are not expert-validated.</li>
@@ -292,9 +307,12 @@ python scripts/serve.py
 <h2>Files in this package</h2>
 <ul>
 <li><code>paper/draft.md</code> — manuscript</li>
+<li><code>docs/hf_dataset_card.md</code> — Hugging Face dataset card</li>
+<li><code>scripts/export_hf_dataset.py</code> — public JSONL export</li>
 <li><code>paper/PROJECT_REPORT.md</code> — this report</li>
 <li><code>results/engine_report.html</code> — heuristic evaluation report</li>
 <li><code>results/reference_report.html</code> — reference-model report</li>
 <li><code>results/reference/*.json</code> — oracle / partial / category-only / distractor outputs</li>
 <li><code>README.md</code>, <code>TEST.md</code>, <code>docs/</code> — usage, dump smoke, scoring, engine, security, Vercel</li>
-</ul></body></html>
+</ul>
+</body></html>
