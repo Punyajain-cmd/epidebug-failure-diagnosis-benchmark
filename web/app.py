@@ -54,14 +54,39 @@ def resolve_data_dir(name: str) -> Path:
         ROOT / name,
         Path.cwd() / name,
         Path("/var/task") / name,
+        Path(__file__).resolve().parent / name,
     )
+    seen: set[str] = set()
     for candidate in candidates:
+        key = str(candidate)
+        if key in seen:
+            continue
+        seen.add(key)
         if candidate.is_dir():
             return candidate
     return ROOT / name
 
 
-CASES_DIR = resolve_data_dir("test_cases")
+def find_cases_dir() -> Path:
+    """Locate test_cases even when the serverless cwd is not the repo root."""
+    candidates = [
+        ROOT / "test_cases",
+        Path.cwd() / "test_cases",
+        Path("/var/task/test_cases"),
+        Path(__file__).resolve().parent / "test_cases",
+    ]
+    seen: set[Path] = set()
+    for path in candidates:
+        resolved = path.resolve() if path.exists() else path
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        if path.is_dir() and any(path.rglob("*.yaml")):
+            return path
+    return resolve_data_dir("test_cases")
+
+
+CASES_DIR = find_cases_dir()
 MOCK_DATA = resolve_data_dir("mock_data")
 MAX_FILE_BYTES = sec.MAX_FILE_BYTES
 
@@ -228,7 +253,8 @@ def create_app(
     sessions_dir.mkdir(parents=True, exist_ok=True)
     file_store = _restore_file_store(upload_dir)
 
-    loaded_cases = cases if cases is not None else TestCase.load_all(CASES_DIR)
+    cases_dir = find_cases_dir()
+    loaded_cases = cases if cases is not None else TestCase.load_all(cases_dir)
     case_index = {case.id: case for case in loaded_cases}
     engine = EpistemicDebuggingEngine(
         prefer_llm=prefer_llm,
@@ -715,6 +741,21 @@ def create_app(
             artifacts.append(save_and_ingest(upload, role, caption))
         with llm_budget(request):
             session = engine.add_artifacts(session_id, artifacts)
+            return dump_session(session)
+
+    @app.post("/api/sessions/{session_id}/audit")
+    def audit_session(session_id: str, request: Request):
+        """Team audit: proposer, skeptic, and evidence clerk in separate roles."""
+        session = require_session(request, session_id)
+        rate_limit(request)
+        if session.diagnosis is None or not (session.diagnosis.leading_cause or "").strip():
+            raise HTTPException(400, "No committed lead to audit.")
+        from epidebug.engine.awareness import apply_team_audit
+
+        llm = engine.llm if engine.prefer_llm and engine.llm.available else None
+        with llm_budget(request):
+            apply_team_audit(session, llm=llm)
+            engine.sessions.save(session)
             return dump_session(session)
 
     @app.post("/api/sessions/{session_id}/followup")

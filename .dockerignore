@@ -1,0 +1,8 @@
+﻿.git
+.pytest_cache
+**/__pycache__
+*.egg-info
+uploads
+results/*.json
+.env
+.env.*

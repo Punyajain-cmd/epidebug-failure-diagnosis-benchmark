@@ -15,6 +15,21 @@ from epidebug.schema import ArtifactKind, ArtifactRole, Diagnosis, ExperimentInp
 
 VIEW_CONTRACT = "0.6"
 
+# self_audit and mistake_log are additive view fields. They do not change
+# the contract version.
+
+
+def _self_audit_view(session: DiagnosisSession) -> dict[str, Any]:
+    from epidebug.engine.awareness import serialize_audit
+
+    return serialize_audit(session)
+
+
+def _mistake_log_view(session: DiagnosisSession) -> list[dict[str, Any]]:
+    from epidebug.engine.awareness import serialize_mistakes
+
+    return serialize_mistakes(session)
+
 # Coordinator smoke-test set: photo / CAD / sensor / log / material / process.
 CORE_EVIDENCE_IDS = ("photos", "cad", "sensors", "logs", "materials", "process")
 
@@ -206,6 +221,8 @@ def build_view(session: DiagnosisSession) -> dict[str, Any]:
         "rejected": dict(session.rejected),
         "self_check": _self_check_view(diagnosis),
         "selfcorr": _selfcorr_view(diagnosis),
+        "self_audit": _self_audit_view(session),
+        "mistake_log": _mistake_log_view(session),
         "messages": [item.model_dump(mode="json") for item in session.messages],
         "chat": {
             "turn_count": sum(1 for m in session.messages if m.role == "user"),

@@ -258,7 +258,7 @@ def test_parse_timeout_kills_child():
     t0 = _t.time()
     with pytest.raises(ParseTimeout):
         run_isolated(_slow, 30, timeout=0.5)
-    assert _t.time() - t0 < 5
+    assert _t.time() - t0 < 20
 
 
 @pytest.mark.parametrize("name,data", [

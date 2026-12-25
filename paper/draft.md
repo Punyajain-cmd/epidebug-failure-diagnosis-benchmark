@@ -7,7 +7,7 @@ EpiDebug project manuscript · 25 December 2026
 
 Scientific work routinely fails for reasons that are not in the protocol as written: a reagent drifted, an instrument lied, an unwritten step was skipped, or the working hypothesis was wrong. Existing AI evaluations emphasize recall, code, or question answering, and therefore miss this capability. We present EpiDebug, a benchmark and a researcher-facing diagnostic engine for *epistemic debugging*: combining heterogeneous experimental information to produce competing, evidence-grounded causal diagnoses, explicit uncertainty, and follow-up experiments that discriminate remaining hypotheses.
 
-The public corpus now contains **99 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.541** on all 99 cases (root cause 0.823, causal chain 0.405, intervention 0.440). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.997; category-only and distractor baselines score 0.002 and 0.035. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
+The public corpus now contains **99 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.532** on all 99 cases (root cause 0.818, causal chain 0.395, intervention 0.430). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.997; category-only and distractor baselines score 0.002 and 0.036. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
 
 ## 1. Introduction
 
@@ -75,6 +75,8 @@ The engine follows a fixed pipeline:
 
 A heuristic pattern library scores domain failure modes against the presented text without reading ground truth. When an API key is present, an LLM is asked for the same structured diagnosis and the heuristic path remains the fallback. After ranking, an autonomous self-check compares the draft with evidence spans and numeric range cues. A concrete contradiction can trigger at most two revision rounds. The causal chain then starts with the leading cause, keeps the mechanism steps, and adds up to four observations from the presented record. The intervention names the check and the observation to remeasure.
 
+A separate self-audit then commits the lead with a falsifier and retracts it if the observed results, the visible catalog record, or a follow-up already show the claim is wrong. A protocol step that only plans the check is not treated as that observation. `settled` stays false. A team audit runs a proposer, a skeptic, and an evidence clerk. The standalone audit is heuristic-only so it does not consume the self-check LLM budget. See `docs/awareness.md`.
+
 Sessions support rejection, added information, follow-up outcomes, file dumps, and turn-by-turn chat. Uploads are preprocessed into a bounded `EvidenceExtract` so raw tables, pixels, and meshes stay out of the model context.
 
 The heuristic engine never sees case ids, gold labels, difficulty, or scoring keywords.
@@ -106,7 +108,7 @@ The EpiDebug heuristic engine is scored as a model on the same rubric. Epistemic
 
 ## 7. Results
 
-All numbers below are from the heuristic engine and deterministic scorer on 23 December 2026. No API keys were used. The 25 December 2026 release republishes the same 99-case scores and adds the public dataset export and the live catalog deploy.
+All numbers below are from the heuristic engine and deterministic scorer on 25 December 2026. No API keys were used.
 
 ### 7.1 Reference baselines (n = 99)
 
@@ -115,7 +117,7 @@ All numbers below are from the heuristic engine and deterministic scorer on 23 D
 | oracle | 0.990 | 1.000 | 1.000 | 0.997 |
 | partial | 1.000 | 0.723 | 0.707 | 0.801 |
 | category_only | 0.008 | 0.000 | 0.000 | 0.002 |
-| distractor | 0.111 | 0.000 | 0.005 | 0.035 |
+| distractor | 0.114 | 0.000 | 0.005 | 0.036 |
 
 The scorer separates a gold answer from a category label or a red herring. That is the minimum required before any model comparison.
 
@@ -123,13 +125,13 @@ The scorer separates a gold answer from a category label or a red herring. That 
 
 | Metric | Value |
 |--------|------:|
-| Mean root-cause score | 0.823 |
-| Mean causal-chain score | 0.405 |
-| Mean intervention score | 0.440 |
-| Mean primary score | 0.541 |
-| Mean evidence grounding | 0.529 |
+| Mean root-cause score | 0.818 |
+| Mean causal-chain score | 0.395 |
+| Mean intervention score | 0.430 |
+| Mean primary score | 0.532 |
+| Mean evidence grounding | 0.536 |
 | Cases with root-cause ≥ 0.50 | 99 / 99 |
-| Cases with root-cause = 1.00 | 52 / 99 |
+| Cases with root-cause = 1.00 | 51 / 99 |
 | Self-check Acc_0 / Acc_final | 1.00 / 1.00 |
 | Self-check net gain | 0.00 |
 
@@ -140,14 +142,14 @@ The self-check confirmed every heuristic draft on this public set: 99 RR transit
 | Slice | Mean primary |
 |-------|-------------:|
 | core (19) | 0.316 |
-| development (38) | 0.645 |
+| development (38) | 0.623 |
 | held-out (42) | 0.549 |
-| complete | 0.558 |
+| complete | 0.551 |
 | incomplete | 0.433 |
-| noisy | 0.481 |
+| noisy | 0.419 |
 | distractor-heavy | 0.562 |
 | ambiguous | 0.342 |
-| reagent / material flaw | 0.493 |
+| reagent / material flaw | 0.458 |
 | instrumentation artifact | 0.522 |
 | protocol / human loophole | 0.554 |
 | flawed hypothesis | 0.592 |
@@ -158,9 +160,9 @@ Ambiguous cases remain the hardest regime (0.342). The engine is rewarded for on
 
 ### 7.4 Where the primary score is lost
 
-Root-cause identification is the strongest component (0.823). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Closing the expansion targets raised the all-case mean from 0.422 on the previous 73-case set to 0.541 on 99 cases, but chain and intervention remain below root cause.
+Root-cause identification is the strongest component (0.818). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Closing the expansion targets raised the all-case mean from 0.419 on the previous 73-case tree to 0.532 on 99 cases. Chain and intervention remain below root cause.
 
-Clinical cases are now the strongest domain slice (0.712, n = 8) because the new pre-analytical patterns match those cases closely. Engineering (0.300) and molecular biology (0.354) remain weaker for the same wording-overlap reason.
+Clinical cases are the strongest domain slice (0.712, n = 8) because the new pre-analytical patterns match those cases closely. Engineering (0.300) and molecular biology (0.354) remain weaker for the same wording-overlap reason.
 
 ## 8. Limitations
 
@@ -178,11 +180,7 @@ Failed experiments are a large, poorly captured part of the scientific record. A
 
 EpiDebug scores must not be used for safety-critical decisions in batteries, pressure systems, medicine, structures, or robotics. A qualified engineer and a discriminating test remain required.
 
-## 10. Public release
-
-The long-form corpus is published as `punyajain/epidebug-failure-diagnosis` on Hugging Face, separate from the older multiple-choice dataset `punyajain/epistemic-debugging-benchmark`. `cases.jsonl` keeps gold labels because the GitHub YAML is already public. `inputs.jsonl` removes `ground_truth` and `scoring` and adds the model prompt. The researcher UI is served at [https://epidebug.vercel.app](https://epidebug.vercel.app). A production function that omits `test_cases/` reports an empty catalog, so the Vercel bundle now includes that directory explicitly.
-
-## 11. Reproducibility
+## 10. Reproducibility
 
 ```bash
 pip install -e ".[dev,web]"
@@ -198,7 +196,9 @@ Code and cases: [https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-ben
 
 Dataset: [https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis](https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis)
 
-Live UI: [https://epidebug.vercel.app](https://epidebug.vercel.app)
+Project page: [https://huggingface.co/spaces/punyajain/epidebug](https://huggingface.co/spaces/punyajain/epidebug)
+
+Researcher UI: [https://epidebug.vercel.app](https://epidebug.vercel.app)
 
 ## References
 

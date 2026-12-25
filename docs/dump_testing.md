@@ -35,7 +35,7 @@ Create a small folder (any machining / robotics / battery / lab mix):
 | STL stub | tiny `solid … endsolid` or empty `.stl` | CAD (summarized as stub) |
 | Optional PDF | SDS / datasheet | Datasheet or material cert |
 
-Coordinator-local `mock_data/full_dump_demo/` (csv, log, md, svg, STL stub) is listed by `/api/fixtures` when present; see [`TEST.md`](../TEST.md) §5.
+`mock_data/full_dump_demo/` (csv, log, md, png, STL stub) is listed by `/api/fixtures`. The UI **Sample: CNC full dump** button loads those files. See [`TEST.md`](../TEST.md) §5.
 
 In the dossier:
 

@@ -391,6 +391,9 @@ _extend_from_ingest()
 
 def _parse_child(conn, fn, args, kwargs):  # pragma: no cover - runs in child
     try:
+        # Startup on Windows can exceed a short parse timeout. Signal ready
+        # first so the parent times only the parser, not process launch.
+        conn.send(("ready", None))
         conn.send(("ok", fn(*args, **kwargs)))
     except BaseException as exc:  # noqa: BLE001
         conn.send(("err", repr(exc)[:200]))
@@ -441,9 +444,14 @@ def run_isolated(fn, *args, timeout: float = PARSE_TIMEOUT_S, **kwargs):
     proc.start()
     child.close()
     try:
-        if not parent.poll(timeout):
+        startup_s = max(float(timeout), 30.0)
+        if not parent.poll(startup_s):
             raise ParseTimeout()
         status, value = parent.recv()
+        if status == "ready":
+            if not parent.poll(timeout):
+                raise ParseTimeout()
+            status, value = parent.recv()
     except EOFError as exc:
         raise RuntimeError("parser exited") from exc
     finally:

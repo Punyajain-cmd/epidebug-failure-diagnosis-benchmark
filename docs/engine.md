@@ -23,6 +23,14 @@ python scripts/evaluate_engine.py --split core --trajectories results/selfcorr_t
 
 The JSON report adds `selfcorr_metrics` (`Acc_0`, `Acc_final`, `Net_Gain`, `Recovery_Rate`, `Regression_Rate`, mistake-detection precision/recall/F1/FAR, Brier and ECE before vs after) and per-case transition labels (`RR`, `RW`, `WR`, `WW_same`, `WW_diff`). The JSONL export allows only the `core` and `development` splits. Any other split is refused, as is a public split whose id, tags, source, or `eval_set` mentions `nc26`, `adv_v1`, `adv_v2`, `adv_v3`, `adv_dev_v4`, `adv_dev_v5`, `para_probe_v1`, `adv_ext_v1`, `rfd_private`, or `test_private`. Transition labels are stored under `metadata` and are not written into the critique or the corrected completion. The file does not contain ground-truth text.
 
+## Mistake awareness
+
+A lead is not settled because the model stated it. After the self-check commits a lead, a separate check compares that claim to the dump. See [awareness.md](awareness.md).
+
+- Standalone: one auditor role, run automatically when a session commits a lead (also after a re-rank).
+- Team: `POST /api/sessions/{id}/audit` runs a proposer, a skeptic, and an evidence clerk in separate prompts. The team does not close on an unresolved objection or an unsupported citation.
+- A failed check writes `mistake_log`, marks the claim rejected by the self-audit, and immediately checks the replacement lead (up to three passes). Observed results can falsify a lead on their own when they already match the recorded falsifier, or when the dump denies the mechanism the lead claims. A protocol step that only plans the check is not that observation. Catalog cases are checked against the visible case record, not the benchmark answer. A follow-up that matches the falsifier does the same. The heuristic path does not need an API key and does not read benchmark labels.
+
 ## Human-in-the-loop
 
 `EpistemicDebuggingEngine.open_session` returns a session that supports:

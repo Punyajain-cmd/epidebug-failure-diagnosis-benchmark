@@ -24,7 +24,8 @@ Session JSON is stable for the existing page and also includes an additive `view
 
 API:
 
-- `GET /api/health` — engine mode, catalog size, `contract_version: "0.6"`, `evidence_slots`, `fixtures`, chat routes
+- `GET /api/health` — engine mode, catalog size, `contract_version: "0.6"`, `evidence_slots`
+- `GET /api/fixtures` — dump fixture file lists
 - `GET /api/cases` — picker rows (`objective_preview`, `failure_category_label`, regime)
 - `POST /api/diagnose-bundle` multipart form + `files` (optional `logs`, `protocol`, optional `session_id` to refresh an existing thread)
 - `POST /api/diagnose` JSON `{ "case_id" }` or `{ "experiment" }`
@@ -32,7 +33,7 @@ API:
 - `POST /api/chat` — start (or continue) a conversation `{ "message", "session_id?", "force_diagnose?" }`
 - `POST /api/sessions/{id}/chat` — next user turn; assistant may ask for missing slots and/or refresh diagnosis
 - `POST /api/sessions/{id}/artifacts` attach more files
-- `POST /api/sessions/{id}/reject` | `add-info` | `followup`
+- `POST /api/sessions/{id}/reject` | `add-info` | `followup` | `audit`
 - `GET /api/files/{artifact_id}` preview (survives server restart)
 
 Transcript roles: `user`, `assistant`, `system-tool`. Heuristic replies work with no API key. When `OPENAI_API_KEY` (or `ANTHROPIC_API_KEY`) is set, chat and diagnosis prefer the LLM and fall back to heuristic if the call fails.

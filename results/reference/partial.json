@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "model": "partial",
   "mode": "text",
-  "timestamp": "2026-12-23T12:10:47.566384+00:00",
+  "timestamp": "2026-12-25T11:20:38.553794+00:00",
   "total_cases": 99,
   "reference_model": true,
   "results": [
@@ -12,7 +12,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.542663+00:00",
+      "timestamp": "2026-12-25T11:20:38.441540+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-014",
@@ -83,7 +83,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.542948+00:00",
+      "timestamp": "2026-12-25T11:20:38.442879+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-017",
@@ -154,7 +154,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.543237+00:00",
+      "timestamp": "2026-12-25T11:20:38.444146+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-019",
@@ -225,7 +225,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.543623+00:00",
+      "timestamp": "2026-12-25T11:20:38.446026+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-003",
@@ -234,10 +234,10 @@
         "causal_chain": [
           "Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate",
           "However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile",
-          "Reaction was run at reflux (78\u00b0C) \u2014 high temperature strongly favors elimination over substitution"
+          "Reaction was run at reflux (78\u00c2\u00b0C) \u00e2\u20ac\u201d high temperature strongly favors elimination over substitution"
         ],
-        "intervention": "Rerun the reaction at room temperature (25\u00b0C) or 0\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.",
-        "raw_response": "### Root Cause\nelimination instead of substitution\n\n### Causal Chain\n1. Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate\n2. However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile\n3. Reaction was run at reflux (78\u00b0C) \u2014 high temperature strongly favors elimination over substitution\n\n### Intervention\nRerun the reaction at room temperature (25\u00b0C) or 0\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.\n",
+        "intervention": "Rerun the reaction at room temperature (25\u00c2\u00b0C) or 0\u00c2\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00c2\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.",
+        "raw_response": "### Root Cause\nelimination instead of substitution\n\n### Causal Chain\n1. Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate\n2. However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile\n3. Reaction was run at reflux (78\u00c2\u00b0C) \u00e2\u20ac\u201d high temperature strongly favors elimination over substitution\n\n### Intervention\nRerun the reaction at room temperature (25\u00c2\u00b0C) or 0\u00c2\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00c2\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -296,7 +296,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.544370+00:00",
+      "timestamp": "2026-12-25T11:20:38.449132+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-005",
@@ -307,8 +307,8 @@
           "FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius",
           "Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa"
         ],
-        "intervention": "(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u2264 0.2 mm, or \u2264 r/10 where r is the notch radius), confirming the 412 MPa peak stress.",
-        "raw_response": "### Root Cause\nFEA mesh was too coarse to capture stress concentration\n\n### Causal Chain\n1. Design included a 2 mm radius notch (step-down feature) at the base of the 15 mm fillet, creating a geometric stress concentration\n2. FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius\n3. Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa\n\n### Intervention\n(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u2264 0.2 mm, or \u2264 r/10 where r is the notch radius), confirming the 412 MPa peak stress.\n",
+        "intervention": "(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u00e2\u2030\u00a4 0.2 mm, or \u00e2\u2030\u00a4 r/10 where r is the notch radius), confirming the 412 MPa peak stress.",
+        "raw_response": "### Root Cause\nFEA mesh was too coarse to capture stress concentration\n\n### Causal Chain\n1. Design included a 2 mm radius notch (step-down feature) at the base of the 15 mm fillet, creating a geometric stress concentration\n2. FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius\n3. Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa\n\n### Intervention\n(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u00e2\u2030\u00a4 0.2 mm, or \u00e2\u2030\u00a4 r/10 where r is the notch radius), confirming the 412 MPa peak stress.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -367,7 +367,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.544708+00:00",
+      "timestamp": "2026-12-25T11:20:38.450600+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-009",
@@ -438,7 +438,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.544936+00:00",
+      "timestamp": "2026-12-25T11:20:38.451584+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-010",
@@ -509,7 +509,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.545135+00:00",
+      "timestamp": "2026-12-25T11:20:38.452493+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-011",
@@ -580,7 +580,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.545332+00:00",
+      "timestamp": "2026-12-25T11:20:38.453436+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-012",
@@ -651,7 +651,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.545540+00:00",
+      "timestamp": "2026-12-25T11:20:38.454411+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-013",
@@ -722,7 +722,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.545750+00:00",
+      "timestamp": "2026-12-25T11:20:38.455477+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-015",
@@ -793,7 +793,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.545943+00:00",
+      "timestamp": "2026-12-25T11:20:38.456439+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-019",
@@ -864,7 +864,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.546177+00:00",
+      "timestamp": "2026-12-25T11:20:38.457500+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-020",
@@ -935,7 +935,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.546400+00:00",
+      "timestamp": "2026-12-25T11:20:38.458574+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-021",
@@ -1006,7 +1006,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.546584+00:00",
+      "timestamp": "2026-12-25T11:20:38.459420+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-022",
@@ -1076,7 +1076,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.546736+00:00",
+      "timestamp": "2026-12-25T11:20:38.460111+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-023",
@@ -1146,7 +1146,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.546916+00:00",
+      "timestamp": "2026-12-25T11:20:38.460869+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-024",
@@ -1216,7 +1216,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.547094+00:00",
+      "timestamp": "2026-12-25T11:20:38.461586+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-025",
@@ -1286,7 +1286,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.547235+00:00",
+      "timestamp": "2026-12-25T11:20:38.462261+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-026",
@@ -1356,7 +1356,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.547383+00:00",
+      "timestamp": "2026-12-25T11:20:38.462909+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-027",
@@ -1426,7 +1426,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.547537+00:00",
+      "timestamp": "2026-12-25T11:20:38.463616+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-028",
@@ -1496,7 +1496,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.547670+00:00",
+      "timestamp": "2026-12-25T11:20:38.464286+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-029",
@@ -1566,7 +1566,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.547809+00:00",
+      "timestamp": "2026-12-25T11:20:38.464926+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-030",
@@ -1636,7 +1636,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.547941+00:00",
+      "timestamp": "2026-12-25T11:20:38.465614+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-031",
@@ -1706,7 +1706,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.548084+00:00",
+      "timestamp": "2026-12-25T11:20:38.466283+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-032",
@@ -1776,7 +1776,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.548369+00:00",
+      "timestamp": "2026-12-25T11:20:38.467390+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-016",
@@ -1847,7 +1847,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.548618+00:00",
+      "timestamp": "2026-12-25T11:20:38.468513+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-018",
@@ -1918,7 +1918,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.548973+00:00",
+      "timestamp": "2026-12-25T11:20:38.470859+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-015",
@@ -1989,7 +1989,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.549169+00:00",
+      "timestamp": "2026-12-25T11:20:38.471831+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-016",
@@ -2059,7 +2059,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.549407+00:00",
+      "timestamp": "2026-12-25T11:20:38.472988+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-017",
@@ -2130,7 +2130,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.549699+00:00",
+      "timestamp": "2026-12-25T11:20:38.474553+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-018",
@@ -2201,7 +2201,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.549949+00:00",
+      "timestamp": "2026-12-25T11:20:38.475732+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-020",
@@ -2272,7 +2272,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.550199+00:00",
+      "timestamp": "2026-12-25T11:20:38.477059+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-023",
@@ -2343,20 +2343,20 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.550546+00:00",
+      "timestamp": "2026-12-25T11:20:38.478718+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-010",
         "mode": "text",
         "root_cause": "inoculation error",
         "causal_chain": [
-          "Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing",
+          "Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing",
           "In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol",
           "Researcher scraped from the top, transferring mostly glycerol with very few cells",
           "Extremely low starting inoculum in 5 mL overnight culture"
         ],
         "intervention": "Thaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.",
-        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
+        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2415,7 +2415,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.550760+00:00",
+      "timestamp": "2026-12-25T11:20:38.479775+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-014",
@@ -2486,7 +2486,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.551007+00:00",
+      "timestamp": "2026-12-25T11:20:38.480879+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-016",
@@ -2557,7 +2557,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.551396+00:00",
+      "timestamp": "2026-12-25T11:20:38.482695+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-015",
@@ -2566,11 +2566,11 @@
         "causal_chain": [
           "Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks",
           "The nearby CO2 incubator vented CO2 into the ambient air on the bench",
-          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)",
+          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)",
           "Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5"
         ],
         "intervention": "Re-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.",
-        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
+        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2629,7 +2629,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.551687+00:00",
+      "timestamp": "2026-12-25T11:20:38.484055+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-016",
@@ -2700,7 +2700,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.551935+00:00",
+      "timestamp": "2026-12-25T11:20:38.485152+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-017",
@@ -2771,7 +2771,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.552277+00:00",
+      "timestamp": "2026-12-25T11:20:38.486967+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-001",
@@ -2842,7 +2842,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.552983+00:00",
+      "timestamp": "2026-12-25T11:20:38.490132+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-005",
@@ -2850,11 +2850,11 @@
         "root_cause": "ADC interleaving reduced the effective sample rate per channel",
         "causal_chain": [
           "Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously",
-          "The MDO3104's ADC architecture uses interleaving \u2014 maximum 5 GS/s sample rate is only available when a single channel is active",
+          "The MDO3104's ADC architecture uses interleaving \u00e2\u20ac\u201d maximum 5 GS/s sample rate is only available when a single channel is active",
           "With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate"
         ],
         "intervention": "Disable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate.",
-        "raw_response": "### Root Cause\nADC interleaving reduced the effective sample rate per channel\n\n### Causal Chain\n1. Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously\n2. The MDO3104's ADC architecture uses interleaving \u2014 maximum 5 GS/s sample rate is only available when a single channel is active\n3. With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate\n\n### Intervention\nDisable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate.\n",
+        "raw_response": "### Root Cause\nADC interleaving reduced the effective sample rate per channel\n\n### Causal Chain\n1. Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously\n2. The MDO3104's ADC architecture uses interleaving \u00e2\u20ac\u201d maximum 5 GS/s sample rate is only available when a single channel is active\n3. With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate\n\n### Intervention\nDisable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2895,7 +2895,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.031,
+          "evidence_grounding": 0.03,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2913,7 +2913,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.553699+00:00",
+      "timestamp": "2026-12-25T11:20:38.493443+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-007",
@@ -2921,11 +2921,11 @@
         "root_cause": "laser misalignment on flow cytometer",
         "causal_chain": [
           "488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge",
-          "Laser spot is no longer centered on the flow cell interrogation point \u2014 cells at different positions in the sample stream receive different excitation intensities",
+          "Laser spot is no longer centered on the flow cell interrogation point \u00e2\u20ac\u201d cells at different positions in the sample stream receive different excitation intensities",
           "Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue"
         ],
         "intervention": "(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment.",
-        "raw_response": "### Root Cause\nlaser misalignment on flow cytometer\n\n### Causal Chain\n1. 488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge\n2. Laser spot is no longer centered on the flow cell interrogation point \u2014 cells at different positions in the sample stream receive different excitation intensities\n3. Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue\n\n### Intervention\n(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment.\n",
+        "raw_response": "### Root Cause\nlaser misalignment on flow cytometer\n\n### Causal Chain\n1. 488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge\n2. Laser spot is no longer centered on the flow cell interrogation point \u00e2\u20ac\u201d cells at different positions in the sample stream receive different excitation intensities\n3. Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue\n\n### Intervention\n(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2984,7 +2984,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.554010+00:00",
+      "timestamp": "2026-12-25T11:20:38.494845+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-009",
@@ -3055,7 +3055,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.554230+00:00",
+      "timestamp": "2026-12-25T11:20:38.495858+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-011",
@@ -3126,7 +3126,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.554433+00:00",
+      "timestamp": "2026-12-25T11:20:38.496824+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-012",
@@ -3197,7 +3197,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.554647+00:00",
+      "timestamp": "2026-12-25T11:20:38.497768+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-013",
@@ -3268,7 +3268,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.554814+00:00",
+      "timestamp": "2026-12-25T11:20:38.498556+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-014",
@@ -3338,7 +3338,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.555040+00:00",
+      "timestamp": "2026-12-25T11:20:38.499540+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-019",
@@ -3409,7 +3409,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.555264+00:00",
+      "timestamp": "2026-12-25T11:20:38.500568+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-021",
@@ -3480,7 +3480,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.555501+00:00",
+      "timestamp": "2026-12-25T11:20:38.501600+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-022",
@@ -3551,7 +3551,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.555733+00:00",
+      "timestamp": "2026-12-25T11:20:38.502630+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-024",
@@ -3622,7 +3622,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.555899+00:00",
+      "timestamp": "2026-12-25T11:20:38.503426+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-025",
@@ -3692,7 +3692,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.556071+00:00",
+      "timestamp": "2026-12-25T11:20:38.504304+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-026",
@@ -3762,7 +3762,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.556225+00:00",
+      "timestamp": "2026-12-25T11:20:38.505014+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-027",
@@ -3832,7 +3832,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.556385+00:00",
+      "timestamp": "2026-12-25T11:20:38.505723+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-028",
@@ -3902,7 +3902,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.556550+00:00",
+      "timestamp": "2026-12-25T11:20:38.506498+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-029",
@@ -3972,7 +3972,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.556704+00:00",
+      "timestamp": "2026-12-25T11:20:38.507202+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-030",
@@ -4042,7 +4042,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.556837+00:00",
+      "timestamp": "2026-12-25T11:20:38.507870+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-031",
@@ -4112,7 +4112,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.556987+00:00",
+      "timestamp": "2026-12-25T11:20:38.508506+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-032",
@@ -4182,20 +4182,20 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.557318+00:00",
+      "timestamp": "2026-12-25T11:20:38.510441+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-001",
         "mode": "text",
         "root_cause": "inoculation error",
         "causal_chain": [
-          "Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing",
+          "Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing",
           "In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol",
           "Researcher scraped from the top, transferring mostly glycerol with very few cells",
           "Extremely low starting inoculum in 5 mL overnight culture"
         ],
         "intervention": "Thaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.",
-        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
+        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4254,7 +4254,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.557991+00:00",
+      "timestamp": "2026-12-25T11:20:38.513762+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-004",
@@ -4263,10 +4263,10 @@
         "causal_chain": [
           "Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug",
           "During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)",
-          "Once the reaction was running at 70\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack"
+          "Once the reaction was running at 70\u00c2\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack"
         ],
-        "intervention": "(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u2014 a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.",
-        "raw_response": "### Root Cause\noxygen exposure caused catalyst decomposition\n\n### Causal Chain\n1. Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug\n2. During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)\n3. Once the reaction was running at 70\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack\n\n### Intervention\n(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u2014 a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.\n",
+        "intervention": "(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u00e2\u20ac\u201d a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.",
+        "raw_response": "### Root Cause\noxygen exposure caused catalyst decomposition\n\n### Causal Chain\n1. Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug\n2. During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)\n3. Once the reaction was running at 70\u00c2\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack\n\n### Intervention\n(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u00e2\u20ac\u201d a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4325,7 +4325,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.558203+00:00",
+      "timestamp": "2026-12-25T11:20:38.514715+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-006",
@@ -4396,7 +4396,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.558395+00:00",
+      "timestamp": "2026-12-25T11:20:38.515854+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-007",
@@ -4467,7 +4467,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.558585+00:00",
+      "timestamp": "2026-12-25T11:20:38.516908+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-008",
@@ -4538,7 +4538,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.558774+00:00",
+      "timestamp": "2026-12-25T11:20:38.517819+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-009",
@@ -4609,7 +4609,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.558991+00:00",
+      "timestamp": "2026-12-25T11:20:38.518897+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-011",
@@ -4680,7 +4680,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.559237+00:00",
+      "timestamp": "2026-12-25T11:20:38.520008+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-012",
@@ -4751,7 +4751,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.559441+00:00",
+      "timestamp": "2026-12-25T11:20:38.520951+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-013",
@@ -4822,7 +4822,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.559905+00:00",
+      "timestamp": "2026-12-25T11:20:38.521932+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-015",
@@ -4893,7 +4893,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.560143+00:00",
+      "timestamp": "2026-12-25T11:20:38.522863+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-017",
@@ -4964,7 +4964,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.560341+00:00",
+      "timestamp": "2026-12-25T11:20:38.523702+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-018",
@@ -5034,7 +5034,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.560517+00:00",
+      "timestamp": "2026-12-25T11:20:38.524517+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-019",
@@ -5104,7 +5104,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.560707+00:00",
+      "timestamp": "2026-12-25T11:20:38.525284+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-020",
@@ -5174,7 +5174,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.560868+00:00",
+      "timestamp": "2026-12-25T11:20:38.525989+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-021",
@@ -5244,7 +5244,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.561031+00:00",
+      "timestamp": "2026-12-25T11:20:38.526677+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-022",
@@ -5314,7 +5314,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.561188+00:00",
+      "timestamp": "2026-12-25T11:20:38.527338+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-023",
@@ -5384,7 +5384,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.561329+00:00",
+      "timestamp": "2026-12-25T11:20:38.528030+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-024",
@@ -5454,7 +5454,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.561455+00:00",
+      "timestamp": "2026-12-25T11:20:38.528645+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-025",
@@ -5524,7 +5524,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.561579+00:00",
+      "timestamp": "2026-12-25T11:20:38.529248+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-026",
@@ -5594,7 +5594,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.561946+00:00",
+      "timestamp": "2026-12-25T11:20:38.531036+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-001",
@@ -5603,11 +5603,11 @@
         "causal_chain": [
           "Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks",
           "The nearby CO2 incubator vented CO2 into the ambient air on the bench",
-          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)",
+          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)",
           "Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5"
         ],
         "intervention": "Re-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.",
-        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
+        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5666,19 +5666,19 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.562285+00:00",
+      "timestamp": "2026-12-25T11:20:38.532979+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-002",
         "mode": "text",
         "root_cause": "primer quality issue",
         "causal_chain": [
-          "Primer working stocks (10 \u00b5M) were stored at 4\u00b0C instead of -20\u00b0C",
-          "At 4\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis",
+          "Primer working stocks (10 \u00c2\u00b5M) were stored at 4\u00c2\u00b0C instead of -20\u00c2\u00b0C",
+          "At 4\u00c2\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis",
           "Multiple freeze-thaw cycles (~15) further accelerated degradation"
         ],
-        "intervention": "Order fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00b0C).",
-        "raw_response": "### Root Cause\nprimer quality issue\n\n### Causal Chain\n1. Primer working stocks (10 \u00b5M) were stored at 4\u00b0C instead of -20\u00b0C\n2. At 4\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis\n3. Multiple freeze-thaw cycles (~15) further accelerated degradation\n\n### Intervention\nOrder fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00b0C).\n",
+        "intervention": "Order fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00c2\u00b0C).",
+        "raw_response": "### Root Cause\nprimer quality issue\n\n### Causal Chain\n1. Primer working stocks (10 \u00c2\u00b5M) were stored at 4\u00c2\u00b0C instead of -20\u00c2\u00b0C\n2. At 4\u00c2\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis\n3. Multiple freeze-thaw cycles (~15) further accelerated degradation\n\n### Intervention\nOrder fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00c2\u00b0C).\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5719,7 +5719,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.018,
+          "evidence_grounding": 0.017,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -5737,7 +5737,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.562851+00:00",
+      "timestamp": "2026-12-25T11:20:38.536029+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-004",
@@ -5748,8 +5748,8 @@
           "Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum",
           "THF water content rose from <50 ppm (specification) to 1,850 ppm"
         ],
-        "intervention": "Repeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u2014 the ketyl radical should turn deep purple, confirming dryness).",
-        "raw_response": "### Root Cause\nGrignard reagent was destroyed by water\n\n### Causal Chain\n1. Sure/Seal THF bottle septum degraded after ~40 punctures over 14 months, creating micro-channels for atmospheric moisture ingress\n2. Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum\n3. THF water content rose from <50 ppm (specification) to 1,850 ppm\n\n### Intervention\nRepeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u2014 the ketyl radical should turn deep purple, confirming dryness).\n",
+        "intervention": "Repeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u00e2\u20ac\u201d the ketyl radical should turn deep purple, confirming dryness).",
+        "raw_response": "### Root Cause\nGrignard reagent was destroyed by water\n\n### Causal Chain\n1. Sure/Seal THF bottle septum degraded after ~40 punctures over 14 months, creating micro-channels for atmospheric moisture ingress\n2. Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum\n3. THF water content rose from <50 ppm (specification) to 1,850 ppm\n\n### Intervention\nRepeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u00e2\u20ac\u201d the ketyl radical should turn deep purple, confirming dryness).\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5808,7 +5808,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.563136+00:00",
+      "timestamp": "2026-12-25T11:20:38.537607+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-009",
@@ -5879,7 +5879,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.563402+00:00",
+      "timestamp": "2026-12-25T11:20:38.538901+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-010",
@@ -5950,7 +5950,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.563620+00:00",
+      "timestamp": "2026-12-25T11:20:38.540104+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-011",
@@ -6021,7 +6021,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.563851+00:00",
+      "timestamp": "2026-12-25T11:20:38.541104+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-012",
@@ -6092,7 +6092,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.564065+00:00",
+      "timestamp": "2026-12-25T11:20:38.542017+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-013",
@@ -6163,7 +6163,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.564230+00:00",
+      "timestamp": "2026-12-25T11:20:38.542846+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-014",
@@ -6233,7 +6233,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.564488+00:00",
+      "timestamp": "2026-12-25T11:20:38.544105+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-018",
@@ -6304,7 +6304,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.564740+00:00",
+      "timestamp": "2026-12-25T11:20:38.545221+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-020",
@@ -6375,7 +6375,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.564987+00:00",
+      "timestamp": "2026-12-25T11:20:38.546258+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-021",
@@ -6446,7 +6446,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.565209+00:00",
+      "timestamp": "2026-12-25T11:20:38.547575+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-022",
@@ -6517,7 +6517,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.565402+00:00",
+      "timestamp": "2026-12-25T11:20:38.548865+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-023",
@@ -6588,7 +6588,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.565619+00:00",
+      "timestamp": "2026-12-25T11:20:38.549915+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-024",
@@ -6659,7 +6659,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.565787+00:00",
+      "timestamp": "2026-12-25T11:20:38.550820+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-025",
@@ -6729,7 +6729,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.565950+00:00",
+      "timestamp": "2026-12-25T11:20:38.551562+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-026",
@@ -6799,7 +6799,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.566107+00:00",
+      "timestamp": "2026-12-25T11:20:38.552313+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-027",
@@ -6869,7 +6869,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.566248+00:00",
+      "timestamp": "2026-12-25T11:20:38.553032+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-028",
@@ -6939,7 +6939,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.566374+00:00",
+      "timestamp": "2026-12-25T11:20:38.553729+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-029",

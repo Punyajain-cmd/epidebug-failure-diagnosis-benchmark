@@ -281,6 +281,14 @@ label {
   gap: 0.7rem;
   margin-bottom: 0.25rem;
 }
+.sample-actions,
+.empty-sample-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.empty-sample-actions { margin-bottom: 0.85rem; }
 .dossier-title-row h2 { margin: 0; }
 .hint { color: var(--muted); font-size: 0.88rem; margin-bottom: 0; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
@@ -1474,6 +1482,11 @@ ul, ol { margin: 0.3rem 0 0; padding-left: 1.1rem; }
   border-color: rgba(224, 122, 114, 0.55);
   background: rgba(224, 122, 114, 0.08);
 }
+
+.audit-status { margin: 0 0 0.45rem; font-weight: 600; }
+.audit-status.is-corrected { color: var(--bad); }
+.audit-status.is-standing { color: var(--ok); }
+.audit-card .ghost { margin-top: 0.55rem; }
 
 .self-check-grid {
   display: grid;

@@ -2,6 +2,9 @@
 
 **Date:** 25 December 2026 (IST)  
 **Repository:** `Punyajain-cmd/epidebug-failure-diagnosis-benchmark`  
+**Dataset:** https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis  
+**Project page:** https://huggingface.co/spaces/punyajain/epidebug  
+**Researcher UI:** https://epidebug.vercel.app  
 **Release contents:** benchmark cases, heuristic/LLM diagnostic engine, researcher UI, tests, evaluation reports, and manuscript.
 
 ## What the project is
@@ -18,14 +21,13 @@ The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sen
 | Splits: core 19 / development 38 / held-out 42 | Complete |
 | Documented expansion targets | Complete |
 | Heuristic engine with pattern library, self-check, evidence grounding | Complete |
+| Standalone self-audit and team audit (proposer / skeptic / evidence clerk) | Complete |
 | Optional OpenAI / Anthropic routing with heuristic fallback | Complete; no paid run in this release |
 | Multimodal ingest and bounded evidence extracts | Complete |
 | FastAPI researcher UI, chat, HITL, dump fixtures | Complete |
 | Deterministic scorer, reference models, HTML reports | Complete |
-| Test suite | 273 passed, 1 skipped |
+| Test suite | 295 passed |
 | Manuscript | `paper/draft.md` |
-| Public dataset export | `python scripts/export_hf_dataset.py` |
-| Live catalog deploy | Vercel function includes `test_cases/` |
 
 ## How to run
 
@@ -46,11 +48,11 @@ python scripts/serve.py
 |--------|-------------------:|
 | Oracle reference | 0.997 |
 | Partial reference | 0.801 |
-| EpiDebug heuristic engine | 0.541 |
-| Distractor reference | 0.035 |
+| EpiDebug heuristic engine | 0.532 |
+| Distractor reference | 0.036 |
 | Category-only reference | 0.002 |
 
-Engine component means: root cause **0.823**, causal chain **0.405**, intervention **0.440**. Every public case scores at least 0.50 on root cause.
+Engine component means: root cause **0.818**, causal chain **0.395**, intervention **0.430**. Every public case scores at least 0.50 on root cause.
 
 ## Case inventory
 
@@ -95,13 +97,6 @@ New in this expansion-completion pass:
 | FH-031 | environmental | bottle contamination blamed on runoff |
 | FH-032 | materials | hardness scale mix-up |
 
-## Public distribution
-
-- GitHub: `Punyajain-cmd/epidebug-failure-diagnosis-benchmark`
-- Hugging Face: `punyajain/epidebug-failure-diagnosis` (long-form 99-case corpus)
-- Researcher UI: `https://epidebug.vercel.app`
-- The older Hugging Face set `punyajain/epistemic-debugging-benchmark` remains the separate multiple-choice release
-
 ## Limits that remain
 
 - Ground-truth chains are not expert-validated.
@@ -113,10 +108,10 @@ New in this expansion-completion pass:
 ## Files in this package
 
 - `paper/draft.md` — manuscript
-- `docs/hf_dataset_card.md` — Hugging Face dataset card
-- `scripts/export_hf_dataset.py` — public JSONL export
 - `paper/PROJECT_REPORT.md` — this report
 - `results/engine_report.html` — heuristic evaluation report
 - `results/reference_report.html` — reference-model report
 - `results/reference/*.json` — oracle / partial / category-only / distractor outputs
-- `README.md`, `TEST.md`, `docs/` — usage, dump smoke, scoring, engine, security, Vercel
+- `README.md`, `TEST.md`, `docs/` — usage, dump smoke, scoring, engine, security, Vercel, mistake awareness
+- `docs/awareness.md` — standalone and team self-audit
+- `mock_data/full_dump_demo/` — CNC dump fixtures including `setup_fixture.png`

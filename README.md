@@ -51,13 +51,7 @@ The AI or engine must then provide:
 
 The current set contains **99 YAML cases** across these domains, including incomplete and ambiguous information-regime cases. The December 2026 expansion closed the documented targets of 10 additional software, manufacturing, civil, and clinical/biotech cases, plus 10 expert-level cases where the obvious explanation is wrong.
 
-Public copies of this release:
-
-- Researcher UI: [https://epidebug.vercel.app](https://epidebug.vercel.app)
-- Long-form dataset: [https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis](https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis)
-- Manuscript: `paper/draft.md`
-
-The Hugging Face dataset `punyajain/epistemic-debugging-benchmark` is an older multiple-choice set and is not this 99-case corpus. Export the long-form files with `python scripts/export_hf_dataset.py`.
+Public copies: [researcher UI](https://epidebug.vercel.app), [Hugging Face dataset](https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis), and [project page](https://huggingface.co/spaces/punyajain/epidebug).
 
 ---
 
@@ -129,13 +123,22 @@ python scripts/evaluate_engine.py --split all
 
 ### Researcher UI and chat
 
-Dump the full experimental record — photos, CAD, logs, sensor files, materials, process — then run epistemic debugging. The UI checklist and `view.ingest` / `view.gallery` show what was actually read. Independent smoke steps: `TEST.md` (fixtures in `mock_data/dump_demo/`). Uploads are preprocessed into a bounded `EvidenceExtract` so raw tables, pixels, and meshes stay out of the model context (see [docs/multimodal_preprocess.md](docs/multimodal_preprocess.md)).
+Dump the full experimental record — photos, CAD, logs, sensor files, materials, process — then run epistemic debugging. The UI checklist and `view.ingest` / `view.gallery` show what was actually read. Independent smoke steps: `TEST.md` (fixtures in `mock_data/dump_demo/` and `mock_data/full_dump_demo/`). Uploads are preprocessed into a bounded `EvidenceExtract` so raw tables, pixels, and meshes stay out of the model context (see [docs/multimodal_preprocess.md](docs/multimodal_preprocess.md)).
+
+On Windows, double-click `start-epidebug.bat`. Docker serves the same app on port 7860:
+
+```bash
+docker build -t epidebug .
+docker run --rm -p 7860:7860 epidebug
+```
 
 ```bash
 python scripts/serve.py
 # open http://127.0.0.1:8000
 # equivalent: python -m uvicorn web.app:app --host 127.0.0.1 --port 8000
 ```
+
+In the dossier, **Sample: machining/battery** and **Sample: CNC full dump** load fixture files without a manual upload.
 
 Chat is additive: dump → diagnose still works; you can also start from a message in the conversation panel. Sessions persist under `./uploads/sessions` locally. On Vercel they live in `/tmp` and are **ephemeral** (gone after cold starts). Deploy the same FastAPI UI on Vercel (`web.app:app`). See [docs/vercel.md](docs/vercel.md). Rate limits and session tokens are documented in [docs/security_rate_limits.md](docs/security_rate_limits.md).
 
@@ -148,7 +151,7 @@ Optional LLM routing (engine, chat, and benchmark runner). Keys are read only fr
 | `EPIDEBUG_MODEL` | Default `gpt-4o-mini`; Anthropic-only default `claude-3-5-haiku-latest` |
 | `EPIDEBUG_LLM_PROVIDER` | Optional `openai` or `anthropic` |
 
-Without keys the heuristic engine still converses: it asks for missing dump slots and suggests the next measurement. Either way, the engine then self-checks the draft against the evidence and, if it finds a concrete contradiction, revises it within a hard cap of two rounds (one by default) before the response is returned. The trace is on `diagnosis.self_correction` and in the UI's self-check panel. `OPENAI_BASE_URL` routes the OpenAI client at a local or remote OpenAI-compatible server.
+Without keys the heuristic engine still converses: it asks for missing dump slots and suggests the next measurement. Either way, the engine then self-checks the draft against the evidence and, if it finds a concrete contradiction, revises it within a hard cap of two rounds (one by default) before the response is returned. The trace is on `diagnosis.self_correction` and in the UI's self-check panel. After that, an external self-audit commits the lead with a falsifier and retracts it if the dump, the visible catalog record, or a follow-up already shows the claim is wrong. A team audit (`POST /api/sessions/{id}/audit`) runs a proposer, a skeptic, and an evidence clerk. See [docs/awareness.md](docs/awareness.md). `OPENAI_BASE_URL` routes the OpenAI client at a local or remote OpenAI-compatible server.
 
 On Vercel: Project → Settings → Environment Variables, then redeploy.
 

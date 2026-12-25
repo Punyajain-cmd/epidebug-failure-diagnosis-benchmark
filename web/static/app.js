@@ -84,6 +84,20 @@ const ACCEPT_ICON = [
 let busyTimer = null;
 let busyStage = 0;
 
+const SAMPLE_CNC = {
+  title: "CNC bore undersize / spindle load alarm",
+  domain: "machining",
+  unexpected: "Finish bore on lot A-2291 housing is 0.18 mm undersize with a smeared surface. The control held with ALARM dimensional drift after spindle load stayed above 78% for 30 seconds.",
+  objective: "Machine 6082-T6 housing bore to print on the 4th-axis fixture.",
+  materials: "6082-T6 aluminum, lot A-2291\n10 mm carbide end mill, ~210 min in cut\nWater-soluble emulsion coolant, 8% (nominal 6-10%)",
+  processing: "T04 finish bore\n12000 RPM, 450 mm/min feed\nSoft jaw, last zeroed 2026-09-10",
+  protocol: "1. Tool change T04\n2. Run finish bore cycle\n3. Operator gauge check",
+  setup: "4th-axis soft jaw fixture; coolant sump topped from drum used for chloride cleaner last week (conductivity not logged)",
+  telemetry: "Bore gauge 11.82 mm vs 12.00 mm drawing\nSpindle load trended 62% → 85% over five cycles",
+  logs: "[12:14:18] WARN: spindle load 78% sustained >30s\n[12:15:02] ALARM: dimensional drift bore undersize -0.18mm\n[12:15:03] HOLD: program paused by operator",
+  context: "High shop humidity; parts sat overnight before check\nSame tool ran previous aluminium lot without change",
+};
+
 const SAMPLE = {
   title: "Housing bore drift / pack venting",
   domain: "machining",
@@ -580,6 +594,8 @@ function pickView(data) {
     messages: (v && v.messages) || data.messages || [],
     chat: (v && v.chat) || {},
     selfCheck: (v && v.self_check) || d.self_correction || null,
+    selfAudit: (v && v.self_audit) || null,
+    mistakeLog: (v && v.mistake_log) || data.mistake_log || [],
   };
 }
 
@@ -742,6 +758,73 @@ function renderSelfCheck(view) {
   }
 }
 
+function renderSelfAudit(view) {
+  const card = $("auditCard");
+  if (!card) return;
+  const audit = view.selfAudit;
+  if (!audit || !audit.ran) {
+    card.hidden = true;
+    return;
+  }
+  card.hidden = false;
+  const mechanism = $("auditMechanism");
+  if (mechanism) {
+    mechanism.textContent = audit.mechanism_note || "External check against the dump. Saying it once does not settle it.";
+  }
+  const status = $("auditStatus");
+  const corrected = audit.correction_state === "corrected" || audit.triggered;
+  const standing = audit.claim_standing && !corrected;
+  if (status) {
+    status.className = "audit-status" + (corrected ? " is-corrected" : standing ? " is-standing" : "");
+    const prior = audit.prior_retractions || [];
+    if (prior.length && standing) {
+      status.textContent = "Caught a mistake and checked the replacement. The current lead is standing, not settled.";
+    } else if (corrected) {
+      status.textContent = "Corrected. An independent check rejected the previous lead. The claim is not settled.";
+    } else if (standing) {
+      status.textContent = "Standing after an independent check. Not settled. A falsifier is still open.";
+    } else {
+      status.textContent = "Self-audit ran. The claim is not settled.";
+    }
+  }
+  const roles = audit.roles || [];
+  const skeptic = roles.find((role) => role.role === "skeptic" || role.role === "auditor");
+  const skepticEl = $("auditSkeptic");
+  if (skepticEl) {
+    skepticEl.textContent = skeptic && skeptic.content ? skeptic.content : "";
+  }
+  const findings = audit.findings || [];
+  const list = $("auditFindings");
+  if (list) {
+    list.hidden = findings.length === 0;
+    list.innerHTML = findings.map((finding) => {
+      const code = String(finding.code || "check").replace(/_/g, " ");
+      return `<li class="flag-row"><span class="sev">${escapeHtml(code)}</span><span>${escapeHtml(finding.why_it_fails || "")}</span></li>`;
+    }).join("");
+  }
+  const next = $("auditNext");
+  if (next) {
+    const bits = [];
+    if (audit.falsifier) bits.push("Falsifier: " + audit.falsifier);
+    if (audit.next_check) bits.push(audit.next_check);
+    next.textContent = bits.join(" ");
+  }
+  const log = view.mistakeLog || [];
+  const logEl = $("auditLog");
+  if (logEl) {
+    if (!log.length) {
+      logEl.textContent = "";
+    } else {
+      const recent = log.slice(-3).map((row) => {
+        const claim = row.claim || "";
+        const why = row.why_it_fails || "";
+        return claim + (why ? " — " + why : "");
+      });
+      logEl.textContent = "Mistake log: " + recent.join(" · ");
+    }
+  }
+}
+
 function renderSession(data) {
   session = data;
   $("emptyState").hidden = true;
@@ -764,6 +847,7 @@ function renderSession(data) {
   $("competingCount").textContent = String(view.competingCount);
   setGauge(view.confidence);
   renderSelfCheck(view);
+  renderSelfAudit(view);
   renderGallery(view);
 
   $("anomalies").innerHTML = view.anomalies.length
@@ -903,6 +987,14 @@ function pushSampleFile(file, role, caption) {
   pendingFiles.push({ file, role, caption, preview });
 }
 
+const FULL_DUMP_FIXTURES = [
+  { path: "/mock_data/full_dump_demo/spindle_telemetry.csv", role: "sensor", caption: "Spindle load and temp trend", type: "text/csv" },
+  { path: "/mock_data/full_dump_demo/cnc_console.log", role: "log", caption: "CNC console during bore cycle", type: "text/plain" },
+  { path: "/mock_data/full_dump_demo/materials_and_process.md", role: "process_doc", caption: "Materials and process traveler", type: "text/markdown" },
+  { path: "/mock_data/full_dump_demo/setup_fixture.png", role: "setup_photo", caption: "Fixture layout", type: "image/png" },
+  { path: "/mock_data/full_dump_demo/fixture_stub.stl", role: "cad", caption: "STL fixture stub", type: "model/stl" },
+];
+
 const SAMPLE_FIXTURES = [
   { path: "/mock_data/dump_demo/pack_temp.csv", role: "sensor", caption: "Thermistor on pack can", type: "text/csv" },
   { path: "/mock_data/dump_demo/charger.log", role: "log", caption: "Charger console", type: "text/plain" },
@@ -913,8 +1005,15 @@ const SAMPLE_FIXTURES = [
   { path: "/mock_data/dump_demo/mill_cert_lot24081.txt", role: "material_doc", caption: "Lot 24-081 mill cert", type: "text/plain" },
 ];
 
-async function addFixtureFiles() {
-  for (const spec of SAMPLE_FIXTURES) {
+function clearPendingFiles() {
+  pendingFiles.forEach((item) => {
+    if (item.preview) URL.revokeObjectURL(item.preview);
+  });
+  pendingFiles.length = 0;
+}
+
+async function addFixtureFiles(specs) {
+  for (const spec of specs) {
     try {
       const res = await fetch(spec.path);
       if (!res.ok) continue;
@@ -987,7 +1086,7 @@ async function fillSample() {
   document.querySelectorAll(".dossier details.disclose").forEach((el) => { el.open = true; });
   const before = pendingFiles.length;
   try {
-    await addFixtureFiles();
+    await addFixtureFiles(SAMPLE_FIXTURES);
   } catch (err) {
     console.warn("Fixture fetch failed", err);
   }
@@ -998,6 +1097,74 @@ async function fillSample() {
       console.warn("Sample dump files failed", err);
     }
   }
+  renderFiles();
+  renderCoverage();
+  $("unexpected").focus();
+}
+
+function applySampleFields(sample) {
+  $("title").value = sample.title;
+  $("domain").value = sample.domain;
+  $("unexpected").value = sample.unexpected;
+  $("objective").value = sample.objective;
+  $("materials").value = sample.materials;
+  $("processing").value = sample.processing;
+  $("protocol").value = sample.protocol;
+  $("setup").value = sample.setup;
+  $("telemetry").value = sample.telemetry;
+  $("logs").value = sample.logs;
+  $("context").value = sample.context;
+  document.querySelectorAll(".dossier details.disclose").forEach((el) => { el.open = true; });
+}
+
+function addFullDumpFallbackFiles() {
+  const makers = [
+    () => [
+      makeTextFile("spindle_telemetry.csv", "t_s,spindle_load_pct,spindle_temp_C\n0,62,28\n1,71,34\n2,78,41\n3,85,46\n", "text/csv"),
+      "sensor",
+      "Spindle load and temp trend",
+    ],
+    () => [
+      makeTextFile("cnc_console.log", "[12:14:18] WARN: spindle load 78% sustained >30s\n[12:15:02] ALARM: dimensional drift bore undersize -0.18mm\n"),
+      "log",
+      "CNC console during bore cycle",
+    ],
+    () => [
+      makeTextFile(
+        "materials_and_process.md",
+        "# Materials & process\n\nMaterial: 6082-T6 aluminum, lot A-2291\nCoolant: water-soluble emulsion, 8%\nFixture: soft jaw\n",
+        "text/markdown",
+      ),
+      "process_doc",
+      "Materials and process traveler",
+    ],
+    () => [tinyPngFile("setup_fixture.png"), "setup_photo", "Fixture layout"],
+    () => [
+      makeTextFile("fixture_stub.stl", "solid mock_fixture\nendsolid mock_fixture\n", "model/stl"),
+      "cad",
+      "STL fixture stub",
+    ],
+  ];
+  makers.forEach((make) => {
+    try {
+      const spec = make();
+      pushSampleFile(spec[0], spec[1], spec[2]);
+    } catch (err) {
+      console.warn("Full-dump fallback skipped", err);
+    }
+  });
+}
+
+async function fillCoordinatorSample() {
+  clearPendingFiles();
+  applySampleFields(SAMPLE_CNC);
+  const before = pendingFiles.length;
+  try {
+    await addFixtureFiles(FULL_DUMP_FIXTURES);
+  } catch (err) {
+    console.warn("Full-dump fixture fetch failed", err);
+  }
+  if (pendingFiles.length === before) addFullDumpFallbackFiles();
   renderFiles();
   renderCoverage();
   $("unexpected").focus();
@@ -1242,11 +1409,31 @@ $("addInfoBtn").addEventListener("click", () => addInfo().catch((e) => { showErr
 $("followupBtn").addEventListener("click", () => followup().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("moreFilesBtn").addEventListener("click", () => addMoreFiles().catch((e) => { showError(e.message); restoreWorkspace(); }));
 $("moreFiles").addEventListener("change", (e) => addMorePending(e.target.files));
-$("sampleFill").addEventListener("click", fillSample);
+const teamAuditBtn = $("teamAuditBtn");
+if (teamAuditBtn) {
+  teamAuditBtn.addEventListener("click", () => {
+    if (!session) return;
+    runHitl(teamAuditBtn, "Running a separate skeptic and evidence clerk...", () =>
+      api(`/api/sessions/${session.session_id}/audit`, { method: "POST" })
+    ).catch((e) => { showError(e.message); restoreWorkspace(); });
+  });
+}
+$("sampleFill").addEventListener("click", () => fillSample().catch((e) => showError(e.message)));
+const sampleFillCnc = $("sampleFillCnc");
+if (sampleFillCnc) {
+  sampleFillCnc.addEventListener("click", () => fillCoordinatorSample().catch((e) => showError(e.message)));
+}
 $("sampleFillEmpty").addEventListener("click", () => {
-  fillSample();
+  fillSample().catch((e) => showError(e.message));
   $("unexpected").scrollIntoView({ behavior: "smooth", block: "center" });
 });
+const sampleFillCncEmpty = $("sampleFillCncEmpty");
+if (sampleFillCncEmpty) {
+  sampleFillCncEmpty.addEventListener("click", () => {
+    fillCoordinatorSample().catch((e) => showError(e.message));
+    $("unexpected").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
 $("dismissError").addEventListener("click", clearError);
 
 function applyChatSession(data) {

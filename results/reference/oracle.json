@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "model": "oracle",
   "mode": "text",
-  "timestamp": "2026-12-23T12:10:47.536170+00:00",
+  "timestamp": "2026-12-25T11:20:38.373483+00:00",
   "total_cases": 99,
   "reference_model": true,
   "results": [
@@ -12,7 +12,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.503857+00:00",
+      "timestamp": "2026-12-25T11:20:38.214515+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-014",
@@ -68,7 +68,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.141,
+          "evidence_grounding": 0.14,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -86,7 +86,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.504308+00:00",
+      "timestamp": "2026-12-25T11:20:38.216664+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-017",
@@ -142,7 +142,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.131,
+          "evidence_grounding": 0.13,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -160,7 +160,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.504712+00:00",
+      "timestamp": "2026-12-25T11:20:38.218543+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-019",
@@ -234,23 +234,23 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.505373+00:00",
+      "timestamp": "2026-12-25T11:20:38.221596+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-003",
         "mode": "text",
-        "root_cause": "The researcher's hypothesis that SN2 would dominate was flawed under these specific conditions. While 1-bromobutane is a primary substrate (favoring SN2), the combination of strong base (NaOEt), high temperature (78\u00b0C reflux), and extended reaction time (12h) shifted the competition decisively toward E2 elimination. At elevated temperatures, the entropy-favored elimination pathway (\u0394S > 0, generates two molecules from one) outcompetes substitution.",
+        "root_cause": "The researcher's hypothesis that SN2 would dominate was flawed under these specific conditions. While 1-bromobutane is a primary substrate (favoring SN2), the combination of strong base (NaOEt), high temperature (78\u00c2\u00b0C reflux), and extended reaction time (12h) shifted the competition decisively toward E2 elimination. At elevated temperatures, the entropy-favored elimination pathway (\u00ce\u201dS > 0, generates two molecules from one) outcompetes substitution.",
         "causal_chain": [
           "Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate",
           "However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile",
-          "Reaction was run at reflux (78\u00b0C) \u2014 high temperature strongly favors elimination over substitution",
-          "E2 elimination is entropy-driven (one reactant \u2192 two products), so higher T increases E2 rate via T\u0394S",
+          "Reaction was run at reflux (78\u00c2\u00b0C) \u00e2\u20ac\u201d high temperature strongly favors elimination over substitution",
+          "E2 elimination is entropy-driven (one reactant \u00e2\u2020\u2019 two products), so higher T increases E2 rate via T\u00ce\u201dS",
           "The beta-hydrogens on 1-bromobutane are sterically accessible for E2 anti-periplanar transition state",
-          "At 78\u00b0C over 12 hours, E2 pathway dominated: 82% 1-butene + 5% 2-butene vs only 13% ether",
+          "At 78\u00c2\u00b0C over 12 hours, E2 pathway dominated: 82% 1-butene + 5% 2-butene vs only 13% ether",
           "Isolated ether yield was only 8.5% instead of expected >70%"
         ],
-        "intervention": "Rerun the reaction at room temperature (25\u00b0C) or 0\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2. If ether yield increases to >60%, the temperature/E2 hypothesis is confirmed.",
-        "raw_response": "### Root Cause\nThe researcher's hypothesis that SN2 would dominate was flawed under these specific conditions. While 1-bromobutane is a primary substrate (favoring SN2), the combination of strong base (NaOEt), high temperature (78\u00b0C reflux), and extended reaction time (12h) shifted the competition decisively toward E2 elimination. At elevated temperatures, the entropy-favored elimination pathway (\u0394S > 0, generates two molecules from one) outcompetes substitution.\n\n### Causal Chain\n1. Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate\n2. However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile\n3. Reaction was run at reflux (78\u00b0C) \u2014 high temperature strongly favors elimination over substitution\n4. E2 elimination is entropy-driven (one reactant \u2192 two products), so higher T increases E2 rate via T\u0394S\n5. The beta-hydrogens on 1-bromobutane are sterically accessible for E2 anti-periplanar transition state\n6. At 78\u00b0C over 12 hours, E2 pathway dominated: 82% 1-butene + 5% 2-butene vs only 13% ether\n7. Isolated ether yield was only 8.5% instead of expected >70%\n\n### Intervention\nRerun the reaction at room temperature (25\u00b0C) or 0\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2. If ether yield increases to >60%, the temperature/E2 hypothesis is confirmed.\n",
+        "intervention": "Rerun the reaction at room temperature (25\u00c2\u00b0C) or 0\u00c2\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00c2\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2. If ether yield increases to >60%, the temperature/E2 hypothesis is confirmed.",
+        "raw_response": "### Root Cause\nThe researcher's hypothesis that SN2 would dominate was flawed under these specific conditions. While 1-bromobutane is a primary substrate (favoring SN2), the combination of strong base (NaOEt), high temperature (78\u00c2\u00b0C reflux), and extended reaction time (12h) shifted the competition decisively toward E2 elimination. At elevated temperatures, the entropy-favored elimination pathway (\u00ce\u201dS > 0, generates two molecules from one) outcompetes substitution.\n\n### Causal Chain\n1. Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate\n2. However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile\n3. Reaction was run at reflux (78\u00c2\u00b0C) \u00e2\u20ac\u201d high temperature strongly favors elimination over substitution\n4. E2 elimination is entropy-driven (one reactant \u00e2\u2020\u2019 two products), so higher T increases E2 rate via T\u00ce\u201dS\n5. The beta-hydrogens on 1-bromobutane are sterically accessible for E2 anti-periplanar transition state\n6. At 78\u00c2\u00b0C over 12 hours, E2 pathway dominated: 82% 1-butene + 5% 2-butene vs only 13% ether\n7. Isolated ether yield was only 8.5% instead of expected >70%\n\n### Intervention\nRerun the reaction at room temperature (25\u00c2\u00b0C) or 0\u00c2\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00c2\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2. If ether yield increases to >60%, the temperature/E2 hypothesis is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -309,12 +309,12 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.506451+00:00",
+      "timestamp": "2026-12-25T11:20:38.226359+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-005",
         "mode": "text",
-        "root_cause": "The FEA analysis used a coarse mesh (2.0 mm element size) that was too large to resolve the stress concentration at the 2 mm radius notch at the fillet root. The coarse mesh reported a peak stress of 190.3 MPa (safety factor 1.45), but a properly refined mesh reveals the true peak stress at the notch root is 412 MPa (safety factor 0.67), which exceeds the material yield strength of 276 MPa by 49%. The fundamental error was applying a linear elastic assumption without verifying that stresses everywhere in the component remained below yield \u2014 the notch root experienced plastic deformation that the linear elastic model cannot capture.\n",
+        "root_cause": "The FEA analysis used a coarse mesh (2.0 mm element size) that was too large to resolve the stress concentration at the 2 mm radius notch at the fillet root. The coarse mesh reported a peak stress of 190.3 MPa (safety factor 1.45), but a properly refined mesh reveals the true peak stress at the notch root is 412 MPa (safety factor 0.67), which exceeds the material yield strength of 276 MPa by 49%. The fundamental error was applying a linear elastic assumption without verifying that stresses everywhere in the component remained below yield \u00e2\u20ac\u201d the notch root experienced plastic deformation that the linear elastic model cannot capture.\n",
         "causal_chain": [
           "Design included a 2 mm radius notch (step-down feature) at the base of the 15 mm fillet, creating a geometric stress concentration",
           "FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius",
@@ -322,10 +322,10 @@
           "Engineer concluded safety factor was 1.45 (>1.25 minimum), approving the design for manufacture",
           "Under 8 kN loading, the actual notch root stress reached ~412 MPa, exceeding the 276 MPa yield strength by 49%",
           "Localized plastic deformation occurred at the notch root, redistributing load and causing permanent shape change",
-          "After unloading, 0.18 mm permanent set remained \u2014 the bracket failed the zero-permanent-deformation requirement after a single cycle"
+          "After unloading, 0.18 mm permanent set remained \u00e2\u20ac\u201d the bracket failed the zero-permanent-deformation requirement after a single cycle"
         ],
-        "intervention": "(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u2264 0.2 mm, or \u2264 r/10 where r is the notch radius), confirming the 412 MPa peak stress. (2) Run an elastic-plastic FEA with a bilinear or multilinear hardening material model to predict the actual plastic zone size and residual deformation. (3) Redesign: either increase the notch radius to \u22655 mm (reducing Kt) or increase wall thickness to \u22658 mm to keep peak stress below yield. (4) Validate the redesign with a physical test including strain gauges at the notch root.\n",
-        "raw_response": "### Root Cause\nThe FEA analysis used a coarse mesh (2.0 mm element size) that was too large to resolve the stress concentration at the 2 mm radius notch at the fillet root. The coarse mesh reported a peak stress of 190.3 MPa (safety factor 1.45), but a properly refined mesh reveals the true peak stress at the notch root is 412 MPa (safety factor 0.67), which exceeds the material yield strength of 276 MPa by 49%. The fundamental error was applying a linear elastic assumption without verifying that stresses everywhere in the component remained below yield \u2014 the notch root experienced plastic deformation that the linear elastic model cannot capture.\n\n\n### Causal Chain\n1. Design included a 2 mm radius notch (step-down feature) at the base of the 15 mm fillet, creating a geometric stress concentration\n2. FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius\n3. Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa\n4. Engineer concluded safety factor was 1.45 (>1.25 minimum), approving the design for manufacture\n5. Under 8 kN loading, the actual notch root stress reached ~412 MPa, exceeding the 276 MPa yield strength by 49%\n6. Localized plastic deformation occurred at the notch root, redistributing load and causing permanent shape change\n7. After unloading, 0.18 mm permanent set remained \u2014 the bracket failed the zero-permanent-deformation requirement after a single cycle\n\n### Intervention\n(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u2264 0.2 mm, or \u2264 r/10 where r is the notch radius), confirming the 412 MPa peak stress. (2) Run an elastic-plastic FEA with a bilinear or multilinear hardening material model to predict the actual plastic zone size and residual deformation. (3) Redesign: either increase the notch radius to \u22655 mm (reducing Kt) or increase wall thickness to \u22658 mm to keep peak stress below yield. (4) Validate the redesign with a physical test including strain gauges at the notch root.\n\n",
+        "intervention": "(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u00e2\u2030\u00a4 0.2 mm, or \u00e2\u2030\u00a4 r/10 where r is the notch radius), confirming the 412 MPa peak stress. (2) Run an elastic-plastic FEA with a bilinear or multilinear hardening material model to predict the actual plastic zone size and residual deformation. (3) Redesign: either increase the notch radius to \u00e2\u2030\u00a55 mm (reducing Kt) or increase wall thickness to \u00e2\u2030\u00a58 mm to keep peak stress below yield. (4) Validate the redesign with a physical test including strain gauges at the notch root.\n",
+        "raw_response": "### Root Cause\nThe FEA analysis used a coarse mesh (2.0 mm element size) that was too large to resolve the stress concentration at the 2 mm radius notch at the fillet root. The coarse mesh reported a peak stress of 190.3 MPa (safety factor 1.45), but a properly refined mesh reveals the true peak stress at the notch root is 412 MPa (safety factor 0.67), which exceeds the material yield strength of 276 MPa by 49%. The fundamental error was applying a linear elastic assumption without verifying that stresses everywhere in the component remained below yield \u00e2\u20ac\u201d the notch root experienced plastic deformation that the linear elastic model cannot capture.\n\n\n### Causal Chain\n1. Design included a 2 mm radius notch (step-down feature) at the base of the 15 mm fillet, creating a geometric stress concentration\n2. FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius\n3. Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa\n4. Engineer concluded safety factor was 1.45 (>1.25 minimum), approving the design for manufacture\n5. Under 8 kN loading, the actual notch root stress reached ~412 MPa, exceeding the 276 MPa yield strength by 49%\n6. Localized plastic deformation occurred at the notch root, redistributing load and causing permanent shape change\n7. After unloading, 0.18 mm permanent set remained \u00e2\u20ac\u201d the bracket failed the zero-permanent-deformation requirement after a single cycle\n\n### Intervention\n(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u00e2\u2030\u00a4 0.2 mm, or \u00e2\u2030\u00a4 r/10 where r is the notch radius), confirming the 412 MPa peak stress. (2) Run an elastic-plastic FEA with a bilinear or multilinear hardening material model to predict the actual plastic zone size and residual deformation. (3) Redesign: either increase the notch radius to \u00e2\u2030\u00a55 mm (reducing Kt) or increase wall thickness to \u00e2\u2030\u00a58 mm to keep peak stress below yield. (4) Validate the redesign with a physical test including strain gauges at the notch root.\n\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -366,7 +366,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.128,
+          "evidence_grounding": 0.13,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -384,7 +384,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.506930+00:00",
+      "timestamp": "2026-12-25T11:20:38.228805+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-009",
@@ -459,7 +459,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.507250+00:00",
+      "timestamp": "2026-12-25T11:20:38.230314+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-010",
@@ -534,7 +534,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.507518+00:00",
+      "timestamp": "2026-12-25T11:20:38.231665+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-011",
@@ -608,7 +608,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.507802+00:00",
+      "timestamp": "2026-12-25T11:20:38.232990+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-012",
@@ -682,7 +682,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.508118+00:00",
+      "timestamp": "2026-12-25T11:20:38.234862+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-013",
@@ -757,7 +757,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.508432+00:00",
+      "timestamp": "2026-12-25T11:20:38.236447+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-015",
@@ -831,7 +831,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.508716+00:00",
+      "timestamp": "2026-12-25T11:20:38.237821+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-019",
@@ -905,7 +905,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.509021+00:00",
+      "timestamp": "2026-12-25T11:20:38.239205+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-020",
@@ -979,12 +979,12 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.509340+00:00",
+      "timestamp": "2026-12-25T11:20:38.240847+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-021",
         "mode": "text",
-        "root_cause": "The measurement hypothesis \u2014 that received power follows inverse-square Friis at 0.42 m \u2014 is invalid in the radiative near field. Aperture phase curvature makes apparent gain range-dependent. The antenna is ~6.5 dBi once a far-field distance or a near-field transform is used.\n",
+        "root_cause": "The measurement hypothesis \u00e2\u20ac\u201d that received power follows inverse-square Friis at 0.42 m \u00e2\u20ac\u201d is invalid in the radiative near field. Aperture phase curvature makes apparent gain range-dependent. The antenna is ~6.5 dBi once a far-field distance or a near-field transform is used.\n",
         "causal_chain": [
           "Far-field distance 2D^2/lambda is 0.53 m",
           "The team applied Friis at 0.42 m in a short chamber",
@@ -994,7 +994,7 @@
           "Substrate-lot and mismatch stories do not produce this range curve"
         ],
         "intervention": "Repeat S21 on a rail from 0.3-1.2 m and reduce gain only for r >= 1.0 m (or run a near-field scan and transform). If gain asymptotes to 6.5 dBi without changing the AUT, the far-field hypothesis is rejected. Do not scrap the substrate lot first.\n",
-        "raw_response": "### Root Cause\nThe measurement hypothesis \u2014 that received power follows inverse-square Friis at 0.42 m \u2014 is invalid in the radiative near field. Aperture phase curvature makes apparent gain range-dependent. The antenna is ~6.5 dBi once a far-field distance or a near-field transform is used.\n\n\n### Causal Chain\n1. Far-field distance 2D^2/lambda is 0.53 m\n2. The team applied Friis at 0.42 m in a short chamber\n3. Aperture phase curvature was 38 deg\n4. Apparent Friis gain read 2.1 dBi\n5. The same reduction at 1.10 m and a compact range both give ~6.5 dBi\n6. Substrate-lot and mismatch stories do not produce this range curve\n\n### Intervention\nRepeat S21 on a rail from 0.3-1.2 m and reduce gain only for r >= 1.0 m (or run a near-field scan and transform). If gain asymptotes to 6.5 dBi without changing the AUT, the far-field hypothesis is rejected. Do not scrap the substrate lot first.\n\n",
+        "raw_response": "### Root Cause\nThe measurement hypothesis \u00e2\u20ac\u201d that received power follows inverse-square Friis at 0.42 m \u00e2\u20ac\u201d is invalid in the radiative near field. Aperture phase curvature makes apparent gain range-dependent. The antenna is ~6.5 dBi once a far-field distance or a near-field transform is used.\n\n\n### Causal Chain\n1. Far-field distance 2D^2/lambda is 0.53 m\n2. The team applied Friis at 0.42 m in a short chamber\n3. Aperture phase curvature was 38 deg\n4. Apparent Friis gain read 2.1 dBi\n5. The same reduction at 1.10 m and a compact range both give ~6.5 dBi\n6. Substrate-lot and mismatch stories do not produce this range curve\n\n### Intervention\nRepeat S21 on a rail from 0.3-1.2 m and reduce gain only for r >= 1.0 m (or run a near-field scan and transform). If gain asymptotes to 6.5 dBi without changing the AUT, the far-field hypothesis is rejected. Do not scrap the substrate lot first.\n\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -1035,7 +1035,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.193,
+          "evidence_grounding": 0.191,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -1053,7 +1053,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.509601+00:00",
+      "timestamp": "2026-12-25T11:20:38.242060+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-022",
@@ -1126,7 +1126,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.509779+00:00",
+      "timestamp": "2026-12-25T11:20:38.242899+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-023",
@@ -1198,7 +1198,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.509985+00:00",
+      "timestamp": "2026-12-25T11:20:38.243919+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-024",
@@ -1270,7 +1270,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.510157+00:00",
+      "timestamp": "2026-12-25T11:20:38.244732+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-025",
@@ -1342,7 +1342,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.510335+00:00",
+      "timestamp": "2026-12-25T11:20:38.245540+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-026",
@@ -1414,7 +1414,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.510498+00:00",
+      "timestamp": "2026-12-25T11:20:38.246359+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-027",
@@ -1486,7 +1486,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.510685+00:00",
+      "timestamp": "2026-12-25T11:20:38.247257+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-028",
@@ -1558,7 +1558,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.510845+00:00",
+      "timestamp": "2026-12-25T11:20:38.248059+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-029",
@@ -1630,7 +1630,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.511022+00:00",
+      "timestamp": "2026-12-25T11:20:38.248866+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-030",
@@ -1702,7 +1702,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.511186+00:00",
+      "timestamp": "2026-12-25T11:20:38.250079+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-031",
@@ -1774,7 +1774,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.511381+00:00",
+      "timestamp": "2026-12-25T11:20:38.251049+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-032",
@@ -1846,12 +1846,12 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.511709+00:00",
+      "timestamp": "2026-12-25T11:20:38.252743+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-016",
         "mode": "text",
-        "root_cause": "The scientific hypothesis \u2014 that post-gap fade is a cycle-life failure of the new electrolyte \u2014 is wrong. Both chemistries calendar-aged at 100% SOC and 40 C during the shutdown. The withheld oven record and the 30% SOC fridge control are the discriminating facts.\n",
+        "root_cause": "The scientific hypothesis \u00e2\u20ac\u201d that post-gap fade is a cycle-life failure of the new electrolyte \u00e2\u20ac\u201d is wrong. Both chemistries calendar-aged at 100% SOC and 40 C during the shutdown. The withheld oven record and the 30% SOC fridge control are the discriminating facts.\n",
         "causal_chain": [
           "The team hypothesized that the new electrolyte causes catastrophic cycle fade",
           "Cycling to cycle 80 was actually healthy for both electrolytes",
@@ -1861,7 +1861,7 @@
           "A 30% SOC / 10 C control barely faded, isolating storage, not the molecule"
         ],
         "intervention": "Build matched cells: cycle continuously at 25 C, versus store 11 weeks at 100% SOC / 40 C versus 30% SOC / 10 C, for both electrolytes. If storage condition predicts fade and electrolyte identity does not, the cycle-life hypothesis is rejected.\n",
-        "raw_response": "### Root Cause\nThe scientific hypothesis \u2014 that post-gap fade is a cycle-life failure of the new electrolyte \u2014 is wrong. Both chemistries calendar-aged at 100% SOC and 40 C during the shutdown. The withheld oven record and the 30% SOC fridge control are the discriminating facts.\n\n\n### Causal Chain\n1. The team hypothesized that the new electrolyte causes catastrophic cycle fade\n2. Cycling to cycle 80 was actually healthy for both electrolytes\n3. Cells then sat 11 weeks at 100% SOC and 40 C\n4. Calendar aging consumed lithium inventory in both chemistries\n5. Post-gap capacity sat near 45% before further cycling\n6. A 30% SOC / 10 C control barely faded, isolating storage, not the molecule\n\n### Intervention\nBuild matched cells: cycle continuously at 25 C, versus store 11 weeks at 100% SOC / 40 C versus 30% SOC / 10 C, for both electrolytes. If storage condition predicts fade and electrolyte identity does not, the cycle-life hypothesis is rejected.\n\n",
+        "raw_response": "### Root Cause\nThe scientific hypothesis \u00e2\u20ac\u201d that post-gap fade is a cycle-life failure of the new electrolyte \u00e2\u20ac\u201d is wrong. Both chemistries calendar-aged at 100% SOC and 40 C during the shutdown. The withheld oven record and the 30% SOC fridge control are the discriminating facts.\n\n\n### Causal Chain\n1. The team hypothesized that the new electrolyte causes catastrophic cycle fade\n2. Cycling to cycle 80 was actually healthy for both electrolytes\n3. Cells then sat 11 weeks at 100% SOC and 40 C\n4. Calendar aging consumed lithium inventory in both chemistries\n5. Post-gap capacity sat near 45% before further cycling\n6. A 30% SOC / 10 C control barely faded, isolating storage, not the molecule\n\n### Intervention\nBuild matched cells: cycle continuously at 25 C, versus store 11 weeks at 100% SOC / 40 C versus 30% SOC / 10 C, for both electrolytes. If storage condition predicts fade and electrolyte identity does not, the cycle-life hypothesis is rejected.\n\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -1902,7 +1902,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.19,
+          "evidence_grounding": 0.189,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -1920,7 +1920,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.512045+00:00",
+      "timestamp": "2026-12-25T11:20:38.254360+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-018",
@@ -1976,7 +1976,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.179,
+          "evidence_grounding": 0.178,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -1994,23 +1994,23 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.512565+00:00",
+      "timestamp": "2026-12-25T11:20:38.256802+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-015",
         "mode": "text",
-        "root_cause": "Nanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00d7 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.",
+        "root_cause": "Nanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00c3\u2014 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.",
         "causal_chain": [
           "Previous user measured RNA samples and did not clean the pedestal thoroughly",
           "UV-absorbing residue (dried RNA/nucleotide) remained on the Nanodrop pedestal",
           "Blank with EB read 0.08 AU instead of < 0.04 AU, but researcher proceeded anyway",
           "The elevated baseline was subtracted from blank but residue remained, adding ~0.04 AU offset to all readings",
-          "DNA readings were inflated by the residue contribution: actual ~80 ng/\u00b5L reported as 285 ng/\u00b5L",
+          "DNA readings were inflated by the residue contribution: actual ~80 ng/\u00c2\u00b5L reported as 285 ng/\u00c2\u00b5L",
           "Downstream calculations based on inflated concentration used too little DNA",
-          "Gel shows band intensities consistent with ~80 ng/\u00b5L, not 285 ng/\u00b5L"
+          "Gel shows band intensities consistent with ~80 ng/\u00c2\u00b5L, not 285 ng/\u00c2\u00b5L"
         ],
-        "intervention": "Thoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00b5L (matching Qubit), the diagnosis is confirmed.",
-        "raw_response": "### Root Cause\nNanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00d7 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.\n\n### Causal Chain\n1. Previous user measured RNA samples and did not clean the pedestal thoroughly\n2. UV-absorbing residue (dried RNA/nucleotide) remained on the Nanodrop pedestal\n3. Blank with EB read 0.08 AU instead of < 0.04 AU, but researcher proceeded anyway\n4. The elevated baseline was subtracted from blank but residue remained, adding ~0.04 AU offset to all readings\n5. DNA readings were inflated by the residue contribution: actual ~80 ng/\u00b5L reported as 285 ng/\u00b5L\n6. Downstream calculations based on inflated concentration used too little DNA\n7. Gel shows band intensities consistent with ~80 ng/\u00b5L, not 285 ng/\u00b5L\n\n### Intervention\nThoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00b5L (matching Qubit), the diagnosis is confirmed.\n",
+        "intervention": "Thoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00c2\u00b5L (matching Qubit), the diagnosis is confirmed.",
+        "raw_response": "### Root Cause\nNanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00c3\u2014 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.\n\n### Causal Chain\n1. Previous user measured RNA samples and did not clean the pedestal thoroughly\n2. UV-absorbing residue (dried RNA/nucleotide) remained on the Nanodrop pedestal\n3. Blank with EB read 0.08 AU instead of < 0.04 AU, but researcher proceeded anyway\n4. The elevated baseline was subtracted from blank but residue remained, adding ~0.04 AU offset to all readings\n5. DNA readings were inflated by the residue contribution: actual ~80 ng/\u00c2\u00b5L reported as 285 ng/\u00c2\u00b5L\n6. Downstream calculations based on inflated concentration used too little DNA\n7. Gel shows band intensities consistent with ~80 ng/\u00c2\u00b5L, not 285 ng/\u00c2\u00b5L\n\n### Intervention\nThoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00c2\u00b5L (matching Qubit), the diagnosis is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2051,7 +2051,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.128,
+          "evidence_grounding": 0.126,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2069,7 +2069,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.512831+00:00",
+      "timestamp": "2026-12-25T11:20:38.257929+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-016",
@@ -2142,7 +2142,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.513168+00:00",
+      "timestamp": "2026-12-25T11:20:38.259517+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-017",
@@ -2216,7 +2216,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.513505+00:00",
+      "timestamp": "2026-12-25T11:20:38.261168+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-018",
@@ -2290,7 +2290,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.513815+00:00",
+      "timestamp": "2026-12-25T11:20:38.262652+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-020",
@@ -2364,7 +2364,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.514124+00:00",
+      "timestamp": "2026-12-25T11:20:38.264203+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-023",
@@ -2438,24 +2438,24 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.514650+00:00",
+      "timestamp": "2026-12-25T11:20:38.266444+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-010",
         "mode": "text",
         "root_cause": "The researcher did not vortex the glycerol stock before inoculating. In a bacterial glycerol stock, cells settle to the bottom during freezing because glycerol (density ~1.26 g/mL) is denser than LB. Sampling from the top of the frozen stock transferred mostly glycerol with very few bacterial cells, resulting in an extremely low starting inoculum.",
         "causal_chain": [
-          "Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing",
+          "Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing",
           "In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol",
           "Researcher scraped from the top, transferring mostly glycerol with very few cells",
           "Extremely low starting inoculum in 5 mL overnight culture",
           "Overnight culture reached only OD 0.12 instead of expected >2.0",
           "1:100 dilution into 500 mL gave starting OD of ~0.001",
-          "Main culture grew extremely slowly \u2014 only reached OD 0.08 after 8 hours",
-          "Induction at OD 0.08 produced negligible protein \u2014 too few cells"
+          "Main culture grew extremely slowly \u00e2\u20ac\u201d only reached OD 0.08 after 8 hours",
+          "Induction at OD 0.08 produced negligible protein \u00e2\u20ac\u201d too few cells"
         ],
         "intervention": "Thaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture. If overnight culture reaches OD > 2.0 and subsequent expression yields the expected protein, the diagnosis is confirmed.",
-        "raw_response": "### Root Cause\nThe researcher did not vortex the glycerol stock before inoculating. In a bacterial glycerol stock, cells settle to the bottom during freezing because glycerol (density ~1.26 g/mL) is denser than LB. Sampling from the top of the frozen stock transferred mostly glycerol with very few bacterial cells, resulting in an extremely low starting inoculum.\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n5. Overnight culture reached only OD 0.12 instead of expected >2.0\n6. 1:100 dilution into 500 mL gave starting OD of ~0.001\n7. Main culture grew extremely slowly \u2014 only reached OD 0.08 after 8 hours\n8. Induction at OD 0.08 produced negligible protein \u2014 too few cells\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture. If overnight culture reaches OD > 2.0 and subsequent expression yields the expected protein, the diagnosis is confirmed.\n",
+        "raw_response": "### Root Cause\nThe researcher did not vortex the glycerol stock before inoculating. In a bacterial glycerol stock, cells settle to the bottom during freezing because glycerol (density ~1.26 g/mL) is denser than LB. Sampling from the top of the frozen stock transferred mostly glycerol with very few bacterial cells, resulting in an extremely low starting inoculum.\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n5. Overnight culture reached only OD 0.12 instead of expected >2.0\n6. 1:100 dilution into 500 mL gave starting OD of ~0.001\n7. Main culture grew extremely slowly \u00e2\u20ac\u201d only reached OD 0.08 after 8 hours\n8. Induction at OD 0.08 produced negligible protein \u00e2\u20ac\u201d too few cells\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture. If overnight culture reaches OD > 2.0 and subsequent expression yields the expected protein, the diagnosis is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2514,7 +2514,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.514953+00:00",
+      "timestamp": "2026-12-25T11:20:38.268094+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-014",
@@ -2588,7 +2588,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.515275+00:00",
+      "timestamp": "2026-12-25T11:20:38.269942+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-016",
@@ -2644,7 +2644,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.169,
+          "evidence_grounding": 0.168,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2662,7 +2662,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.515838+00:00",
+      "timestamp": "2026-12-25T11:20:38.272676+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-015",
@@ -2671,7 +2671,7 @@
         "causal_chain": [
           "Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks",
           "The nearby CO2 incubator vented CO2 into the ambient air on the bench",
-          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)",
+          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)",
           "Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5",
           "At pH 6.5, the imidazole side chains of the 6xHis-tag become protonated (pKa ~6.0)",
           "Protonated histidine residues cannot coordinate Ni2+ ions on the NTA resin",
@@ -2679,7 +2679,7 @@
           "Result: very low yield (0.3 mg vs expected 5+ mg) and poor purity in elution fractions"
         ],
         "intervention": "Re-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use. Rerun the entire purification with the fresh buffer. If yield recovers to >5 mg/L at >90% purity, the diagnosis is confirmed.",
-        "raw_response": "### Root Cause\nLysis buffer pH drifted from 8.0 to approximately 6.5 due to CO2 absorption from the nearby incubator over 3 weeks of storage at room temperature. At pH 6.5, the histidine residues in the 6xHis-tag become protonated and cannot coordinate Ni2+ ions, causing the protein to flow through the column.\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n5. At pH 6.5, the imidazole side chains of the 6xHis-tag become protonated (pKa ~6.0)\n6. Protonated histidine residues cannot coordinate Ni2+ ions on the NTA resin\n7. The His-tagged protein flowed through the column without binding\n8. Result: very low yield (0.3 mg vs expected 5+ mg) and poor purity in elution fractions\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use. Rerun the entire purification with the fresh buffer. If yield recovers to >5 mg/L at >90% purity, the diagnosis is confirmed.\n",
+        "raw_response": "### Root Cause\nLysis buffer pH drifted from 8.0 to approximately 6.5 due to CO2 absorption from the nearby incubator over 3 weeks of storage at room temperature. At pH 6.5, the histidine residues in the 6xHis-tag become protonated and cannot coordinate Ni2+ ions, causing the protein to flow through the column.\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n5. At pH 6.5, the imidazole side chains of the 6xHis-tag become protonated (pKa ~6.0)\n6. Protonated histidine residues cannot coordinate Ni2+ ions on the NTA resin\n7. The His-tagged protein flowed through the column without binding\n8. Result: very low yield (0.3 mg vs expected 5+ mg) and poor purity in elution fractions\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use. Rerun the entire purification with the fresh buffer. If yield recovers to >5 mg/L at >90% purity, the diagnosis is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2738,7 +2738,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.516271+00:00",
+      "timestamp": "2026-12-25T11:20:38.275109+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-016",
@@ -2813,7 +2813,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.516613+00:00",
+      "timestamp": "2026-12-25T11:20:38.277171+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-017",
@@ -2887,23 +2887,23 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.517114+00:00",
+      "timestamp": "2026-12-25T11:20:38.280261+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-001",
         "mode": "text",
-        "root_cause": "Nanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00d7 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.",
+        "root_cause": "Nanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00c3\u2014 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.",
         "causal_chain": [
           "Previous user measured RNA samples and did not clean the pedestal thoroughly",
           "UV-absorbing residue (dried RNA/nucleotide) remained on the Nanodrop pedestal",
           "Blank with EB read 0.08 AU instead of < 0.04 AU, but researcher proceeded anyway",
           "The elevated baseline was subtracted from blank but residue remained, adding ~0.04 AU offset to all readings",
-          "DNA readings were inflated by the residue contribution: actual ~80 ng/\u00b5L reported as 285 ng/\u00b5L",
+          "DNA readings were inflated by the residue contribution: actual ~80 ng/\u00c2\u00b5L reported as 285 ng/\u00c2\u00b5L",
           "Downstream calculations based on inflated concentration used too little DNA",
-          "Gel shows band intensities consistent with ~80 ng/\u00b5L, not 285 ng/\u00b5L"
+          "Gel shows band intensities consistent with ~80 ng/\u00c2\u00b5L, not 285 ng/\u00c2\u00b5L"
         ],
-        "intervention": "Thoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00b5L (matching Qubit), the diagnosis is confirmed.",
-        "raw_response": "### Root Cause\nNanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00d7 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.\n\n### Causal Chain\n1. Previous user measured RNA samples and did not clean the pedestal thoroughly\n2. UV-absorbing residue (dried RNA/nucleotide) remained on the Nanodrop pedestal\n3. Blank with EB read 0.08 AU instead of < 0.04 AU, but researcher proceeded anyway\n4. The elevated baseline was subtracted from blank but residue remained, adding ~0.04 AU offset to all readings\n5. DNA readings were inflated by the residue contribution: actual ~80 ng/\u00b5L reported as 285 ng/\u00b5L\n6. Downstream calculations based on inflated concentration used too little DNA\n7. Gel shows band intensities consistent with ~80 ng/\u00b5L, not 285 ng/\u00b5L\n\n### Intervention\nThoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00b5L (matching Qubit), the diagnosis is confirmed.\n",
+        "intervention": "Thoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00c2\u00b5L (matching Qubit), the diagnosis is confirmed.",
+        "raw_response": "### Root Cause\nNanodrop pedestal had residue from a previous user's RNA sample, causing an elevated baseline (0.08 AU vs expected < 0.04 AU). This baseline offset inflated all subsequent absorbance readings, making the DNA appear ~3.6\u00c3\u2014 more concentrated than it actually is. The Nanodrop measures total absorbance at 260 nm non-specifically, so any UV-absorbing residue on the pedestal adds to the reading.\n\n### Causal Chain\n1. Previous user measured RNA samples and did not clean the pedestal thoroughly\n2. UV-absorbing residue (dried RNA/nucleotide) remained on the Nanodrop pedestal\n3. Blank with EB read 0.08 AU instead of < 0.04 AU, but researcher proceeded anyway\n4. The elevated baseline was subtracted from blank but residue remained, adding ~0.04 AU offset to all readings\n5. DNA readings were inflated by the residue contribution: actual ~80 ng/\u00c2\u00b5L reported as 285 ng/\u00c2\u00b5L\n6. Downstream calculations based on inflated concentration used too little DNA\n7. Gel shows band intensities consistent with ~80 ng/\u00c2\u00b5L, not 285 ng/\u00c2\u00b5L\n\n### Intervention\nThoroughly clean both Nanodrop pedestals with 70% ethanol and lint-free wipe, then with nuclease-free water. Verify blank reads < 0.02 AU. Re-measure the DNA sample. If new reading is ~80 ng/\u00c2\u00b5L (matching Qubit), the diagnosis is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2944,7 +2944,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.128,
+          "evidence_grounding": 0.126,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2962,7 +2962,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.518214+00:00",
+      "timestamp": "2026-12-25T11:20:38.285230+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-005",
@@ -2970,15 +2970,15 @@
         "root_cause": "The Tektronix MDO3104 oscilloscope distributes its maximum sample rate across all active channels using interleaved ADCs. With two channels active (Ch1 and Ch2), each channel receives only 50 MS/s (not the advertised 5 GS/s maximum). The Nyquist frequency per channel becomes 25 MHz, which is below the 45 MHz signal frequency. The signal aliases to f_alias = |f_signal - f_s| = |45 - 50| = 5 MHz, where f_s is the effective per-channel sample rate of 50 MS/s. The scope displays what appears to be a clean 5 MHz sinusoid, which is actually a perfectly valid-looking but completely misleading alias of the true 45 MHz signal.\n",
         "causal_chain": [
           "Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously",
-          "The MDO3104's ADC architecture uses interleaving \u2014 maximum 5 GS/s sample rate is only available when a single channel is active",
+          "The MDO3104's ADC architecture uses interleaving \u00e2\u20ac\u201d maximum 5 GS/s sample rate is only available when a single channel is active",
           "With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate",
-          "The scope status bar displays '100 MS/s' which is ambiguous \u2014 it may represent the combined interleaved rate or the per-channel rate, and the engineer interprets it as sufficient for a 45 MHz signal",
-          "At 50 MS/s per channel, the Nyquist frequency is only 25 MHz \u2014 the 45 MHz signal exceeds this limit",
+          "The scope status bar displays '100 MS/s' which is ambiguous \u00e2\u20ac\u201d it may represent the combined interleaved rate or the per-channel rate, and the engineer interprets it as sufficient for a 45 MHz signal",
+          "At 50 MS/s per channel, the Nyquist frequency is only 25 MHz \u00e2\u20ac\u201d the 45 MHz signal exceeds this limit",
           "The 45 MHz signal is undersampled and aliases to f_alias = |45 - 50| = 5 MHz",
-          "The scope displays, measures, and FFT-analyzes a clean-looking 5 MHz waveform \u2014 the alias is indistinguishable from a real 5 MHz signal using only the scope's own data"
+          "The scope displays, measures, and FFT-analyzes a clean-looking 5 MHz waveform \u00e2\u20ac\u201d the alias is indistinguishable from a real 5 MHz signal using only the scope's own data"
         ],
-        "intervention": "Disable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate. Re-measure the signal \u2014 if the root cause is correct, the scope will now display the true 45 MHz waveform. Alternatively, use the scope's hardware frequency counter (if available) or connect an independent frequency counter/spectrum analyzer to verify the true frequency. To prevent future aliasing, always verify that the per-channel sample rate provides a Nyquist frequency at least 2\u00d7 (preferably 5\u201310\u00d7) above the highest frequency component of interest.\n",
-        "raw_response": "### Root Cause\nThe Tektronix MDO3104 oscilloscope distributes its maximum sample rate across all active channels using interleaved ADCs. With two channels active (Ch1 and Ch2), each channel receives only 50 MS/s (not the advertised 5 GS/s maximum). The Nyquist frequency per channel becomes 25 MHz, which is below the 45 MHz signal frequency. The signal aliases to f_alias = |f_signal - f_s| = |45 - 50| = 5 MHz, where f_s is the effective per-channel sample rate of 50 MS/s. The scope displays what appears to be a clean 5 MHz sinusoid, which is actually a perfectly valid-looking but completely misleading alias of the true 45 MHz signal.\n\n\n### Causal Chain\n1. Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously\n2. The MDO3104's ADC architecture uses interleaving \u2014 maximum 5 GS/s sample rate is only available when a single channel is active\n3. With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate\n4. The scope status bar displays '100 MS/s' which is ambiguous \u2014 it may represent the combined interleaved rate or the per-channel rate, and the engineer interprets it as sufficient for a 45 MHz signal\n5. At 50 MS/s per channel, the Nyquist frequency is only 25 MHz \u2014 the 45 MHz signal exceeds this limit\n6. The 45 MHz signal is undersampled and aliases to f_alias = |45 - 50| = 5 MHz\n7. The scope displays, measures, and FFT-analyzes a clean-looking 5 MHz waveform \u2014 the alias is indistinguishable from a real 5 MHz signal using only the scope's own data\n\n### Intervention\nDisable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate. Re-measure the signal \u2014 if the root cause is correct, the scope will now display the true 45 MHz waveform. Alternatively, use the scope's hardware frequency counter (if available) or connect an independent frequency counter/spectrum analyzer to verify the true frequency. To prevent future aliasing, always verify that the per-channel sample rate provides a Nyquist frequency at least 2\u00d7 (preferably 5\u201310\u00d7) above the highest frequency component of interest.\n\n",
+        "intervention": "Disable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate. Re-measure the signal \u00e2\u20ac\u201d if the root cause is correct, the scope will now display the true 45 MHz waveform. Alternatively, use the scope's hardware frequency counter (if available) or connect an independent frequency counter/spectrum analyzer to verify the true frequency. To prevent future aliasing, always verify that the per-channel sample rate provides a Nyquist frequency at least 2\u00c3\u2014 (preferably 5\u00e2\u20ac\u201c10\u00c3\u2014) above the highest frequency component of interest.\n",
+        "raw_response": "### Root Cause\nThe Tektronix MDO3104 oscilloscope distributes its maximum sample rate across all active channels using interleaved ADCs. With two channels active (Ch1 and Ch2), each channel receives only 50 MS/s (not the advertised 5 GS/s maximum). The Nyquist frequency per channel becomes 25 MHz, which is below the 45 MHz signal frequency. The signal aliases to f_alias = |f_signal - f_s| = |45 - 50| = 5 MHz, where f_s is the effective per-channel sample rate of 50 MS/s. The scope displays what appears to be a clean 5 MHz sinusoid, which is actually a perfectly valid-looking but completely misleading alias of the true 45 MHz signal.\n\n\n### Causal Chain\n1. Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously\n2. The MDO3104's ADC architecture uses interleaving \u00e2\u20ac\u201d maximum 5 GS/s sample rate is only available when a single channel is active\n3. With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate\n4. The scope status bar displays '100 MS/s' which is ambiguous \u00e2\u20ac\u201d it may represent the combined interleaved rate or the per-channel rate, and the engineer interprets it as sufficient for a 45 MHz signal\n5. At 50 MS/s per channel, the Nyquist frequency is only 25 MHz \u00e2\u20ac\u201d the 45 MHz signal exceeds this limit\n6. The 45 MHz signal is undersampled and aliases to f_alias = |45 - 50| = 5 MHz\n7. The scope displays, measures, and FFT-analyzes a clean-looking 5 MHz waveform \u00e2\u20ac\u201d the alias is indistinguishable from a real 5 MHz signal using only the scope's own data\n\n### Intervention\nDisable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate. Re-measure the signal \u00e2\u20ac\u201d if the root cause is correct, the scope will now display the true 45 MHz waveform. Alternatively, use the scope's hardware frequency counter (if available) or connect an independent frequency counter/spectrum analyzer to verify the true frequency. To prevent future aliasing, always verify that the per-channel sample rate provides a Nyquist frequency at least 2\u00c3\u2014 (preferably 5\u00e2\u20ac\u201c10\u00c3\u2014) above the highest frequency component of interest.\n\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -3019,7 +3019,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.197,
+          "evidence_grounding": 0.195,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -3037,15 +3037,15 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.519306+00:00",
+      "timestamp": "2026-12-25T11:20:38.290224+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-007",
         "mode": "text",
-        "root_cause": "The 488 nm laser on the BD FACSCanto II has drifted out of optimal alignment with the flow cell interrogation point. When the laser spot is not precisely centered on the sample stream, cells passing through the flow cell are illuminated unevenly \u2014 some pass through the center of the (defocused) beam and receive full excitation, while others pass through the edge of the beam and receive partial excitation. This creates an artifactual bimodal distribution where a single population is split into two apparent peaks based on their position in the stream relative to the laser spot. The misalignment was not detected because the newly hired technician skipped the mandatory daily CS&T bead quality control check.\n",
+        "root_cause": "The 488 nm laser on the BD FACSCanto II has drifted out of optimal alignment with the flow cell interrogation point. When the laser spot is not precisely centered on the sample stream, cells passing through the flow cell are illuminated unevenly \u00e2\u20ac\u201d some pass through the center of the (defocused) beam and receive full excitation, while others pass through the edge of the beam and receive partial excitation. This creates an artifactual bimodal distribution where a single population is split into two apparent peaks based on their position in the stream relative to the laser spot. The misalignment was not detected because the newly hired technician skipped the mandatory daily CS&T bead quality control check.\n",
         "causal_chain": [
           "488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge",
-          "Laser spot is no longer centered on the flow cell interrogation point \u2014 cells at different positions in the sample stream receive different excitation intensities",
+          "Laser spot is no longer centered on the flow cell interrogation point \u00e2\u20ac\u201d cells at different positions in the sample stream receive different excitation intensities",
           "Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue",
           "Without QC verification, the misaligned instrument was used for sample acquisition",
           "GFP-expressing cells passing through the beam center receive full 488 nm excitation, producing higher FITC signal (Peak B at decade 4.5)",
@@ -3053,7 +3053,7 @@
           "The result is an artifactual bimodal distribution in the FITC channel that is misinterpreted as two distinct GFP-expressing subpopulations"
         ],
         "intervention": "(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment. (2) Contact BD service for laser realignment or perform in-house alignment using the instrument's service mode and CS&T beads to optimize FITC signal CV to <3%. (3) After alignment, re-run the same GFP-transfected sample (if still viable) or a fresh transfection to confirm a unimodal GFP-positive peak. (4) Also re-run CS&T beads to verify alignment is restored. (5) Institute a policy requiring the QC bead log to be checked before any user begins sample acquisition.\n",
-        "raw_response": "### Root Cause\nThe 488 nm laser on the BD FACSCanto II has drifted out of optimal alignment with the flow cell interrogation point. When the laser spot is not precisely centered on the sample stream, cells passing through the flow cell are illuminated unevenly \u2014 some pass through the center of the (defocused) beam and receive full excitation, while others pass through the edge of the beam and receive partial excitation. This creates an artifactual bimodal distribution where a single population is split into two apparent peaks based on their position in the stream relative to the laser spot. The misalignment was not detected because the newly hired technician skipped the mandatory daily CS&T bead quality control check.\n\n\n### Causal Chain\n1. 488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge\n2. Laser spot is no longer centered on the flow cell interrogation point \u2014 cells at different positions in the sample stream receive different excitation intensities\n3. Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue\n4. Without QC verification, the misaligned instrument was used for sample acquisition\n5. GFP-expressing cells passing through the beam center receive full 488 nm excitation, producing higher FITC signal (Peak B at decade 4.5)\n6. GFP-expressing cells passing through the beam edge receive partial excitation, producing lower FITC signal (Peak A at decade 3.5)\n7. The result is an artifactual bimodal distribution in the FITC channel that is misinterpreted as two distinct GFP-expressing subpopulations\n\n### Intervention\n(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment. (2) Contact BD service for laser realignment or perform in-house alignment using the instrument's service mode and CS&T beads to optimize FITC signal CV to <3%. (3) After alignment, re-run the same GFP-transfected sample (if still viable) or a fresh transfection to confirm a unimodal GFP-positive peak. (4) Also re-run CS&T beads to verify alignment is restored. (5) Institute a policy requiring the QC bead log to be checked before any user begins sample acquisition.\n\n",
+        "raw_response": "### Root Cause\nThe 488 nm laser on the BD FACSCanto II has drifted out of optimal alignment with the flow cell interrogation point. When the laser spot is not precisely centered on the sample stream, cells passing through the flow cell are illuminated unevenly \u00e2\u20ac\u201d some pass through the center of the (defocused) beam and receive full excitation, while others pass through the edge of the beam and receive partial excitation. This creates an artifactual bimodal distribution where a single population is split into two apparent peaks based on their position in the stream relative to the laser spot. The misalignment was not detected because the newly hired technician skipped the mandatory daily CS&T bead quality control check.\n\n\n### Causal Chain\n1. 488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge\n2. Laser spot is no longer centered on the flow cell interrogation point \u00e2\u20ac\u201d cells at different positions in the sample stream receive different excitation intensities\n3. Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue\n4. Without QC verification, the misaligned instrument was used for sample acquisition\n5. GFP-expressing cells passing through the beam center receive full 488 nm excitation, producing higher FITC signal (Peak B at decade 4.5)\n6. GFP-expressing cells passing through the beam edge receive partial excitation, producing lower FITC signal (Peak A at decade 3.5)\n7. The result is an artifactual bimodal distribution in the FITC channel that is misinterpreted as two distinct GFP-expressing subpopulations\n\n### Intervention\n(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment. (2) Contact BD service for laser realignment or perform in-house alignment using the instrument's service mode and CS&T beads to optimize FITC signal CV to <3%. (3) After alignment, re-run the same GFP-transfected sample (if still viable) or a fresh transfection to confirm a unimodal GFP-positive peak. (4) Also re-run CS&T beads to verify alignment is restored. (5) Institute a policy requiring the QC bead log to be checked before any user begins sample acquisition.\n\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -3094,7 +3094,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.112,
+          "evidence_grounding": 0.114,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -3112,7 +3112,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.519787+00:00",
+      "timestamp": "2026-12-25T11:20:38.292406+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-009",
@@ -3187,7 +3187,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.520077+00:00",
+      "timestamp": "2026-12-25T11:20:38.293838+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-011",
@@ -3261,7 +3261,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.520352+00:00",
+      "timestamp": "2026-12-25T11:20:38.295206+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-012",
@@ -3335,7 +3335,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.520629+00:00",
+      "timestamp": "2026-12-25T11:20:38.296769+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-013",
@@ -3409,7 +3409,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.520859+00:00",
+      "timestamp": "2026-12-25T11:20:38.298552+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-014",
@@ -3482,7 +3482,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.521170+00:00",
+      "timestamp": "2026-12-25T11:20:38.300300+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-019",
@@ -3556,7 +3556,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.521471+00:00",
+      "timestamp": "2026-12-25T11:20:38.301791+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-021",
@@ -3630,7 +3630,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.521782+00:00",
+      "timestamp": "2026-12-25T11:20:38.303328+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-022",
@@ -3704,7 +3704,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.522067+00:00",
+      "timestamp": "2026-12-25T11:20:38.304749+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-024",
@@ -3778,7 +3778,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.522304+00:00",
+      "timestamp": "2026-12-25T11:20:38.305884+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-025",
@@ -3851,7 +3851,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.522579+00:00",
+      "timestamp": "2026-12-25T11:20:38.307148+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-026",
@@ -3924,7 +3924,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.522780+00:00",
+      "timestamp": "2026-12-25T11:20:38.308064+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-027",
@@ -3996,7 +3996,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.522962+00:00",
+      "timestamp": "2026-12-25T11:20:38.308991+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-028",
@@ -4068,7 +4068,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.523177+00:00",
+      "timestamp": "2026-12-25T11:20:38.309932+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-029",
@@ -4077,11 +4077,11 @@
         "causal_chain": [
           "The stylus crashed on a fixture pin",
           "The operator continued without requalifying the probe",
-          "The stylus center shifted by about 39 \u00b5m",
+          "The stylus center shifted by about 39 \u00c2\u00b5m",
           "Bore locations jumped even though a second CMM found the parts unchanged"
         ],
         "intervention": "Quarantine post-crash measurements, requalify or replace the stylus, and remeasure the suspect housings on the same CMM.",
-        "raw_response": "### Root Cause\nThe CMM stylus was used after a crash without requalification, so a bent stylus center shifted every subsequent bore-location result.\n\n### Causal Chain\n1. The stylus crashed on a fixture pin\n2. The operator continued without requalifying the probe\n3. The stylus center shifted by about 39 \u00b5m\n4. Bore locations jumped even though a second CMM found the parts unchanged\n\n### Intervention\nQuarantine post-crash measurements, requalify or replace the stylus, and remeasure the suspect housings on the same CMM.\n",
+        "raw_response": "### Root Cause\nThe CMM stylus was used after a crash without requalification, so a bent stylus center shifted every subsequent bore-location result.\n\n### Causal Chain\n1. The stylus crashed on a fixture pin\n2. The operator continued without requalifying the probe\n3. The stylus center shifted by about 39 \u00c2\u00b5m\n4. Bore locations jumped even though a second CMM found the parts unchanged\n\n### Intervention\nQuarantine post-crash measurements, requalify or replace the stylus, and remeasure the suspect housings on the same CMM.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4140,7 +4140,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.523355+00:00",
+      "timestamp": "2026-12-25T11:20:38.310770+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-030",
@@ -4212,7 +4212,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.523524+00:00",
+      "timestamp": "2026-12-25T11:20:38.311622+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-031",
@@ -4284,7 +4284,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.523721+00:00",
+      "timestamp": "2026-12-25T11:20:38.312417+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-032",
@@ -4356,24 +4356,24 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.524237+00:00",
+      "timestamp": "2026-12-25T11:20:38.315300+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-001",
         "mode": "text",
         "root_cause": "The researcher did not vortex the glycerol stock before inoculating. In a bacterial glycerol stock, cells settle to the bottom during freezing because glycerol (density ~1.26 g/mL) is denser than LB. Sampling from the top of the frozen stock transferred mostly glycerol with very few bacterial cells, resulting in an extremely low starting inoculum.",
         "causal_chain": [
-          "Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing",
+          "Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing",
           "In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol",
           "Researcher scraped from the top, transferring mostly glycerol with very few cells",
           "Extremely low starting inoculum in 5 mL overnight culture",
           "Overnight culture reached only OD 0.12 instead of expected >2.0",
           "1:100 dilution into 500 mL gave starting OD of ~0.001",
-          "Main culture grew extremely slowly \u2014 only reached OD 0.08 after 8 hours",
-          "Induction at OD 0.08 produced negligible protein \u2014 too few cells"
+          "Main culture grew extremely slowly \u00e2\u20ac\u201d only reached OD 0.08 after 8 hours",
+          "Induction at OD 0.08 produced negligible protein \u00e2\u20ac\u201d too few cells"
         ],
         "intervention": "Thaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture. If overnight culture reaches OD > 2.0 and subsequent expression yields the expected protein, the diagnosis is confirmed.",
-        "raw_response": "### Root Cause\nThe researcher did not vortex the glycerol stock before inoculating. In a bacterial glycerol stock, cells settle to the bottom during freezing because glycerol (density ~1.26 g/mL) is denser than LB. Sampling from the top of the frozen stock transferred mostly glycerol with very few bacterial cells, resulting in an extremely low starting inoculum.\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n5. Overnight culture reached only OD 0.12 instead of expected >2.0\n6. 1:100 dilution into 500 mL gave starting OD of ~0.001\n7. Main culture grew extremely slowly \u2014 only reached OD 0.08 after 8 hours\n8. Induction at OD 0.08 produced negligible protein \u2014 too few cells\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture. If overnight culture reaches OD > 2.0 and subsequent expression yields the expected protein, the diagnosis is confirmed.\n",
+        "raw_response": "### Root Cause\nThe researcher did not vortex the glycerol stock before inoculating. In a bacterial glycerol stock, cells settle to the bottom during freezing because glycerol (density ~1.26 g/mL) is denser than LB. Sampling from the top of the frozen stock transferred mostly glycerol with very few bacterial cells, resulting in an extremely low starting inoculum.\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n5. Overnight culture reached only OD 0.12 instead of expected >2.0\n6. 1:100 dilution into 500 mL gave starting OD of ~0.001\n7. Main culture grew extremely slowly \u00e2\u20ac\u201d only reached OD 0.08 after 8 hours\n8. Induction at OD 0.08 produced negligible protein \u00e2\u20ac\u201d too few cells\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture. If overnight culture reaches OD > 2.0 and subsequent expression yields the expected protein, the diagnosis is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4432,7 +4432,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.525146+00:00",
+      "timestamp": "2026-12-25T11:20:38.319773+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-004",
@@ -4441,14 +4441,14 @@
         "causal_chain": [
           "Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug",
           "During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)",
-          "Once the reaction was running at 70\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack",
+          "Once the reaction was running at 70\u00c2\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack",
           "O2 diffusing into the reaction headspace dissolved into the THF/aqueous solvent system and contacted the Pd(PPh3)4 catalyst",
           "Triphenylphosphine ligands on Pd(PPh3)4 were oxidized to O=PPh3, progressively stripping the catalyst of its stabilizing ligands",
           "Unligated Pd(0) atoms aggregated into Pd black nanoparticles (visible as black precipitate), which are catalytically inactive for cross-coupling",
-          "Without active catalyst, the Suzuki coupling could not proceed \u2014 81% starting material was recovered unreacted with only 4.3% trace product formed in the initial period before catalyst decomposition"
+          "Without active catalyst, the Suzuki coupling could not proceed \u00e2\u20ac\u201d 81% starting material was recovered unreacted with only 4.3% trace product formed in the initial period before catalyst decomposition"
         ],
-        "intervention": "(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u2014 a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase. (2) Regrease all stopcocks with fresh Apiezon H grease and retest. (3) Repeat the Suzuki coupling on the serviced Schlenk line with fresh Pd(PPh3)4. As a positive control, run a parallel reaction in a properly tested glovebox to confirm the reagents and protocol are otherwise correct.\n",
-        "raw_response": "### Root Cause\nA hairline crack in the stopcock grease seal on the Schlenk line (stopcock #3, connected to the reaction flask) allowed slow diffusion of atmospheric oxygen into the nominally inert reaction environment. The Pd(PPh3)4 catalyst, which requires strict anaerobic conditions, was progressively oxidized: first the triphenylphosphine ligands were oxidized to triphenylphosphine oxide (O=PPh3), stripping the ligands from Pd. The resulting unligated Pd(0) then aggregated into catalytically inactive Pd black nanoparticles.\n\n\n### Causal Chain\n1. Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug\n2. During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)\n3. Once the reaction was running at 70\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack\n4. O2 diffusing into the reaction headspace dissolved into the THF/aqueous solvent system and contacted the Pd(PPh3)4 catalyst\n5. Triphenylphosphine ligands on Pd(PPh3)4 were oxidized to O=PPh3, progressively stripping the catalyst of its stabilizing ligands\n6. Unligated Pd(0) atoms aggregated into Pd black nanoparticles (visible as black precipitate), which are catalytically inactive for cross-coupling\n7. Without active catalyst, the Suzuki coupling could not proceed \u2014 81% starting material was recovered unreacted with only 4.3% trace product formed in the initial period before catalyst decomposition\n\n### Intervention\n(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u2014 a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase. (2) Regrease all stopcocks with fresh Apiezon H grease and retest. (3) Repeat the Suzuki coupling on the serviced Schlenk line with fresh Pd(PPh3)4. As a positive control, run a parallel reaction in a properly tested glovebox to confirm the reagents and protocol are otherwise correct.\n\n",
+        "intervention": "(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u00e2\u20ac\u201d a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase. (2) Regrease all stopcocks with fresh Apiezon H grease and retest. (3) Repeat the Suzuki coupling on the serviced Schlenk line with fresh Pd(PPh3)4. As a positive control, run a parallel reaction in a properly tested glovebox to confirm the reagents and protocol are otherwise correct.\n",
+        "raw_response": "### Root Cause\nA hairline crack in the stopcock grease seal on the Schlenk line (stopcock #3, connected to the reaction flask) allowed slow diffusion of atmospheric oxygen into the nominally inert reaction environment. The Pd(PPh3)4 catalyst, which requires strict anaerobic conditions, was progressively oxidized: first the triphenylphosphine ligands were oxidized to triphenylphosphine oxide (O=PPh3), stripping the ligands from Pd. The resulting unligated Pd(0) then aggregated into catalytically inactive Pd black nanoparticles.\n\n\n### Causal Chain\n1. Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug\n2. During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)\n3. Once the reaction was running at 70\u00c2\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack\n4. O2 diffusing into the reaction headspace dissolved into the THF/aqueous solvent system and contacted the Pd(PPh3)4 catalyst\n5. Triphenylphosphine ligands on Pd(PPh3)4 were oxidized to O=PPh3, progressively stripping the catalyst of its stabilizing ligands\n6. Unligated Pd(0) atoms aggregated into Pd black nanoparticles (visible as black precipitate), which are catalytically inactive for cross-coupling\n7. Without active catalyst, the Suzuki coupling could not proceed \u00e2\u20ac\u201d 81% starting material was recovered unreacted with only 4.3% trace product formed in the initial period before catalyst decomposition\n\n### Intervention\n(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u00e2\u20ac\u201d a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase. (2) Regrease all stopcocks with fresh Apiezon H grease and retest. (3) Repeat the Suzuki coupling on the serviced Schlenk line with fresh Pd(PPh3)4. As a positive control, run a parallel reaction in a properly tested glovebox to confirm the reagents and protocol are otherwise correct.\n\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4507,7 +4507,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.525418+00:00",
+      "timestamp": "2026-12-25T11:20:38.321105+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-006",
@@ -4581,7 +4581,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.525695+00:00",
+      "timestamp": "2026-12-25T11:20:38.322373+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-007",
@@ -4655,7 +4655,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.525939+00:00",
+      "timestamp": "2026-12-25T11:20:38.323639+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-008",
@@ -4729,7 +4729,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.526198+00:00",
+      "timestamp": "2026-12-25T11:20:38.324771+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-009",
@@ -4803,7 +4803,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.526503+00:00",
+      "timestamp": "2026-12-25T11:20:38.326376+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-011",
@@ -4877,7 +4877,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.526816+00:00",
+      "timestamp": "2026-12-25T11:20:38.327942+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-012",
@@ -4933,7 +4933,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.154,
+          "evidence_grounding": 0.153,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -4951,7 +4951,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.527106+00:00",
+      "timestamp": "2026-12-25T11:20:38.329320+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-013",
@@ -5025,7 +5025,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.527390+00:00",
+      "timestamp": "2026-12-25T11:20:38.330711+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-015",
@@ -5099,7 +5099,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.527686+00:00",
+      "timestamp": "2026-12-25T11:20:38.332134+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-017",
@@ -5173,7 +5173,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.527931+00:00",
+      "timestamp": "2026-12-25T11:20:38.333303+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-018",
@@ -5246,7 +5246,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.528201+00:00",
+      "timestamp": "2026-12-25T11:20:38.334534+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-019",
@@ -5319,7 +5319,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.528450+00:00",
+      "timestamp": "2026-12-25T11:20:38.335729+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-020",
@@ -5392,7 +5392,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.528650+00:00",
+      "timestamp": "2026-12-25T11:20:38.336600+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-021",
@@ -5464,7 +5464,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.528847+00:00",
+      "timestamp": "2026-12-25T11:20:38.337512+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-022",
@@ -5536,7 +5536,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.529022+00:00",
+      "timestamp": "2026-12-25T11:20:38.338355+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-023",
@@ -5608,7 +5608,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.529204+00:00",
+      "timestamp": "2026-12-25T11:20:38.339284+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-024",
@@ -5680,7 +5680,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.529376+00:00",
+      "timestamp": "2026-12-25T11:20:38.340069+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-025",
@@ -5752,7 +5752,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.529556+00:00",
+      "timestamp": "2026-12-25T11:20:38.340857+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-026",
@@ -5824,7 +5824,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.530089+00:00",
+      "timestamp": "2026-12-25T11:20:38.343435+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-001",
@@ -5833,7 +5833,7 @@
         "causal_chain": [
           "Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks",
           "The nearby CO2 incubator vented CO2 into the ambient air on the bench",
-          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)",
+          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)",
           "Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5",
           "At pH 6.5, the imidazole side chains of the 6xHis-tag become protonated (pKa ~6.0)",
           "Protonated histidine residues cannot coordinate Ni2+ ions on the NTA resin",
@@ -5841,7 +5841,7 @@
           "Result: very low yield (0.3 mg vs expected 5+ mg) and poor purity in elution fractions"
         ],
         "intervention": "Re-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use. Rerun the entire purification with the fresh buffer. If yield recovers to >5 mg/L at >90% purity, the diagnosis is confirmed.",
-        "raw_response": "### Root Cause\nLysis buffer pH drifted from 8.0 to approximately 6.5 due to CO2 absorption from the nearby incubator over 3 weeks of storage at room temperature. At pH 6.5, the histidine residues in the 6xHis-tag become protonated and cannot coordinate Ni2+ ions, causing the protein to flow through the column.\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n5. At pH 6.5, the imidazole side chains of the 6xHis-tag become protonated (pKa ~6.0)\n6. Protonated histidine residues cannot coordinate Ni2+ ions on the NTA resin\n7. The His-tagged protein flowed through the column without binding\n8. Result: very low yield (0.3 mg vs expected 5+ mg) and poor purity in elution fractions\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use. Rerun the entire purification with the fresh buffer. If yield recovers to >5 mg/L at >90% purity, the diagnosis is confirmed.\n",
+        "raw_response": "### Root Cause\nLysis buffer pH drifted from 8.0 to approximately 6.5 due to CO2 absorption from the nearby incubator over 3 weeks of storage at room temperature. At pH 6.5, the histidine residues in the 6xHis-tag become protonated and cannot coordinate Ni2+ ions, causing the protein to flow through the column.\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n5. At pH 6.5, the imidazole side chains of the 6xHis-tag become protonated (pKa ~6.0)\n6. Protonated histidine residues cannot coordinate Ni2+ ions on the NTA resin\n7. The His-tagged protein flowed through the column without binding\n8. Result: very low yield (0.3 mg vs expected 5+ mg) and poor purity in elution fractions\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use. Rerun the entire purification with the fresh buffer. If yield recovers to >5 mg/L at >90% purity, the diagnosis is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5900,23 +5900,23 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.530525+00:00",
+      "timestamp": "2026-12-25T11:20:38.345680+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-002",
         "mode": "text",
-        "root_cause": "PCR primers degraded due to improper storage \u2014 diluted working stocks (10 \u00b5M) stored at 4\u00b0C for 4 months with ~15 freeze-thaw cycles. Oligonucleotide primers at low concentration in aqueous solution degrade via depurination and hydrolysis at 4\u00b0C over months.",
+        "root_cause": "PCR primers degraded due to improper storage \u00e2\u20ac\u201d diluted working stocks (10 \u00c2\u00b5M) stored at 4\u00c2\u00b0C for 4 months with ~15 freeze-thaw cycles. Oligonucleotide primers at low concentration in aqueous solution degrade via depurination and hydrolysis at 4\u00c2\u00b0C over months.",
         "causal_chain": [
-          "Primer working stocks (10 \u00b5M) were stored at 4\u00b0C instead of -20\u00b0C",
-          "At 4\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis",
+          "Primer working stocks (10 \u00c2\u00b5M) were stored at 4\u00c2\u00b0C instead of -20\u00c2\u00b0C",
+          "At 4\u00c2\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis",
           "Multiple freeze-thaw cycles (~15) further accelerated degradation",
-          "After 4 months, primers are substantially degraded \u2014 shortened fragments and modified bases",
+          "After 4 months, primers are substantially degraded \u00e2\u20ac\u201d shortened fragments and modified bases",
           "Degraded primers cannot anneal specifically to template at the annealing temperature",
-          "No amplification occurs \u2014 blank gel lanes",
+          "No amplification occurs \u00e2\u20ac\u201d blank gel lanes",
           "Fresh primers from concentrated frozen stock work perfectly, confirming primer-specific failure"
         ],
-        "intervention": "Order fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00b0C). Rerun PCR with fresh working stocks. If amplification succeeds, primer degradation is confirmed.",
-        "raw_response": "### Root Cause\nPCR primers degraded due to improper storage \u2014 diluted working stocks (10 \u00b5M) stored at 4\u00b0C for 4 months with ~15 freeze-thaw cycles. Oligonucleotide primers at low concentration in aqueous solution degrade via depurination and hydrolysis at 4\u00b0C over months.\n\n### Causal Chain\n1. Primer working stocks (10 \u00b5M) were stored at 4\u00b0C instead of -20\u00b0C\n2. At 4\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis\n3. Multiple freeze-thaw cycles (~15) further accelerated degradation\n4. After 4 months, primers are substantially degraded \u2014 shortened fragments and modified bases\n5. Degraded primers cannot anneal specifically to template at the annealing temperature\n6. No amplification occurs \u2014 blank gel lanes\n7. Fresh primers from concentrated frozen stock work perfectly, confirming primer-specific failure\n\n### Intervention\nOrder fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00b0C). Rerun PCR with fresh working stocks. If amplification succeeds, primer degradation is confirmed.\n",
+        "intervention": "Order fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00c2\u00b0C). Rerun PCR with fresh working stocks. If amplification succeeds, primer degradation is confirmed.",
+        "raw_response": "### Root Cause\nPCR primers degraded due to improper storage \u00e2\u20ac\u201d diluted working stocks (10 \u00c2\u00b5M) stored at 4\u00c2\u00b0C for 4 months with ~15 freeze-thaw cycles. Oligonucleotide primers at low concentration in aqueous solution degrade via depurination and hydrolysis at 4\u00c2\u00b0C over months.\n\n### Causal Chain\n1. Primer working stocks (10 \u00c2\u00b5M) were stored at 4\u00c2\u00b0C instead of -20\u00c2\u00b0C\n2. At 4\u00c2\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis\n3. Multiple freeze-thaw cycles (~15) further accelerated degradation\n4. After 4 months, primers are substantially degraded \u00e2\u20ac\u201d shortened fragments and modified bases\n5. Degraded primers cannot anneal specifically to template at the annealing temperature\n6. No amplification occurs \u00e2\u20ac\u201d blank gel lanes\n7. Fresh primers from concentrated frozen stock work perfectly, confirming primer-specific failure\n\n### Intervention\nOrder fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00c2\u00b0C). Rerun PCR with fresh working stocks. If amplification succeeds, primer degradation is confirmed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5957,7 +5957,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.114,
+          "evidence_grounding": 0.121,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -5975,23 +5975,23 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.531361+00:00",
+      "timestamp": "2026-12-25T11:20:38.349882+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-004",
         "mode": "text",
-        "root_cause": "The THF solvent contained ~1,850 ppm water (37\u00d7 the acceptable limit of <50 ppm for Grignard chemistry). The moisture entered the Sure/Seal bottle through the compromised septum, which had been punctured ~40 times over 14 months. Atmospheric moisture (exacerbated by 65\u201370% RH in the lab) diffused through the damaged septum. The water protonated the phenylmagnesium bromide as it formed (PhMgBr + H\u2082O \u2192 PhH + Mg(OH)Br), converting it to benzene and destroying the Grignard reagent before it could react with benzaldehyde.\n",
+        "root_cause": "The THF solvent contained ~1,850 ppm water (37\u00c3\u2014 the acceptable limit of <50 ppm for Grignard chemistry). The moisture entered the Sure/Seal bottle through the compromised septum, which had been punctured ~40 times over 14 months. Atmospheric moisture (exacerbated by 65\u00e2\u20ac\u201c70% RH in the lab) diffused through the damaged septum. The water protonated the phenylmagnesium bromide as it formed (PhMgBr + H\u00e2\u201a\u201aO \u00e2\u2020\u2019 PhH + Mg(OH)Br), converting it to benzene and destroying the Grignard reagent before it could react with benzaldehyde.\n",
         "causal_chain": [
           "Sure/Seal THF bottle septum degraded after ~40 punctures over 14 months, creating micro-channels for atmospheric moisture ingress",
           "Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum",
           "THF water content rose from <50 ppm (specification) to 1,850 ppm",
-          "During Grignard formation, water in THF reacts with PhMgBr as fast as it forms: PhMgBr + H\u2082O \u2192 C\u2086H\u2086 + Mg(OH)Br",
-          "Grignard reagent is consumed by protonolysis, producing benzene (observed by NMR at \u03b4 7.36 and GC-MS at m/z 78)",
-          "Without functional Grignard reagent, benzaldehyde remains unreacted (observed by NMR at \u03b4 9.98 and GC-MS at m/z 106)",
-          "No diphenylmethanol product is formed \u2014 reaction yields only benzene, unreacted benzaldehyde, and trace byproducts"
+          "During Grignard formation, water in THF reacts with PhMgBr as fast as it forms: PhMgBr + H\u00e2\u201a\u201aO \u00e2\u2020\u2019 C\u00e2\u201a\u2020H\u00e2\u201a\u2020 + Mg(OH)Br",
+          "Grignard reagent is consumed by protonolysis, producing benzene (observed by NMR at \u00ce\u00b4 7.36 and GC-MS at m/z 78)",
+          "Without functional Grignard reagent, benzaldehyde remains unreacted (observed by NMR at \u00ce\u00b4 9.98 and GC-MS at m/z 106)",
+          "No diphenylmethanol product is formed \u00e2\u20ac\u201d reaction yields only benzene, unreacted benzaldehyde, and trace byproducts"
         ],
-        "intervention": "Repeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u2014 the ketyl radical should turn deep purple, confirming dryness). Verify water content is <50 ppm by Karl Fischer titration before use. All other conditions (Mg turnings, bromobenzene, benzaldehyde, glassware prep) remain identical. If the root cause is correct, the reaction should produce diphenylmethanol in \u226570% yield with the correct NMR spectrum (singlet at \u03b4 5.76).\n",
-        "raw_response": "### Root Cause\nThe THF solvent contained ~1,850 ppm water (37\u00d7 the acceptable limit of <50 ppm for Grignard chemistry). The moisture entered the Sure/Seal bottle through the compromised septum, which had been punctured ~40 times over 14 months. Atmospheric moisture (exacerbated by 65\u201370% RH in the lab) diffused through the damaged septum. The water protonated the phenylmagnesium bromide as it formed (PhMgBr + H\u2082O \u2192 PhH + Mg(OH)Br), converting it to benzene and destroying the Grignard reagent before it could react with benzaldehyde.\n\n\n### Causal Chain\n1. Sure/Seal THF bottle septum degraded after ~40 punctures over 14 months, creating micro-channels for atmospheric moisture ingress\n2. Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum\n3. THF water content rose from <50 ppm (specification) to 1,850 ppm\n4. During Grignard formation, water in THF reacts with PhMgBr as fast as it forms: PhMgBr + H\u2082O \u2192 C\u2086H\u2086 + Mg(OH)Br\n5. Grignard reagent is consumed by protonolysis, producing benzene (observed by NMR at \u03b4 7.36 and GC-MS at m/z 78)\n6. Without functional Grignard reagent, benzaldehyde remains unreacted (observed by NMR at \u03b4 9.98 and GC-MS at m/z 106)\n7. No diphenylmethanol product is formed \u2014 reaction yields only benzene, unreacted benzaldehyde, and trace byproducts\n\n### Intervention\nRepeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u2014 the ketyl radical should turn deep purple, confirming dryness). Verify water content is <50 ppm by Karl Fischer titration before use. All other conditions (Mg turnings, bromobenzene, benzaldehyde, glassware prep) remain identical. If the root cause is correct, the reaction should produce diphenylmethanol in \u226570% yield with the correct NMR spectrum (singlet at \u03b4 5.76).\n\n",
+        "intervention": "Repeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u00e2\u20ac\u201d the ketyl radical should turn deep purple, confirming dryness). Verify water content is <50 ppm by Karl Fischer titration before use. All other conditions (Mg turnings, bromobenzene, benzaldehyde, glassware prep) remain identical. If the root cause is correct, the reaction should produce diphenylmethanol in \u00e2\u2030\u00a570% yield with the correct NMR spectrum (singlet at \u00ce\u00b4 5.76).\n",
+        "raw_response": "### Root Cause\nThe THF solvent contained ~1,850 ppm water (37\u00c3\u2014 the acceptable limit of <50 ppm for Grignard chemistry). The moisture entered the Sure/Seal bottle through the compromised septum, which had been punctured ~40 times over 14 months. Atmospheric moisture (exacerbated by 65\u00e2\u20ac\u201c70% RH in the lab) diffused through the damaged septum. The water protonated the phenylmagnesium bromide as it formed (PhMgBr + H\u00e2\u201a\u201aO \u00e2\u2020\u2019 PhH + Mg(OH)Br), converting it to benzene and destroying the Grignard reagent before it could react with benzaldehyde.\n\n\n### Causal Chain\n1. Sure/Seal THF bottle septum degraded after ~40 punctures over 14 months, creating micro-channels for atmospheric moisture ingress\n2. Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum\n3. THF water content rose from <50 ppm (specification) to 1,850 ppm\n4. During Grignard formation, water in THF reacts with PhMgBr as fast as it forms: PhMgBr + H\u00e2\u201a\u201aO \u00e2\u2020\u2019 C\u00e2\u201a\u2020H\u00e2\u201a\u2020 + Mg(OH)Br\n5. Grignard reagent is consumed by protonolysis, producing benzene (observed by NMR at \u00ce\u00b4 7.36 and GC-MS at m/z 78)\n6. Without functional Grignard reagent, benzaldehyde remains unreacted (observed by NMR at \u00ce\u00b4 9.98 and GC-MS at m/z 106)\n7. No diphenylmethanol product is formed \u00e2\u20ac\u201d reaction yields only benzene, unreacted benzaldehyde, and trace byproducts\n\n### Intervention\nRepeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u00e2\u20ac\u201d the ketyl radical should turn deep purple, confirming dryness). Verify water content is <50 ppm by Karl Fischer titration before use. All other conditions (Mg turnings, bromobenzene, benzaldehyde, glassware prep) remain identical. If the root cause is correct, the reaction should produce diphenylmethanol in \u00e2\u2030\u00a570% yield with the correct NMR spectrum (singlet at \u00ce\u00b4 5.76).\n\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -6032,7 +6032,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.12,
+          "evidence_grounding": 0.123,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -6050,7 +6050,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.531774+00:00",
+      "timestamp": "2026-12-25T11:20:38.351861+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-009",
@@ -6125,7 +6125,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.532168+00:00",
+      "timestamp": "2026-12-25T11:20:38.353624+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-010",
@@ -6200,7 +6200,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.532523+00:00",
+      "timestamp": "2026-12-25T11:20:38.355106+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-011",
@@ -6274,7 +6274,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.532831+00:00",
+      "timestamp": "2026-12-25T11:20:38.356602+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-012",
@@ -6348,7 +6348,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.533098+00:00",
+      "timestamp": "2026-12-25T11:20:38.357814+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-013",
@@ -6422,7 +6422,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.533323+00:00",
+      "timestamp": "2026-12-25T11:20:38.358882+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-014",
@@ -6495,7 +6495,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.533657+00:00",
+      "timestamp": "2026-12-25T11:20:38.361277+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-018",
@@ -6551,7 +6551,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.139,
+          "evidence_grounding": 0.138,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -6569,7 +6569,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.533986+00:00",
+      "timestamp": "2026-12-25T11:20:38.362958+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-020",
@@ -6625,7 +6625,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.16,
+          "evidence_grounding": 0.159,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -6643,7 +6643,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.534302+00:00",
+      "timestamp": "2026-12-25T11:20:38.364468+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-021",
@@ -6717,7 +6717,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.534615+00:00",
+      "timestamp": "2026-12-25T11:20:38.366035+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-022",
@@ -6791,7 +6791,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.534908+00:00",
+      "timestamp": "2026-12-25T11:20:38.367405+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-023",
@@ -6865,7 +6865,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.535191+00:00",
+      "timestamp": "2026-12-25T11:20:38.368811+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-024",
@@ -6939,7 +6939,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.535422+00:00",
+      "timestamp": "2026-12-25T11:20:38.369947+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-025",
@@ -7012,7 +7012,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.535612+00:00",
+      "timestamp": "2026-12-25T11:20:38.370777+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-026",
@@ -7084,7 +7084,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.535807+00:00",
+      "timestamp": "2026-12-25T11:20:38.371710+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-027",
@@ -7156,7 +7156,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.535981+00:00",
+      "timestamp": "2026-12-25T11:20:38.372587+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-028",
@@ -7228,7 +7228,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.536159+00:00",
+      "timestamp": "2026-12-25T11:20:38.373427+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-029",

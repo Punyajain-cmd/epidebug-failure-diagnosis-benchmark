@@ -14,8 +14,8 @@ def test_export_writes_public_inputs_without_gold(tmp_path: Path):
     assert summary["splits"] == {"core": 19, "development": 38, "held_out": 42}
     assert summary["expert_validated"] == 0
 
-    cases = [json.loads(line) for line in (tmp_path / "cases.jsonl").read_text().splitlines()]
-    inputs = [json.loads(line) for line in (tmp_path / "inputs.jsonl").read_text().splitlines()]
+    cases = [json.loads(line) for line in (tmp_path / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
+    inputs = [json.loads(line) for line in (tmp_path / "inputs.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(cases) == len(inputs) == 99
     assert "ground_truth" in cases[0]
     assert all("ground_truth" not in row and "scoring" not in row for row in inputs)

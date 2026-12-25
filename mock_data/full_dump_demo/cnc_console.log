@@ -1,0 +1,4 @@
+﻿[12:01:02] TOOL_CHANGE OK T04
+[12:14:18] WARN: spindle load 78% sustained >30s
+[12:15:02] ALARM: dimensional drift bore undersize -0.18mm
+[12:15:03] HOLD: program paused by operator

@@ -9,6 +9,7 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
+from epidebug.engine.awareness import AuditReport, MistakeRecord
 from epidebug.schema import Diagnosis, ExperimentInput, TestCase
 
 
@@ -36,12 +37,21 @@ class DiagnosisSession(BaseModel):
     case_id: Optional[str] = None
     title: str = "Untitled session"
     experiment: Optional[ExperimentInput] = None
+    # Visible catalog text only. Never the benchmark answer.
+    case_record: str = ""
+    # Observed catalog results only. Protocol plans are not observations.
+    observed_record: str = ""
     extra_information: list[str] = Field(default_factory=list)
     rejected: dict[str, str] = Field(default_factory=dict)
     followups: list[FollowUpRecord] = Field(default_factory=list)
     diagnosis: Optional[Diagnosis] = None
     history: list[dict[str, Any]] = Field(default_factory=list)
     messages: list[ChatMessage] = Field(default_factory=list)
+    # External check state. Not an internal signal from the model that diagnosed.
+    mistake_log: list[MistakeRecord] = Field(default_factory=list)
+    last_audit: Optional[AuditReport] = None
+    audit_trail: list[AuditReport] = Field(default_factory=list)
+    correction_state: str = "not_run"
 
 
 class SessionStore:

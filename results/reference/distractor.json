@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "model": "distractor",
   "mode": "text",
-  "timestamp": "2026-12-23T12:10:47.620944+00:00",
+  "timestamp": "2026-12-25T11:20:38.905796+00:00",
   "total_cases": 99,
   "reference_model": true,
   "results": [
@@ -12,7 +12,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.599913+00:00",
+      "timestamp": "2026-12-25T11:20:38.800614+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-014",
@@ -64,7 +64,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.028,
+          "evidence_grounding": 0.027,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -82,7 +82,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.600194+00:00",
+      "timestamp": "2026-12-25T11:20:38.801992+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-017",
@@ -134,7 +134,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.064,
+          "evidence_grounding": 0.063,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -152,7 +152,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.600446+00:00",
+      "timestamp": "2026-12-25T11:20:38.803188+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-019",
@@ -222,7 +222,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.600835+00:00",
+      "timestamp": "2026-12-25T11:20:38.804879+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-003",
@@ -292,18 +292,18 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.601530+00:00",
+      "timestamp": "2026-12-25T11:20:38.807980+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-005",
         "mode": "text",
-        "root_cause": "Material was not properly heat-treated \u2014 lower yield strength than specified",
+        "root_cause": "Material was not properly heat-treated \u00e2\u20ac\u201d lower yield strength than specified",
         "causal_chain": [
-          "Material was not properly heat-treated \u2014 lower yield strength than specified occurred",
+          "Material was not properly heat-treated \u00e2\u20ac\u201d lower yield strength than specified occurred",
           "The suspected alternative caused the observed failure"
         ],
-        "intervention": "Change or replace the factor associated with: Material was not properly heat-treated \u2014 lower yield strength than specified.",
-        "raw_response": "### Root Cause\nMaterial was not properly heat-treated \u2014 lower yield strength than specified\n\n### Causal Chain\n1. Material was not properly heat-treated \u2014 lower yield strength than specified occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: Material was not properly heat-treated \u2014 lower yield strength than specified.\n",
+        "intervention": "Change or replace the factor associated with: Material was not properly heat-treated \u00e2\u20ac\u201d lower yield strength than specified.",
+        "raw_response": "### Root Cause\nMaterial was not properly heat-treated \u00e2\u20ac\u201d lower yield strength than specified\n\n### Causal Chain\n1. Material was not properly heat-treated \u00e2\u20ac\u201d lower yield strength than specified occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: Material was not properly heat-treated \u00e2\u20ac\u201d lower yield strength than specified.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -318,10 +318,10 @@
         "model_name": "distractor",
         "mode": "text",
         "root_cause_score": {
-          "score": 0.0,
+          "score": 0.25,
           "weight": 0.3,
-          "weighted_score": 0.0,
-          "rationale": "Root cause not identified or completely incorrect."
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
         },
         "causal_chain_score": {
           "score": 0.0,
@@ -335,7 +335,7 @@
           "weighted_score": 0.0,
           "rationale": "Intervention does not address the identified root cause."
         },
-        "final_score": 0.0,
+        "final_score": 0.075,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 20,
@@ -344,7 +344,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.01,
+          "evidence_grounding": 0.013,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -362,7 +362,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.601833+00:00",
+      "timestamp": "2026-12-25T11:20:38.809420+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-009",
@@ -432,7 +432,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.602018+00:00",
+      "timestamp": "2026-12-25T11:20:38.810349+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-010",
@@ -502,7 +502,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.602226+00:00",
+      "timestamp": "2026-12-25T11:20:38.811263+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-011",
@@ -572,7 +572,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.602408+00:00",
+      "timestamp": "2026-12-25T11:20:38.812137+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-012",
@@ -642,7 +642,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.602603+00:00",
+      "timestamp": "2026-12-25T11:20:38.813063+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-013",
@@ -712,7 +712,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.602800+00:00",
+      "timestamp": "2026-12-25T11:20:38.814415+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-015",
@@ -782,7 +782,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.602994+00:00",
+      "timestamp": "2026-12-25T11:20:38.815421+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-019",
@@ -852,7 +852,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.603224+00:00",
+      "timestamp": "2026-12-25T11:20:38.816407+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-020",
@@ -922,7 +922,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.603454+00:00",
+      "timestamp": "2026-12-25T11:20:38.817555+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-021",
@@ -992,7 +992,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.603631+00:00",
+      "timestamp": "2026-12-25T11:20:38.818413+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-022",
@@ -1062,7 +1062,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.603767+00:00",
+      "timestamp": "2026-12-25T11:20:38.819140+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-023",
@@ -1132,7 +1132,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.603926+00:00",
+      "timestamp": "2026-12-25T11:20:38.819963+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-024",
@@ -1202,7 +1202,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.604074+00:00",
+      "timestamp": "2026-12-25T11:20:38.820696+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-025",
@@ -1272,7 +1272,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.604202+00:00",
+      "timestamp": "2026-12-25T11:20:38.821366+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-026",
@@ -1342,7 +1342,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.604340+00:00",
+      "timestamp": "2026-12-25T11:20:38.822026+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-027",
@@ -1412,7 +1412,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.604470+00:00",
+      "timestamp": "2026-12-25T11:20:38.822735+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-028",
@@ -1482,7 +1482,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.604623+00:00",
+      "timestamp": "2026-12-25T11:20:38.823404+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-029",
@@ -1552,7 +1552,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.604760+00:00",
+      "timestamp": "2026-12-25T11:20:38.824058+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-030",
@@ -1622,7 +1622,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.604928+00:00",
+      "timestamp": "2026-12-25T11:20:38.824794+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-031",
@@ -1692,7 +1692,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.605065+00:00",
+      "timestamp": "2026-12-25T11:20:38.825477+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-032",
@@ -1762,7 +1762,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.605270+00:00",
+      "timestamp": "2026-12-25T11:20:38.826479+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-016",
@@ -1832,7 +1832,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.605480+00:00",
+      "timestamp": "2026-12-25T11:20:38.827562+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-018",
@@ -1902,7 +1902,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.605781+00:00",
+      "timestamp": "2026-12-25T11:20:38.829230+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-015",
@@ -1972,7 +1972,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.605957+00:00",
+      "timestamp": "2026-12-25T11:20:38.830040+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-016",
@@ -2042,7 +2042,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.606175+00:00",
+      "timestamp": "2026-12-25T11:20:38.831069+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-017",
@@ -2112,7 +2112,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.606382+00:00",
+      "timestamp": "2026-12-25T11:20:38.832052+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-018",
@@ -2182,7 +2182,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.606589+00:00",
+      "timestamp": "2026-12-25T11:20:38.833066+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-020",
@@ -2252,7 +2252,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.606806+00:00",
+      "timestamp": "2026-12-25T11:20:38.834085+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-023",
@@ -2322,18 +2322,18 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.607114+00:00",
+      "timestamp": "2026-12-25T11:20:38.835537+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-010",
         "mode": "text",
-        "root_cause": "Glycerol stock is dead \u2014 no viable cells",
+        "root_cause": "Glycerol stock is dead \u00e2\u20ac\u201d no viable cells",
         "causal_chain": [
-          "Glycerol stock is dead \u2014 no viable cells occurred",
+          "Glycerol stock is dead \u00e2\u20ac\u201d no viable cells occurred",
           "The suspected alternative caused the observed failure"
         ],
-        "intervention": "Change or replace the factor associated with: Glycerol stock is dead \u2014 no viable cells.",
-        "raw_response": "### Root Cause\nGlycerol stock is dead \u2014 no viable cells\n\n### Causal Chain\n1. Glycerol stock is dead \u2014 no viable cells occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: Glycerol stock is dead \u2014 no viable cells.\n",
+        "intervention": "Change or replace the factor associated with: Glycerol stock is dead \u00e2\u20ac\u201d no viable cells.",
+        "raw_response": "### Root Cause\nGlycerol stock is dead \u00e2\u20ac\u201d no viable cells\n\n### Causal Chain\n1. Glycerol stock is dead \u00e2\u20ac\u201d no viable cells occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: Glycerol stock is dead \u00e2\u20ac\u201d no viable cells.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2374,7 +2374,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.031,
+          "evidence_grounding": 0.039,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2392,7 +2392,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.607308+00:00",
+      "timestamp": "2026-12-25T11:20:38.836565+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-014",
@@ -2462,7 +2462,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.607531+00:00",
+      "timestamp": "2026-12-25T11:20:38.837666+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-016",
@@ -2514,7 +2514,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.035,
+          "evidence_grounding": 0.034,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2532,18 +2532,18 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.607863+00:00",
+      "timestamp": "2026-12-25T11:20:38.839551+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-015",
         "mode": "text",
-        "root_cause": "IPTG induction failure \u2014 protein not expressed",
+        "root_cause": "IPTG induction failure \u00e2\u20ac\u201d protein not expressed",
         "causal_chain": [
-          "IPTG induction failure \u2014 protein not expressed occurred",
+          "IPTG induction failure \u00e2\u20ac\u201d protein not expressed occurred",
           "The suspected alternative caused the observed failure"
         ],
-        "intervention": "Change or replace the factor associated with: IPTG induction failure \u2014 protein not expressed.",
-        "raw_response": "### Root Cause\nIPTG induction failure \u2014 protein not expressed\n\n### Causal Chain\n1. IPTG induction failure \u2014 protein not expressed occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: IPTG induction failure \u2014 protein not expressed.\n",
+        "intervention": "Change or replace the factor associated with: IPTG induction failure \u00e2\u20ac\u201d protein not expressed.",
+        "raw_response": "### Root Cause\nIPTG induction failure \u00e2\u20ac\u201d protein not expressed\n\n### Causal Chain\n1. IPTG induction failure \u00e2\u20ac\u201d protein not expressed occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: IPTG induction failure \u00e2\u20ac\u201d protein not expressed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2584,7 +2584,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.024,
+          "evidence_grounding": 0.03,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2602,7 +2602,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.608132+00:00",
+      "timestamp": "2026-12-25T11:20:38.841024+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-016",
@@ -2672,7 +2672,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.608338+00:00",
+      "timestamp": "2026-12-25T11:20:38.842069+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-017",
@@ -2742,7 +2742,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.608664+00:00",
+      "timestamp": "2026-12-25T11:20:38.843901+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-001",
@@ -2812,7 +2812,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.609251+00:00",
+      "timestamp": "2026-12-25T11:20:38.847028+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-005",
@@ -2882,7 +2882,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.609906+00:00",
+      "timestamp": "2026-12-25T11:20:38.850170+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-007",
@@ -2952,7 +2952,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.610187+00:00",
+      "timestamp": "2026-12-25T11:20:38.851536+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-009",
@@ -3022,7 +3022,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.610392+00:00",
+      "timestamp": "2026-12-25T11:20:38.852472+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-011",
@@ -3092,7 +3092,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.610575+00:00",
+      "timestamp": "2026-12-25T11:20:38.853417+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-012",
@@ -3162,7 +3162,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.610740+00:00",
+      "timestamp": "2026-12-25T11:20:38.854277+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-013",
@@ -3232,7 +3232,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.610893+00:00",
+      "timestamp": "2026-12-25T11:20:38.855033+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-014",
@@ -3302,7 +3302,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.611079+00:00",
+      "timestamp": "2026-12-25T11:20:38.856299+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-019",
@@ -3372,7 +3372,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.611264+00:00",
+      "timestamp": "2026-12-25T11:20:38.857301+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-021",
@@ -3442,7 +3442,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.611513+00:00",
+      "timestamp": "2026-12-25T11:20:38.858311+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-022",
@@ -3512,7 +3512,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.611702+00:00",
+      "timestamp": "2026-12-25T11:20:38.859275+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-024",
@@ -3582,7 +3582,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.611866+00:00",
+      "timestamp": "2026-12-25T11:20:38.860056+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-025",
@@ -3652,7 +3652,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.612041+00:00",
+      "timestamp": "2026-12-25T11:20:38.860922+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-026",
@@ -3722,7 +3722,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.612178+00:00",
+      "timestamp": "2026-12-25T11:20:38.861850+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-027",
@@ -3792,7 +3792,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.612316+00:00",
+      "timestamp": "2026-12-25T11:20:38.862645+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-028",
@@ -3862,7 +3862,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.612461+00:00",
+      "timestamp": "2026-12-25T11:20:38.863486+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-029",
@@ -3932,7 +3932,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.612615+00:00",
+      "timestamp": "2026-12-25T11:20:38.864222+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-030",
@@ -4002,7 +4002,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.612751+00:00",
+      "timestamp": "2026-12-25T11:20:38.865003+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-031",
@@ -4072,7 +4072,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.612878+00:00",
+      "timestamp": "2026-12-25T11:20:38.865696+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-032",
@@ -4142,18 +4142,18 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.613171+00:00",
+      "timestamp": "2026-12-25T11:20:38.867375+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-001",
         "mode": "text",
-        "root_cause": "Glycerol stock is dead \u2014 no viable cells",
+        "root_cause": "Glycerol stock is dead \u00e2\u20ac\u201d no viable cells",
         "causal_chain": [
-          "Glycerol stock is dead \u2014 no viable cells occurred",
+          "Glycerol stock is dead \u00e2\u20ac\u201d no viable cells occurred",
           "The suspected alternative caused the observed failure"
         ],
-        "intervention": "Change or replace the factor associated with: Glycerol stock is dead \u2014 no viable cells.",
-        "raw_response": "### Root Cause\nGlycerol stock is dead \u2014 no viable cells\n\n### Causal Chain\n1. Glycerol stock is dead \u2014 no viable cells occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: Glycerol stock is dead \u2014 no viable cells.\n",
+        "intervention": "Change or replace the factor associated with: Glycerol stock is dead \u00e2\u20ac\u201d no viable cells.",
+        "raw_response": "### Root Cause\nGlycerol stock is dead \u00e2\u20ac\u201d no viable cells\n\n### Causal Chain\n1. Glycerol stock is dead \u00e2\u20ac\u201d no viable cells occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: Glycerol stock is dead \u00e2\u20ac\u201d no viable cells.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4194,7 +4194,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.031,
+          "evidence_grounding": 0.039,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -4212,7 +4212,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.613743+00:00",
+      "timestamp": "2026-12-25T11:20:38.870228+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-004",
@@ -4282,7 +4282,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.613921+00:00",
+      "timestamp": "2026-12-25T11:20:38.871080+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-006",
@@ -4352,7 +4352,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.614096+00:00",
+      "timestamp": "2026-12-25T11:20:38.871915+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-007",
@@ -4422,7 +4422,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.614252+00:00",
+      "timestamp": "2026-12-25T11:20:38.872681+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-008",
@@ -4492,7 +4492,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.614407+00:00",
+      "timestamp": "2026-12-25T11:20:38.873411+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-009",
@@ -4562,7 +4562,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.614596+00:00",
+      "timestamp": "2026-12-25T11:20:38.874337+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-011",
@@ -4632,7 +4632,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.614784+00:00",
+      "timestamp": "2026-12-25T11:20:38.875292+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-012",
@@ -4702,7 +4702,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.614987+00:00",
+      "timestamp": "2026-12-25T11:20:38.876585+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-013",
@@ -4772,7 +4772,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.615169+00:00",
+      "timestamp": "2026-12-25T11:20:38.877588+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-015",
@@ -4842,7 +4842,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.615346+00:00",
+      "timestamp": "2026-12-25T11:20:38.878534+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-017",
@@ -4912,7 +4912,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.615502+00:00",
+      "timestamp": "2026-12-25T11:20:38.879350+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-018",
@@ -4982,7 +4982,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.615667+00:00",
+      "timestamp": "2026-12-25T11:20:38.880216+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-019",
@@ -5052,7 +5052,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.615829+00:00",
+      "timestamp": "2026-12-25T11:20:38.881038+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-020",
@@ -5122,7 +5122,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.615969+00:00",
+      "timestamp": "2026-12-25T11:20:38.881728+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-021",
@@ -5192,7 +5192,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.616111+00:00",
+      "timestamp": "2026-12-25T11:20:38.882442+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-022",
@@ -5262,7 +5262,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.616240+00:00",
+      "timestamp": "2026-12-25T11:20:38.883087+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-023",
@@ -5332,7 +5332,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.616370+00:00",
+      "timestamp": "2026-12-25T11:20:38.883771+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-024",
@@ -5402,7 +5402,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.616492+00:00",
+      "timestamp": "2026-12-25T11:20:38.884398+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-025",
@@ -5472,7 +5472,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.616644+00:00",
+      "timestamp": "2026-12-25T11:20:38.885018+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-026",
@@ -5542,18 +5542,18 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.616967+00:00",
+      "timestamp": "2026-12-25T11:20:38.886670+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-001",
         "mode": "text",
-        "root_cause": "IPTG induction failure \u2014 protein not expressed",
+        "root_cause": "IPTG induction failure \u00e2\u20ac\u201d protein not expressed",
         "causal_chain": [
-          "IPTG induction failure \u2014 protein not expressed occurred",
+          "IPTG induction failure \u00e2\u20ac\u201d protein not expressed occurred",
           "The suspected alternative caused the observed failure"
         ],
-        "intervention": "Change or replace the factor associated with: IPTG induction failure \u2014 protein not expressed.",
-        "raw_response": "### Root Cause\nIPTG induction failure \u2014 protein not expressed\n\n### Causal Chain\n1. IPTG induction failure \u2014 protein not expressed occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: IPTG induction failure \u2014 protein not expressed.\n",
+        "intervention": "Change or replace the factor associated with: IPTG induction failure \u00e2\u20ac\u201d protein not expressed.",
+        "raw_response": "### Root Cause\nIPTG induction failure \u00e2\u20ac\u201d protein not expressed\n\n### Causal Chain\n1. IPTG induction failure \u00e2\u20ac\u201d protein not expressed occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: IPTG induction failure \u00e2\u20ac\u201d protein not expressed.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5594,7 +5594,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.024,
+          "evidence_grounding": 0.03,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -5612,7 +5612,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.617249+00:00",
+      "timestamp": "2026-12-25T11:20:38.887926+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-002",
@@ -5682,7 +5682,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.617784+00:00",
+      "timestamp": "2026-12-25T11:20:38.890358+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-004",
@@ -5734,7 +5734,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.015,
+          "evidence_grounding": 0.014,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -5752,7 +5752,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.618045+00:00",
+      "timestamp": "2026-12-25T11:20:38.891554+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-009",
@@ -5822,7 +5822,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.618277+00:00",
+      "timestamp": "2026-12-25T11:20:38.893079+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-010",
@@ -5892,7 +5892,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.618462+00:00",
+      "timestamp": "2026-12-25T11:20:38.894024+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-011",
@@ -5962,7 +5962,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.618648+00:00",
+      "timestamp": "2026-12-25T11:20:38.894922+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-012",
@@ -6032,7 +6032,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.618809+00:00",
+      "timestamp": "2026-12-25T11:20:38.895785+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-013",
@@ -6102,7 +6102,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.618972+00:00",
+      "timestamp": "2026-12-25T11:20:38.896540+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-014",
@@ -6172,7 +6172,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.619203+00:00",
+      "timestamp": "2026-12-25T11:20:38.897657+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-018",
@@ -6242,7 +6242,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.619421+00:00",
+      "timestamp": "2026-12-25T11:20:38.898744+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-020",
@@ -6312,7 +6312,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.619623+00:00",
+      "timestamp": "2026-12-25T11:20:38.899658+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-021",
@@ -6382,7 +6382,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.619827+00:00",
+      "timestamp": "2026-12-25T11:20:38.900611+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-022",
@@ -6452,7 +6452,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.620002+00:00",
+      "timestamp": "2026-12-25T11:20:38.901440+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-023",
@@ -6522,7 +6522,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.620203+00:00",
+      "timestamp": "2026-12-25T11:20:38.902400+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-024",
@@ -6592,7 +6592,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.620394+00:00",
+      "timestamp": "2026-12-25T11:20:38.903164+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-025",
@@ -6662,7 +6662,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.620525+00:00",
+      "timestamp": "2026-12-25T11:20:38.903836+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-026",
@@ -6732,7 +6732,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.620668+00:00",
+      "timestamp": "2026-12-25T11:20:38.904470+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-027",
@@ -6802,7 +6802,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.620807+00:00",
+      "timestamp": "2026-12-25T11:20:38.905128+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-028",
@@ -6872,7 +6872,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-23T12:10:47.620935+00:00",
+      "timestamp": "2026-12-25T11:20:38.905739+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-029",
