@@ -26,7 +26,7 @@ The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sen
 | Multimodal ingest and bounded evidence extracts | Complete |
 | FastAPI researcher UI, chat, HITL, dump fixtures | Complete |
 | Deterministic scorer, reference models, HTML reports | Complete |
-| Test suite | 293 passed |
+| Test suite | 294 passed |
 | Manuscript | `paper/draft.md` |
 
 ## How to run

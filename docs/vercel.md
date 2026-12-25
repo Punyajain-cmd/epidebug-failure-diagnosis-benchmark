@@ -89,7 +89,7 @@ Uploads still land in `./uploads` unless `EPIDEBUG_UPLOAD_DIR` is set.
 - **Duration:** `vercel.json` sets `maxDuration` to 60 seconds for diagnosis
   uploads. Hobby Fluid compute allows up to 300 seconds if you raise this.
 - **Bundle:** `excludeFiles` drops tests, paper, results, docs, and scripts
-  from the function. `includeFiles` keeps `test_cases/` and `mock_data/`
+  from the function. `includeFiles` keeps `test_cases/`, `mock_data/`, and `web/static/`
   in the function so `/api/health` can report the catalog. The app also
   searches the repo root, the process cwd, and `/var/task/test_cases`.
   `epidebug/` and `web/static/` stay in the bundle.

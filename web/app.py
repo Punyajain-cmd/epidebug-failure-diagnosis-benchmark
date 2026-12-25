@@ -43,6 +43,30 @@ log = logging.getLogger("epidebug.web")
 STATIC = Path(__file__).resolve().parent / "static"
 
 
+def resolve_data_dir(name: str) -> Path:
+    """Find a bundled data directory on local uvicorn and on Vercel.
+
+    Vercel may start the function with a working directory that is not the
+    repository root. Prefer the path next to this package, then the process
+    working directory, then the serverless task root.
+    """
+    candidates = (
+        ROOT / name,
+        Path.cwd() / name,
+        Path("/var/task") / name,
+        Path(__file__).resolve().parent / name,
+    )
+    seen: set[str] = set()
+    for candidate in candidates:
+        key = str(candidate)
+        if key in seen:
+            continue
+        seen.add(key)
+        if candidate.is_dir():
+            return candidate
+    return ROOT / name
+
+
 def find_cases_dir() -> Path:
     """Locate test_cases even when the serverless cwd is not the repo root."""
     candidates = [
@@ -59,11 +83,11 @@ def find_cases_dir() -> Path:
         seen.add(resolved)
         if path.is_dir() and any(path.rglob("*.yaml")):
             return path
-    return ROOT / "test_cases"
+    return resolve_data_dir("test_cases")
 
 
 CASES_DIR = find_cases_dir()
-MOCK_DATA = ROOT / "mock_data"
+MOCK_DATA = resolve_data_dir("mock_data")
 MAX_FILE_BYTES = sec.MAX_FILE_BYTES
 
 DOMAIN_ALIASES = {
