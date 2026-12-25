@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>EpiDebug project report</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">EpiDebug project report</h1>
+</header>
+<h1 id="epidebug-complete-project-report">EpiDebug complete project
+report</h1>
+<p><strong>Date:</strong> 25 December 2026 (IST)<br />
+<strong>Repository:</strong>
+<code>Punyajain-cmd/epidebug-failure-diagnosis-benchmark</code><br />
+<strong>Release contents:</strong> benchmark cases, heuristic/LLM
+diagnostic engine, researcher UI, tests, evaluation reports, and
+manuscript.</p>
+<h2 id="what-the-project-is">What the project is</h2>
+<p>EpiDebug is a benchmark and a researcher-facing diagnostic system for
+failed experiments and engineering processes. Each case presents an
+objective, protocol, telemetry, and contextual clues. The required
+answer is a root cause, a causal chain, and a confirmatory
+intervention.</p>
+<p>The same engine also accepts a free-form dump: notes, photos, CAD,
+logs, and sensor files. It ranks competing hypotheses, cites supporting
+and contradictory evidence, reports missing information, and stays in
+the loop through chat and human-in-the-loop actions.</p>
+<h2 id="what-is-complete-in-this-release">What is complete in this
+release</h2>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99 validated YAML cases, 14 domains, 4 categories, 5 regimes</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Splits: core 19 / development 38 / held-out 42</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Documented expansion targets</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Heuristic engine with pattern library, self-check, evidence
+grounding</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Standalone self-audit and team audit (proposer / skeptic / evidence
+clerk)</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Optional OpenAI / Anthropic routing with heuristic fallback</td>
+<td>Complete; no paid run in this release</td>
+</tr>
+<tr>
+<td>Multimodal ingest and bounded evidence extracts</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>FastAPI researcher UI, chat, HITL, dump fixtures</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Deterministic scorer, reference models, HTML reports</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Test suite</td>
+<td>293 passed</td>
+</tr>
+<tr>
+<td>Manuscript</td>
+<td><code>paper/draft.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-run">How to run</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev,web]&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/validate_cases.py <span class="at">--all</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests <span class="at">-q</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/evaluate_engine.py <span class="at">--split</span> all</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/run_reference_models.py <span class="at">--all</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/generate_report.py <span class="at">--input</span> results/engine_heuristic.json <span class="at">--output</span> results/engine_report.html</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/serve.py</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># open http://127.0.0.1:8000</span></span></code></pre></div>
+<h2 id="evaluation-snapshot-heuristic-no-api-key">Evaluation snapshot
+(heuristic, no API key)</h2>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th style="text-align: right;">Mean primary score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oracle reference</td>
+<td style="text-align: right;">0.997</td>
+</tr>
+<tr>
+<td>Partial reference</td>
+<td style="text-align: right;">0.801</td>
+</tr>
+<tr>
+<td>EpiDebug heuristic engine</td>
+<td style="text-align: right;">0.532</td>
+</tr>
+<tr>
+<td>Distractor reference</td>
+<td style="text-align: right;">0.036</td>
+</tr>
+<tr>
+<td>Category-only reference</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+</tbody>
+</table>
+<p>Engine component means: root cause <strong>0.818</strong>, causal
+chain <strong>0.395</strong>, intervention <strong>0.430</strong>. Every
+public case scores at least 0.50 on root cause.</p>
+<h2 id="case-inventory">Case inventory</h2>
+<p>99 cases. The documented expansion targets in
+<code>docs/data_sources.md</code> are now met:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Target</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 additional software/system cases</td>
+<td>software_systems now 12 (was 2 in the starter set)</td>
+</tr>
+<tr>
+<td>10 additional manufacturing cases</td>
+<td>manufacturing now 12 (was 2)</td>
+</tr>
+<tr>
+<td>10 additional civil/structural cases</td>
+<td>civil_engineering now 12 (was 2)</td>
+</tr>
+<tr>
+<td>10 additional clinical/biotech cases</td>
+<td>clinical + biotech now 16 (was 6)</td>
+</tr>
+<tr>
+<td>10 expert-level cases where the obvious explanation is wrong</td>
+<td>10 cases marked <code>difficulty: expert</code></td>
+</tr>
+</tbody>
+</table>
+<p>New in this expansion-completion pass:</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 38%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Domain</th>
+<th>Failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IN-027</td>
+<td>software</td>
+<td>head sampling dropped error spans</td>
+</tr>
+<tr>
+<td>PL-021</td>
+<td>software</td>
+<td>liveness probe timeout restarts</td>
+</tr>
+<tr>
+<td>FH-023</td>
+<td>software</td>
+<td>cache stampede blamed on the database</td>
+</tr>
+<tr>
+<td>RF-026</td>
+<td>software</td>
+<td>stale CA bundle</td>
+</tr>
+<tr>
+<td>IN-028</td>
+<td>software</td>
+<td>coarse histogram buckets</td>
+</tr>
+<tr>
+<td>PL-022</td>
+<td>software</td>
+<td>canary flag left on</td>
+</tr>
+<tr>
+<td>IN-029</td>
+<td>manufacturing</td>
+<td>CMM stylus used after a crash</td>
+</tr>
+<tr>
+<td>PL-023</td>
+<td>manufacturing</td>
+<td>skipped first-article inspection</td>
+</tr>
+<tr>
+<td>RF-027</td>
+<td>manufacturing</td>
+<td>lean coolant concentration</td>
+</tr>
+<tr>
+<td>FH-024</td>
+<td>manufacturing</td>
+<td>SPC wrong subgroup size</td>
+</tr>
+<tr>
+<td>IN-030</td>
+<td>manufacturing</td>
+<td>laser tracker without atmosphere compensation</td>
+</tr>
+<tr>
+<td>PL-024</td>
+<td>civil</td>
+<td>forms stripped before cure strength</td>
+</tr>
+<tr>
+<td>RF-028</td>
+<td>civil</td>
+<td>alkali-silica reactive aggregate</td>
+</tr>
+<tr>
+<td>FH-025</td>
+<td>civil</td>
+<td>deflection treated as strength failure</td>
+</tr>
+<tr>
+<td>IN-031</td>
+<td>civil</td>
+<td>strain-gauge waterproofing leak</td>
+</tr>
+<tr>
+<td>IN-032</td>
+<td>clinical</td>
+<td>icteric Jaffe creatinine</td>
+</tr>
+<tr>
+<td>RF-029</td>
+<td>clinical</td>
+<td>expired immunoassay calibrator</td>
+</tr>
+<tr>
+<td>PL-025</td>
+<td>clinical</td>
+<td>prolonged tourniquet</td>
+</tr>
+<tr>
+<td>PL-026</td>
+<td>biotech</td>
+<td>culture kept past passage limit</td>
+</tr>
+<tr>
+<td>FH-026</td>
+<td>biotech</td>
+<td>over-confluence mistaken for contamination</td>
+</tr>
+<tr>
+<td>FH-027</td>
+<td>aerospace</td>
+<td>loose accelerometer blamed on a bearing</td>
+</tr>
+<tr>
+<td>FH-028</td>
+<td>energy</td>
+<td>hot storage fade blamed on cycling</td>
+</tr>
+<tr>
+<td>FH-029</td>
+<td>robotics</td>
+<td>wheel slip blamed on the map</td>
+</tr>
+<tr>
+<td>FH-030</td>
+<td>chemistry</td>
+<td>leftover Boc blamed on the catalyst</td>
+</tr>
+<tr>
+<td>FH-031</td>
+<td>environmental</td>
+<td>bottle contamination blamed on runoff</td>
+</tr>
+<tr>
+<td>FH-032</td>
+<td>materials</td>
+<td>hardness scale mix-up</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits-that-remain">Limits that remain</h2>
+<ul>
+<li>Ground-truth chains are not expert-validated.</li>
+<li>Causal-chain and intervention scores still depend on wording overlap
+with gold text.</li>
+<li>Closed-model and LLM-judge runs were not executed.</li>
+<li>Vercel sessions are ephemeral.</li>
+<li>Scores are uncalibrated and not for safety-critical use.</li>
+</ul>
+<h2 id="files-in-this-package">Files in this package</h2>
+<ul>
+<li><code>paper/draft.md</code> — manuscript</li>
+<li><code>paper/PROJECT_REPORT.md</code> — this report</li>
+<li><code>results/engine_report.html</code> — heuristic evaluation
+report</li>
+<li><code>results/reference_report.html</code> — reference-model
+report</li>
+<li><code>results/reference/*.json</code> — oracle / partial /
+category-only / distractor outputs</li>
+<li><code>README.md</code>, <code>TEST.md</code>, <code>docs/</code> —
+usage, dump smoke, scoring, engine, security, Vercel, mistake
+awareness</li>
+<li><code>docs/awareness.md</code> — standalone and team self-audit</li>
+<li><code>mock_data/full_dump_demo/</code> — CNC dump fixtures including
+<code>setup_fixture.png</code></li>
+</ul>
+</body>
+</html>

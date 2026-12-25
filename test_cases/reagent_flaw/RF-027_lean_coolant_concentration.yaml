@@ -1,0 +1,105 @@
+id: RF-027
+title: Coolant Concentration Drifted Lean and Burned the Finish
+version: '1.0'
+domain: manufacturing
+subdomain: metalworking_fluid
+failure_category: reagent_material_flaw
+difficulty: medium
+objective: Explain burned surfaces and rising spindle load on a mill that still has
+  a sharp tool.
+protocol:
+- step: 1
+  action: Top up the sump with plain water for three days
+  details: No concentrate is added.
+- step: 2
+  action: Keep the same tool and program
+  details: Flank wear stays below the change limit.
+- step: 3
+  action: Measure finish, load, and coolant concentration
+  details: The refractometer reads well below the target.
+telemetry:
+  coolant:
+    description: Refractometer concentration
+    data_type: numeric
+    values:
+    - 8.2
+    - 6.1
+    - 3.4
+    - 3.1
+    units: percent
+    expected_range:
+      min: 7.0
+      max: 9.0
+    observations:
+    - Concentration fell from 8.2% to 3.1% after water-only top-ups.
+    - The fluid looks thin and the parts show burn marks.
+  process:
+    description: Spindle load and tool condition
+    data_type: table
+    values:
+      metric:
+      - flank_wear_mm
+      - load_pct
+      value:
+      - 0.08
+      - 142
+    observations:
+    - Flank wear is 0.08 mm, below the 0.20 mm change limit.
+    - Spindle load rose as concentration fell.
+    - Restoring 8% concentrate recovers finish on the same tool.
+contextual_clues:
+- The top-up log lists water only.
+- No new tool was installed.
+- Sump pH is only slightly down; tramp oil is low.
+- A sister mill on the same program and a maintained sump stayed clean.
+ground_truth:
+  root_cause: Coolant concentration drifted lean after water-only top-ups, so lubrication
+    failed, spindle load rose, and the finish burned even with a sharp tool.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The sump was topped up with water and no concentrate
+  - Refractometer concentration fell to about 3%
+  - Lubrication and cooling collapsed at the cut
+  - Spindle load rose and the finish burned while flank wear stayed low
+  intervention: Restore concentrate to the 8% target, confirm with the refractometer,
+    and recut a witness part with the same tool.
+  key_evidence:
+  - Water-only top-up log
+  - Concentration fell to 3.1%
+  - Flank wear still low
+  - Restored concentrate recovers finish
+  alternative_diagnoses:
+  - Tool wear
+  - Tramp-oil contamination
+  - A program feed error
+  why_alternatives_fail:
+    Tool wear: Flank wear is still below the change limit.
+    Tramp-oil contamination: Tramp oil is low and the sister mill stayed clean.
+    A program feed error: The sister mill on the same program stayed clean.
+  difficulty_justification: 'Medium: burn marks invite a tool-wear story, but wear
+    is still low and concentration is not.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - coolant
+  - concentration
+  - refractometer
+  - lean
+  - sump
+  partial_credit_causes:
+    lean coolant: 0.85
+    low concentration: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by metalworking-fluid concentration control
+source_url: https://www.osha.gov/metalworking-fluids
+expert_validated: false
+tags:
+- manufacturing
+- coolant
+- concentration
+- finish
+author: EpiDebug Team

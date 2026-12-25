@@ -1,0 +1,105 @@
+id: FH-031
+title: High Nitrate Blamed on Farm Runoff After Contaminated Sample Bottles
+version: '1.0'
+domain: environmental_science
+subdomain: water_quality
+failure_category: flawed_hypothesis
+difficulty: expert
+objective: Interpret a nitrate spike in a stream survey after a rain event.
+protocol:
+- step: 1
+  action: Collect stream samples in reused bottles
+  details: The bottles were rinsed but not acid-washed.
+- step: 2
+  action: See nitrate jump after rain
+  details: The team attributes the spike to farm runoff.
+- step: 3
+  action: Repeat with certified clean bottles and field blanks
+  details: Blanks and clean bottles do not spike.
+telemetry:
+  nitrate:
+    description: Stream nitrate
+    data_type: numeric
+    values:
+    - 1.2
+    - 1.3
+    - 8.8
+    - 8.6
+    units: mg/L
+    observations:
+    - Nitrate jumped from about 1.2 to 8.7 mg/L.
+    - The jump appears only in the reused-bottle batch.
+  qa:
+    description: Field blanks and clean-bottle repeats
+    data_type: table
+    values:
+      sample:
+      - field_blank
+      - clean_bottle
+      - upstream
+      nitrate:
+      - 7.9
+      - 1.4
+      - 1.3
+    observations:
+    - The field blank in a reused bottle reads 7.9 mg/L.
+    - A clean-bottle resample of the same site reads 1.4 mg/L.
+    - Upstream and downstream clean bottles agree.
+contextual_clues:
+- The obvious story is farm runoff because rain fell.
+- Reused bottles previously held a nitrate standard.
+- Field blanks were skipped on the first trip.
+- A real runoff pulse would also appear in clean bottles.
+ground_truth:
+  root_cause: Reused sample bottles carried nitrate contamination, so the survey reported
+    a false runoff spike; field blanks and clean-bottle repeats stayed near baseline.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - Bottles that had held a nitrate standard were reused after a rinse
+  - Residual nitrate entered the stream samples
+  - Reported nitrate jumped after the rain survey
+  - Field blanks and clean-bottle repeats stayed near the baseline
+  intervention: Repeat the sites with certified clean bottles and field blanks, and
+    compare with the reused-bottle results.
+  key_evidence:
+  - Bottles previously held a nitrate standard
+  - Field blank reads 7.9 mg/L
+  - Clean-bottle resample is 1.4 mg/L
+  - Upstream clean bottles stay low
+  alternative_diagnoses:
+  - Farm runoff after rain
+  - A laboratory calibration error
+  - A true downstream source
+  why_alternatives_fail:
+    Farm runoff after rain: Clean bottles and upstream sites stay low.
+    A laboratory calibration error: Clean-bottle samples run in the same batch are
+      low.
+    A true downstream source: Downstream clean bottles agree with upstream.
+  difficulty_justification: 'Expert: a rain-timed nitrate spike looks like runoff
+    unless blanks and bottle history are checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - bottle
+  - blank
+  - nitrate
+  - reuse
+  - contamination
+  partial_credit_causes:
+    contaminated bottles: 0.9
+    field blank: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by water-quality bottle-blank practice
+source_url: https://www.epa.gov/cwa-methods
+expert_validated: false
+tags:
+- environmental
+- nitrate
+- blank
+- sampling
+- expert
+author: EpiDebug Team

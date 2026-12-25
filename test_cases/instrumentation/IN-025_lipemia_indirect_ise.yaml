@@ -1,0 +1,123 @@
+id: "IN-025"
+title: "Lipemic Specimen Fakes Hyponatremia on an Indirect ISE"
+version: "1.0"
+
+domain: "clinical"
+subdomain: "electrolyte_measurement"
+failure_category: "instrumentation_artifact"
+difficulty: "hard"
+
+objective: >
+  Interpret a sodium of 118 mmol/L on a routine chemistry panel before starting
+  hypertonic saline. The sample was drawn after a fatty meal.
+
+protocol:
+  - step: 1
+    action: "Collect a lithium-heparin chemistry tube"
+    details: "The patient had a non-fasting draw after lunch."
+  - step: 2
+    action: "Centrifuge and run the indirect-ISE chemistry analyzer"
+    details: "The analyzer dilutes a fixed specimen volume before potentiometry."
+  - step: 3
+    action: "Repeat sodium on the blood-gas analyzer"
+    details: "The blood-gas method is a direct ISE and does not dilute the specimen."
+
+telemetry:
+  chemistry_panel:
+    description: "Indirect ISE results on the lipemic specimen"
+    data_type: "table"
+    values:
+      analyte: ["Na_mmol_L", "K_mmol_L", "triglyceride_mmol_L", "osmolality_mOsm_kg"]
+      result: [118, 4.2, 28.4, 289]
+    expected_range:
+      min: 135
+      max: 145
+    observations:
+      - "Sodium is critically low on the chemistry analyzer."
+      - "Measured osmolality is normal."
+      - "The specimen is visibly milky and triglycerides are very high."
+
+  direct_ise:
+    description: "Blood-gas sodium on the same draw"
+    data_type: "numeric"
+    values: [138]
+    units: "mmol/L"
+    observations:
+      - "Direct ISE sodium is 138 mmol/L."
+      - "The patient is neurologically intact."
+
+  cleared_aliquot:
+    description: "Sodium after ultracentrifugation of the lipemic specimen"
+    data_type: "numeric"
+    values: [137]
+    units: "mmol/L"
+    note: "Indirect ISE on the cleared infranatant."
+
+contextual_clues:
+  - "Indirect ISE assumes a normal plasma-water fraction."
+  - "Severe lipemia or hyperproteinemia displaces plasma water and can fake hyponatremia."
+  - "Direct ISE methods measure activity in undiluted plasma water."
+  - "The chemistry analyzer QC passed."
+  - "A fasting sodium two weeks earlier was 139 mmol/L."
+
+ground_truth:
+  root_cause: >
+    The critical sodium is pseudohyponatremia from severe lipemia on an
+    indirect ISE. Dilution assumed a normal plasma-water fraction. Direct ISE
+    and the ultracentrifuged aliquot show a normal sodium, matching the normal
+    osmolality and the intact neurological exam.
+  root_cause_category: "instrumentation_artifact"
+  causal_chain:
+    - "A non-fasting specimen was grossly lipemic"
+    - "The chemistry analyzer used an indirect ISE that dilutes a fixed volume"
+    - "Lipid displaced plasma water, so the diluted aliquot contained less sodium"
+    - "Reported sodium fell to 118 mmol/L while osmolality stayed normal"
+    - "Direct ISE and the cleared aliquot restored sodium to about 138 mmol/L"
+  intervention: >
+    Repeat sodium by direct ISE or on the ultracentrifuged infranatant, and
+    compare with measured osmolality. If sodium normalizes while osmolality
+    stays normal, lipemic indirect-ISE artifact is confirmed.
+  key_evidence:
+    - "Visible lipemia and triglycerides 28.4 mmol/L"
+    - "Normal osmolality despite Na 118 mmol/L"
+    - "Direct ISE sodium 138 mmol/L"
+    - "Cleared aliquot sodium 137 mmol/L"
+  alternative_diagnoses:
+    - "True acute hyponatremia"
+    - "Sample dilution with hypotonic fluid"
+    - "Indirect ISE electrode failure"
+    - "SIADH"
+  why_alternatives_fail:
+    "True acute hyponatremia": "The patient is intact, osmolality is normal, and direct ISE is normal."
+    "Sample dilution with hypotonic fluid": "Potassium is normal and the cleared aliquot recovers sodium."
+    "Indirect ISE electrode failure": "QC passed and the same analyzer is normal after lipid clearing."
+    "SIADH": "Osmolality would be low in true hypo-osmolar hyponatremia."
+  difficulty_justification: >
+    Hard: the critical sodium looks like an emergency, and the artifact is
+    only obvious after osmolality and a direct-ISE comparison.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "lipemia"
+    - "indirect"
+    - "ISE"
+    - "pseudohyponatremia"
+    - "sodium"
+    - "osmolality"
+  partial_credit_causes:
+    "lipemic sample artifact": 0.8
+    "measurement artifact": 0.6
+
+available_tools:
+  - "clinical_sample_checker"
+max_tool_calls: 10
+
+source: "Synthetic composite inspired by lipemic pseudohyponatremia on indirect ISE methods"
+source_url: "https://www.ncbi.nlm.nih.gov/books/NBK470386/"
+expert_validated: false
+tags: ["clinical", "lipemia", "indirect_ISE", "pseudohyponatremia", "sodium"]
+author: "EpiDebug Team"

@@ -1,0 +1,101 @@
+id: PL-021
+title: Liveness Probe Timeout Restarted Healthy Checkout Pods
+version: '1.0'
+domain: software_systems
+subdomain: kubernetes_probes
+failure_category: protocol_human_loophole
+difficulty: medium
+objective: Stop a restart loop that began after a probe timeout was tightened during
+  a routine deploy.
+protocol:
+- step: 1
+  action: Deploy checkout with a new liveness probe
+  details: Timeout was cut from 5 s to 1 s; period stayed 5 s.
+- step: 2
+  action: Warm the JVM under production traffic
+  details: Startup still takes about 40 s.
+- step: 3
+  action: Watch pod restarts and request errors
+  details: Ready pods disappear every few minutes.
+telemetry:
+  restarts:
+    description: Pod restart counts after the probe change
+    data_type: table
+    values:
+      pod:
+      - checkout-a
+      - checkout-b
+      restarts:
+      - 11
+      - 9
+    observations:
+    - 'Kubelet events say Liveness probe failed: timeout.'
+    - Application logs show the process still serving when the probe fired.
+  latency:
+    description: Handler time for the /healthz path under load
+    data_type: numeric
+    values:
+    - 0.2
+    - 0.4
+    - 1.3
+    - 1.6
+    units: s
+    observations:
+    - Health checks sometimes take longer than the new 1 s timeout.
+    - The same handlers finish well inside the old 5 s timeout.
+contextual_clues:
+- Readiness stayed true until the container was killed.
+- No OOMKilled events appear.
+- A canary with the old 5 s timeout did not restart.
+- The deploy notes mention tightening probes to fail faster.
+ground_truth:
+  root_cause: The liveness probe timeout was cut to 1 s, so healthy checkout pods
+    that answered slowly under load were killed and restarted.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The liveness timeout was reduced from 5 s to 1 s
+  - Health handlers under load sometimes exceeded 1 s
+  - The kubelet treated the slow answers as failures and restarted the pods
+  - Clients saw a restart loop even though the process was still serving
+  intervention: Restore the 5 s liveness timeout or raise it above the measured health-handler
+    tail, then confirm restarts stop under the same load.
+  key_evidence:
+  - Timeout changed from 5 s to 1 s
+  - Events say liveness probe timeout
+  - Health handler times exceed 1 s
+  - Canary with the old timeout did not restart
+  alternative_diagnoses:
+  - Memory leak
+  - Application deadlock
+  - Node pressure
+  why_alternatives_fail:
+    Memory leak: No OOMKilled events appear.
+    Application deadlock: Logs show requests still completing when the probe fired.
+    Node pressure: The old-timeout canary on the same nodes stayed up.
+  difficulty_justification: 'Medium: restart loops invite a memory or crash story,
+    but the probe timeout is in the deploy notes.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - liveness
+  - probe
+  - timeout
+  - restart
+  - kubelet
+  partial_credit_causes:
+    probe timeout: 0.85
+    liveness restart: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by Kubernetes probe-timeout incident patterns
+source_url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+expert_validated: false
+tags:
+- software
+- kubernetes
+- liveness
+- probe
+author: EpiDebug Team

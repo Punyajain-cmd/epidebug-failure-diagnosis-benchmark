@@ -30,7 +30,7 @@ def test_find_cases_dir_loads_the_benchmark():
 
     found = find_cases_dir()
     assert found.is_dir()
-    assert len(TestCase.load_all(found)) >= 60
+    assert len(TestCase.load_all(found)) >= 70
 
 
 def test_create_app_honors_vercel_tmp(monkeypatch):

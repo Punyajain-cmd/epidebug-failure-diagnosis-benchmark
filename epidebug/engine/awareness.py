@@ -415,6 +415,7 @@ def _run(
     outcome = _outcome_text(experiment)
     if not outcome.strip() and session is not None:
         outcome = str(getattr(session, "case_record", "") or "")
+    observed = _observed_text(experiment, session)
     lead = _select_lead(diagnosis)
     hid = lead.id if lead is not None else ""
     chain = _chain_of(diagnosis, lead)
@@ -424,9 +425,9 @@ def _run(
     findings: list[AuditFinding] = []
 
     findings.extend(_falsifier_findings(session, diagnosis, lead, claim, mode))
-    if dump_available:
+    if observed.strip():
         findings.extend(
-            _already_falsified_findings(diagnosis, lead, claim, dump, outcome, mode)
+            _already_falsified_findings(diagnosis, lead, claim, observed, "", mode)
         )
 
     if _repeats(mistake_log, claim, hid):
@@ -785,11 +786,12 @@ def _already_falsified_findings(
     outcome: str,
     mode: str,
 ) -> list[AuditFinding]:
-    """The dump already matches the falsifier written down with this claim.
+    """Observed results already match the falsifier written down with this claim.
 
     No follow-up and no reviewer are required. The prediction for "true" must
-    fit the dump worse than the prediction for "false", and the words that
-    distinguish the falsifier must actually appear in the record.
+    fit the observations worse than the prediction for "false", and the words
+    that distinguish the falsifier must actually appear in those results.
+    Protocol plans and objectives are not observations.
     """
     plan = diagnosis.recommended_intervention
     if plan is None:
@@ -812,7 +814,9 @@ def _already_falsified_findings(
         return []
     record_tokens = set(_content_tokens(record))
     hits = distinctive & record_tokens
-    if len(hits) < 2 or len(hits) / len(distinctive) < 0.5:
+    # Every word that separates the falsifier from the "true" prediction
+    # has to be in the observations. A partial noun overlap is not a result.
+    if len(hits) < 2 or hits != distinctive:
         return []
     false_score = _overlap(false_text, record)
     true_score = _overlap(true_text, record) if true_text else 0.0
@@ -1224,6 +1228,29 @@ def _dump_text(experiment: ExperimentInput | None, session: Any) -> str:
         for event in getattr(session, "history", []) or []:
             if isinstance(event, dict) and event.get("information"):
                 parts.append(str(event["information"]))
+    return "\n".join(p for p in parts if p)
+
+
+def _observed_text(experiment: ExperimentInput | None, session: Any) -> str:
+    """Results that can already match a falsifier. Plans and objectives cannot."""
+    parts: list[str] = []
+    if experiment is not None:
+        if experiment.unexpected_outcome:
+            parts.append(experiment.unexpected_outcome)
+        parts.extend(experiment.telemetry_notes)
+        parts.extend(experiment.extra_information)
+        for artifact in experiment.artifacts:
+            parts.append(artifact_blob(artifact))
+    if session is not None:
+        record = str(getattr(session, "observed_record", "") or "").strip()
+        if record:
+            parts.append(record)
+        for note in getattr(session, "extra_information", []) or []:
+            if note:
+                parts.append(str(note))
+        for item in getattr(session, "followups", []) or []:
+            if item.outcome:
+                parts.append(item.outcome)
     return "\n".join(p for p in parts if p)
 
 

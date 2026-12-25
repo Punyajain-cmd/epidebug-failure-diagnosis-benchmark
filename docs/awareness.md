@@ -26,7 +26,7 @@ The auditor looks for:
 - a lead that depends on a dump slot that is missing
 - a repeat of a claim already in the mistake log
 - a follow-up outcome that matches `predicted_if_false` for this lead and does not match `predicted_if_true`. The person reports the measurement. They do not have to say the model was wrong. The falsifier was written down when the claim was committed.
-- the dump already matching that same falsifier (`already_falsified`). No new measurement and no reviewer. The words that distinguish "false" from "true" have to be in the record, and the "true" prediction has to fit the record worse.
+- the observed results already matching that same falsifier (`already_falsified`). No new measurement and no reviewer. Every word that distinguishes "false" from "true" has to be in the observations, telemetry, or a reported outcome. A protocol step that only plans the check is not itself the falsifying result. The "true" prediction has to fit those observations worse.
 - a dump-backed denial of the lead's own mechanism (`ignored_contradiction`). The denial has to share terms with the claim. An unrelated negative line does not retract it.
 
 On a catalog case there is no uploaded dump. The check uses the visible case record: objective, protocol, visible telemetry, visible clues, and red herrings. It does not read the benchmark answer.

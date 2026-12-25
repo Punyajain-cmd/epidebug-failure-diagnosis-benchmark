@@ -1,0 +1,102 @@
+id: IN-032
+title: Icteric Specimen Falsely Raised Jaffe Creatinine
+version: '1.0'
+domain: clinical
+subdomain: clinical_chemistry
+failure_category: instrumentation_artifact
+difficulty: medium
+objective: Confirm an unexpected creatinine jump in a jaundiced patient whose urine
+  output is unchanged.
+protocol:
+- step: 1
+  action: Run a chemistry panel on a visibly icteric serum
+  details: The lab uses a Jaffe creatinine method.
+- step: 2
+  action: Flag the icteric index
+  details: The analyzer reports a high icteric index.
+- step: 3
+  action: Repeat creatinine with an enzymatic method
+  details: The enzymatic result matches yesterday.
+telemetry:
+  jaffe:
+    description: Jaffe creatinine on the icteric specimen
+    data_type: numeric
+    values:
+    - 1.1
+    - 2.4
+    units: mg/dL
+    observations:
+    - Creatinine jumped from 1.1 to 2.4 mg/dL.
+    - The icteric index is high and the serum is visibly yellow.
+  repeat:
+    description: Enzymatic creatinine and clinical picture
+    data_type: table
+    values:
+      test:
+      - enzymatic_cr
+      - bilirubin_mg_dl
+      - urine_ok
+      value:
+      - 1.1
+      - 18.4
+      - 1
+    observations:
+    - Enzymatic creatinine is 1.1 mg/dL, matching yesterday.
+    - Bilirubin is 18.4 mg/dL.
+    - Urine output and the clinical picture did not change.
+contextual_clues:
+- Jaffe methods are known to suffer bilirubin interference.
+- The morning QC passed.
+- No nephrotoxic drug was started.
+- A hemolysis index is normal.
+ground_truth:
+  root_cause: Bilirubin in the icteric specimen interfered with the Jaffe creatinine
+    assay, falsely raising creatinine; an enzymatic repeat matched the prior baseline.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The serum was markedly icteric
+  - Bilirubin interfered with the Jaffe reaction
+  - Reported creatinine jumped without a clinical change
+  - An enzymatic creatinine method restored the prior value
+  intervention: Repeat creatinine with an enzymatic method or after bilirubin interference
+    is removed, and compare with the Jaffe result.
+  key_evidence:
+  - Specimen visibly icteric
+  - Jaffe creatinine jumped
+  - Enzymatic creatinine matches yesterday
+  - Urine output unchanged
+  alternative_diagnoses:
+  - Acute kidney injury
+  - Analyzer QC failure
+  - Hemolysis interference
+  why_alternatives_fail:
+    Acute kidney injury: Urine output is unchanged and enzymatic creatinine is stable.
+    Analyzer QC failure: Morning QC passed.
+    Hemolysis interference: The hemolysis index is normal.
+  difficulty_justification: 'Medium: a creatinine jump looks renal unless the method
+    and icteric index are checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - icteric
+  - jaffe
+  - creatinine
+  - bilirubin
+  - interference
+  partial_credit_causes:
+    Jaffe interference: 0.85
+    icteric creatinine: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by bilirubin interference on Jaffe creatinine
+source_url: https://www.ncbi.nlm.nih.gov/books/NBK470273/
+expert_validated: false
+tags:
+- clinical
+- creatinine
+- jaffe
+- icterus
+author: EpiDebug Team

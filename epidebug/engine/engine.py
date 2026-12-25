@@ -67,6 +67,21 @@ def _blob_from_case(case: TestCase, extra: Iterable[str] = ()) -> str:
     return "\n".join(parts)
 
 
+def _observed_from_case(case: TestCase, extra: Iterable[str] = ()) -> str:
+    """Telemetry observations and added notes. Protocol plans stay out."""
+    parts: list[str] = []
+    for name, entry in case.visible_telemetry().items():
+        parts.append(name)
+        if entry.observations:
+            parts.extend(entry.observations)
+        if entry.note:
+            parts.append(entry.note)
+        if entry.values is not None:
+            parts.append(str(entry.values))
+    parts.extend(extra)
+    return "\n".join(parts)
+
+
 def _blob_from_experiment(exp: ExperimentInput, extra: Iterable[str] = ()) -> str:
     parts = [
         exp.title,
@@ -263,6 +278,9 @@ def ground_diagnosis(diagnosis: Diagnosis, blob: str) -> Diagnosis:
     """
     leading = next((h for h in diagnosis.hypotheses if h.status == "active"), None)
     chain = list(diagnosis.leading_causal_chain or (leading.causal_chain if leading else []))
+    cause_step = (diagnosis.leading_cause or "").split(". Observed cues:")[0].strip()
+    if cause_step and cause_step not in chain:
+        chain = [cause_step, *chain]
     cause = " ".join([diagnosis.leading_cause or "", *chain])
     cause_tokens = set(_tokens(cause))
     ranked: list[tuple[int, str]] = []
@@ -278,6 +296,9 @@ def ground_diagnosis(diagnosis: Diagnosis, blob: str) -> Diagnosis:
         if len(picked) >= 4:
             break
     if not picked:
+        diagnosis.leading_causal_chain = chain[:8]
+        if leading is not None:
+            leading.causal_chain = list(diagnosis.leading_causal_chain)
         return diagnosis
     for line in picked:
         step = f"Observed: {line}"
@@ -532,6 +553,7 @@ class EpistemicDebuggingEngine:
             return
         case = self._case_by_id(session.case_id)
         session.case_record = _blob_from_case(case, session.extra_information)
+        session.observed_record = _observed_from_case(case, session.extra_information)
 
     def _audit_committed_lead(self, session: DiagnosisSession) -> None:
         """External check after a lead is committed. No-op when nothing was committed."""

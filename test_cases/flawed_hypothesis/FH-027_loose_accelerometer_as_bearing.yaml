@@ -1,0 +1,92 @@
+id: FH-027
+title: Bearing Failure Called on a Vibration Trace Caused by a Loose Sensor Mount
+version: '1.0'
+domain: aerospace
+subdomain: engine_health_monitoring
+failure_category: flawed_hypothesis
+difficulty: expert
+objective: Decide whether a sudden vibration peak on a turbofan test stand is a bearing
+  fault.
+protocol:
+- step: 1
+  action: Run a steady-state stand test
+  details: A peak appears near the bearing defect frequency.
+- step: 2
+  action: Call a bearing fault and schedule a teardown
+  details: No borescope is done first.
+- step: 3
+  action: Inspect the accelerometer mount and repeat the run
+  details: The mount screw is loose.
+telemetry:
+  vibration:
+    description: Stand accelerometer spectrum
+    data_type: spectrum
+    observations:
+    - A peak sits near the expected bearing defect frequency.
+    - The peak disappears when the accelerometer is remounted.
+    - A second accelerometer on a rigid pad never showed the peak.
+  hardware:
+    description: Teardown and mount inspection
+    data_type: text
+    observations:
+    - The suspect accelerometer stud is loose.
+    - Borescope and later teardown find the bearing races intact.
+    - Oil debris counts stay at the baseline.
+contextual_clues:
+- The obvious story is a bearing defect because the peak is near that frequency.
+- Oil debris and borescope do not support a bearing fault.
+- The second accelerometer disagrees with the first.
+- A loose mount can invent a narrow peak.
+ground_truth:
+  root_cause: A loose accelerometer mount invented a vibration peak near the bearing
+    frequency; the bearing itself was intact and a rigid second sensor never saw the
+    peak.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - The accelerometer stud loosened on the stand
+  - The loose mount added a narrow vibration peak
+  - The peak fell near a bearing defect frequency and triggered a teardown call
+  - Remounting removed the peak and the bearing was found intact
+  intervention: Remount and torque the accelerometer, repeat the stand run, and compare
+    with the rigid second sensor before any teardown.
+  key_evidence:
+  - Peak near the bearing frequency
+  - Second accelerometer never showed the peak
+  - Mount stud is loose
+  - Bearing races and oil debris are normal
+  alternative_diagnoses:
+  - A real bearing defect
+  - Rotor imbalance
+  - A data-system frequency error
+  why_alternatives_fail:
+    A real bearing defect: Races, borescope, and oil debris are normal.
+    Rotor imbalance: The peak vanished after remounting the sensor.
+    A data-system frequency error: The second sensor on the same system stayed clean.
+  difficulty_justification: 'Expert: the peak sits near a real bearing frequency,
+    so the obvious teardown call is wrong.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - accelerometer
+  - mount
+  - loose
+  - bearing
+  - vibration
+  partial_credit_causes:
+    loose sensor mount: 0.9
+    accelerometer mount: 0.85
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by vibration-sensor mounting faults
+source_url: https://www.nist.gov/programs-projects/dimensional-metrology
+expert_validated: false
+tags:
+- aerospace
+- vibration
+- bearing
+- sensor-mount
+- expert
+author: EpiDebug Team

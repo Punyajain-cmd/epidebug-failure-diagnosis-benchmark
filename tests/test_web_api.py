@@ -63,6 +63,7 @@ def test_index_and_static_assets(client):
     assert b"Competing causes are waiting" in html
     assert b"busy-pipeline" in html
     assert b"chat-panel" in html
+    assert b"favicon.svg" in html
     assert b"chatInput" in html
     assert b"chatCollapse" in html
     assert b"is-compact" in html
@@ -80,7 +81,14 @@ def test_index_and_static_assets(client):
     assert b"minmax(11rem" not in css.content
     js = client.get("/assets/app.js")
     assert js.status_code == 200
+    assert b"clearDossierFiles" in js.content
+    assert b"fillDossierFromCase" in js.content
     assert b"GALLERY_GROUPS" in js.content
+    icon = client.get("/favicon.ico")
+    assert icon.status_code == 200
+    svg = client.get("/assets/favicon.svg")
+    assert svg.status_code == 200
+    assert b"<svg" in svg.content
     assert b"startBusyStages" in js.content
     assert b"sendChat" in js.content
     assert b"/api/sessions/" in js.content
@@ -116,6 +124,8 @@ def test_diagnose_catalog_case_includes_view(client):
     assert view["contract_version"] == "0.6"
     assert view["ingest"]["source"] == "catalog"
     assert view["gallery"]["images"] == []
+    reply = (view.get("chat") or {}).get("last_reply") or ""
+    assert "still don't have these evidence slots" not in reply.lower()
     assert body["session_token"]
     assert client.get("/api/sessions").status_code == 404
 
@@ -284,6 +294,8 @@ def test_dump_demo_fixtures_via_diagnose_bundle(client):
     assert "log" in kinds
     csv_stats = next(a["stats"] for a in view["artifacts"] if a["filename"] == "pack_temp.csv")
     assert csv_stats["anomalies"]
+    hyp_blob = " ".join(h.get("statement") or "" for h in view["hypotheses"]).lower()
+    assert "vent" in hyp_blob or "charge" in hyp_blob or "21700" in hyp_blob
     log_stats = next(a["stats"] for a in view["artifacts"] if a["filename"] == "charger.log")
     assert log_stats["error_samples"]["unique"]
 

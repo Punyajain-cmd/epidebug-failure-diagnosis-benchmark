@@ -107,13 +107,17 @@ copy dataset rows, lab runbooks, or proprietary text.
 - 10 clinical/biotech cases focused on sample handling, assay artifacts, and protocol gaps.
 - 10 expert-level cross-domain cases where the obvious explanation is wrong.
 
+These targets are now met on the public set. Relative to the original 30-case starter corpus, software, manufacturing, and civil each have 10 additional cases (12 total). Clinical plus biotech have 10 additional cases (16 total). Ten cases are marked `difficulty: expert`.
+
 ## 2026-09 domain-expansion batch
 
 A first synthetic batch toward those targets is now in-tree (30 new cases).
-Remaining gaps worth a later pass: clinical/biotech sample-handling volume
-and additional civil NDE composites. Each new case records a public
-pattern-family URL in `source_url` and remains `expert_validated: false`
-until domain review.
+A later pass added clinical pre-analytical cases (EDTA pour-over, delayed
+glucose separation, lipemic indirect-ISE sodium), biotech culture cases
+(unverified incubator CO2, mycoplasma from a supplement), and civil NDE
+composites (rebound hammer as strength, GPR antenna penetration, UPV
+coupling). Each new case records a public pattern-family URL in `source_url`
+when one exists and remains `expert_validated: false` until domain review.
 
 ### Case-to-source-lane map (new IDs)
 
@@ -132,3 +136,20 @@ until domain review.
 | ASM failure-analysis patterns | RF-020, PL-015, FH-020 |
 | NIST dimensional metrology | IN-017 |
 | NIST PML instrumentation / RF | IN-023, PL-017, FH-021 |
+| Clinical pre-analytical sample handling | RF-010, IN-013, RF-024, PL-018, IN-025 |
+| Biotech cell-culture QC | PL-008, RF-013, PL-019, RF-025 |
+| NIST / civil NDE (rebound, GPR, UPV) | FH-022, IN-026, PL-020 |
+
+## 2026-12 expansion completion
+
+A final synthetic batch closed the remaining expansion targets:
+
+| Lane | Cases |
+|------|-------|
+| Software / cloud incidents | IN-027, PL-021, FH-023, RF-026, IN-028, PL-022 |
+| Manufacturing metrology and process control | IN-029, PL-023, RF-027, FH-024, IN-030 |
+| Civil construction and monitoring | PL-024, RF-028, FH-025, IN-031 |
+| Clinical / biotech QC | IN-032, RF-029, PL-025, PL-026, FH-026 |
+| Expert cases where the obvious explanation is wrong | FH-027, FH-028, FH-029, FH-030, FH-031, FH-032 |
+
+Each new case remains `expert_validated: false` until domain review.

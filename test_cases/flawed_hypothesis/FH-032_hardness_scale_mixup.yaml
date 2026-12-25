@@ -1,0 +1,101 @@
+id: FH-032
+title: Hardness Drop Blamed on Quench After a Rockwell Scale Mix-Up
+version: '1.0'
+domain: materials_science
+subdomain: hardness_testing
+failure_category: flawed_hypothesis
+difficulty: expert
+objective: Explain an apparent hardness collapse after heat treatment of a steel lot.
+protocol:
+- step: 1
+  action: Quench and temper the lot
+  details: The traveler asks for HRC.
+- step: 2
+  action: Measure hardness on a tester left in HRB
+  details: The operator records the numbers as HRC.
+- step: 3
+  action: Reject the lot for a failed quench
+  details: A retest on the HRC scale is in family.
+telemetry:
+  hardness:
+    description: Recorded hardness versus scale
+    data_type: table
+    values:
+      reading:
+      - as_recorded
+      - retest_hrc
+      - historical_hrc
+      value:
+      - 92
+      - 41
+      - 40
+    observations:
+    - The recorded value is 92, which is plausible on HRB and impossible as a typical
+      HRC for this temper.
+    - A retest on HRC reads 41, matching the historical 40 HRC.
+  process:
+    description: Heat-treat and tester records
+    data_type: text
+    observations:
+    - Quench temperature and time match the recipe.
+    - The tester log shows the last scale was HRB.
+    - Microstructure of a witness coupon is tempered martensite, not a failed quench.
+contextual_clues:
+- The obvious story is a failed quench because hardness looked low.
+- 92 HRC is not a realistic value for this alloy and temper.
+- The tester was left on HRB after a previous job.
+- A scale mix-up can make a good lot look soft or, here, make the recorded comparison
+  meaningless.
+ground_truth:
+  root_cause: Hardness was measured on HRB and recorded as HRC, so the lot looked
+    out of family; an HRC retest and the microstructure showed a normal quench.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - The hardness tester was left on the HRB scale
+  - The operator recorded the HRB number as HRC
+  - The lot was rejected for an apparent hardness failure
+  - An HRC retest and the microstructure matched the historical temper
+  intervention: Retest the same coupons on the specified HRC scale, confirm the tester
+    setup, and compare with the heat-treat record.
+  key_evidence:
+  - Tester log shows HRB
+  - Recorded value is 92
+  - HRC retest reads 41
+  - Microstructure is tempered martensite
+  alternative_diagnoses:
+  - A failed quench
+  - Wrong temper temperature
+  - A mixed steel grade
+  why_alternatives_fail:
+    A failed quench: The HRC retest and microstructure are normal.
+    Wrong temper temperature: The recipe record matches and hardness recovers on the
+      correct scale.
+    A mixed steel grade: The witness coupon matches the specified alloy.
+  difficulty_justification: 'Expert: a bad hardness number looks like a heat-treat
+    failure unless the tester scale is checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - hardness
+  - hrc
+  - hrb
+  - scale
+  - rockwell
+  partial_credit_causes:
+    scale mix-up: 0.9
+    wrong hardness scale: 0.85
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by Rockwell scale-selection practice
+source_url: https://www.nist.gov/programs-projects/dimensional-metrology
+expert_validated: false
+tags:
+- materials
+- hardness
+- rockwell
+- scale
+- expert
+author: EpiDebug Team

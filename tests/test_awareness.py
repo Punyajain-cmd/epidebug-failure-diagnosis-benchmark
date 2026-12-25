@@ -447,6 +447,86 @@ def test_dump_already_matching_the_falsifier_retracts_without_a_person():
     assert session.followups == []
 
 
+def test_protocol_plan_does_not_count_as_an_observed_falsifier():
+    """Naming the planned check is not the same as recording its result."""
+    claim = "Rebound-hammer readings were treated as compressive strength without a mix-specific correlation or core calibration."
+    session = DiagnosisSession(
+        session_id="catalog-plan",
+        created_at="2026-01-01T00:00:00+00:00",
+        title="Rebound deck",
+        case_id="FH-022",
+        case_record=(
+            "Decide whether a 28-day parking-deck pour meets the specified 32 MPa "
+            "compressive strength using field rebound readings, then confirm with cores "
+            "if the deck is to open.\n"
+            "Soffit rebound converts to 22.4 MPa on the generic curve.\n"
+            "All three cores exceed 32 MPa."
+        ),
+        observed_record=(
+            "Soffit rebound converts to 22.4 MPa on the generic curve.\n"
+            "All three cores exceed 32 MPa."
+        ),
+        diagnosis=Diagnosis(
+            title="Rebound deck",
+            leading_cause=claim,
+            hypotheses=[
+                Hypothesis(id="rebound_hammer_uncalibrated", statement=claim, score=0.7, posterior=0.7),
+                Hypothesis(
+                    id="mix_water_chloride",
+                    statement="Chloride-bearing mix water pushed concrete chloride over the limit.",
+                    score=0.3,
+                    posterior=0.3,
+                ),
+            ],
+            uncertainty=UncertaintyReport(confidence=0.7, competing_count=2),
+            recommended_intervention=InterventionPlan(
+                description="Cut cores and compare them with the rebound conversion.",
+                target_hypothesis_id="rebound_hammer_uncalibrated",
+                predicted_if_true="Cores disagree with the generic rebound conversion.",
+                predicted_if_false="Cores confirm the rebound-based strength.",
+            ),
+        ),
+    )
+    apply_standalone_audit(session)
+    assert session.diagnosis.leading_cause == claim
+    assert not any(
+        finding.code == "already_falsified"
+        for audit in session.audit_trail
+        for finding in audit.findings
+    )
+
+
+def test_catalog_session_keeps_the_rebound_lead():
+    from pathlib import Path
+
+    from epidebug.schema import TestCase
+
+    case = TestCase.from_yaml(
+        Path(__file__).resolve().parents[1]
+        / "test_cases"
+        / "flawed_hypothesis"
+        / "FH-022_rebound_hammer_as_strength.yaml"
+    )
+    engine = EpistemicDebuggingEngine(prefer_llm=False)
+    session = engine.open_session(case=case)
+    assert "rebound" in (session.diagnosis.leading_cause or "").lower()
+    assert session.observed_record
+    assert "confirm with cores" not in session.observed_record.lower()
+
+
+def test_partial_observation_overlap_does_not_retract_catalog_leads():
+    from pathlib import Path
+
+    from epidebug.schema import TestCase
+
+    engine = EpistemicDebuggingEngine(prefer_llm=False)
+    cases = {case.id: case for case in TestCase.load_all(Path(__file__).resolve().parents[1] / "test_cases")}
+    near_field = engine.open_session(case=cases["FH-021"])
+    assert "near field" in (near_field.diagnosis.leading_cause or "").lower() or "inverse-square" in (near_field.diagnosis.leading_cause or "").lower() or "friis" in (near_field.diagnosis.leading_cause or "").lower()
+    mycoplasma = engine.open_session(case=cases["RF-025"])
+    assert "mycoplasma" in (mycoplasma.diagnosis.leading_cause or "").lower()
+
+
 def test_model_replacement_is_kept_only_when_the_dump_supports_it():
     class Corrector:
         available = True

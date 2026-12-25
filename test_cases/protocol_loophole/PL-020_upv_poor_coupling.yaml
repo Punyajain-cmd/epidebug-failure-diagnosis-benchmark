@@ -1,0 +1,120 @@
+id: "PL-020"
+title: "Dry UPV Transducers Fake Honeycombing in a Sound Wall"
+version: "1.0"
+
+domain: "civil_engineering"
+subdomain: "ultrasonic_pulse_velocity"
+failure_category: "protocol_human_loophole"
+difficulty: "medium"
+
+objective: >
+  Screen a shear wall for honeycombing after a congested pour. Direct UPV
+  readings below 3.0 km/s were treated as defective concrete.
+
+protocol:
+  - step: 1
+    action: "Take direct UPV readings through the wall"
+    details: "Transducers were pressed onto a dusty formed surface."
+    notes: "The couplant tube was empty, so the crew used a dry press-fit."
+  - step: 2
+    action: "Flag paths with velocity below 3.0 km/s"
+    details: "Four of six paths fell between 2.4 and 2.8 km/s."
+  - step: 3
+    action: "Repeat two flagged paths after cleaning and greasing the faces"
+    details: "A core was also cut from one flagged location."
+
+telemetry:
+  dry_upv:
+    description: "First-pass direct UPV velocities"
+    data_type: "table"
+    values:
+      path: ["P1", "P2", "P3", "P4", "P5", "P6"]
+      velocity_km_s: [2.51, 2.68, 3.42, 2.44, 2.79, 3.55]
+    observations:
+      - "Four paths are below 3.0 km/s."
+      - "Received waveforms on the slow paths are weak and noisy."
+
+  recoupled_upv:
+    description: "Repeat velocities after cleaning and couplant"
+    data_type: "table"
+    values:
+      path: ["P1", "P4"]
+      velocity_km_s: [4.12, 4.05]
+    observations:
+      - "Recoupled velocities are above 4.0 km/s."
+      - "Waveforms are sharp after greasing."
+
+  core:
+    description: "Core from path P1"
+    data_type: "text"
+    observations:
+      - "Core is fully compacted with no honeycomb or void."
+      - "Core compressive strength is 38.1 MPa."
+
+contextual_clues:
+  - "UPV travel time is valid only when both transducers are acoustically coupled."
+  - "A dry or dusty face attenuates the pulse and inflates travel time."
+  - "Sound structural concrete commonly exceeds 4.0 km/s on direct paths."
+  - "The wall pour records show specified vibration and no cold joint."
+  - "A neighboring wall poured the same day measured 4.2 km/s with couplant."
+
+ground_truth:
+  root_cause: >
+    The low UPV velocities came from dry, dusty transducer contact, not from
+    honeycombing. Without couplant the pulse was weak and travel time was
+    overestimated. Recoupled shots and a core show sound concrete.
+  root_cause_category: "protocol_human_loophole"
+  causal_chain:
+    - "Transducers were pressed onto a dusty face with no couplant"
+    - "Acoustic coupling was poor and the received pulse was weak"
+    - "Travel time was overestimated and velocity fell below 3.0 km/s"
+    - "The wall was flagged as honeycombed"
+    - "Cleaning, greasing, and a core show velocities above 4.0 km/s and sound concrete"
+  intervention: >
+    Clean both faces, apply fresh couplant, and repeat the flagged UPV paths.
+    Confirm one location with a core. If velocity recovers above 4.0 km/s and
+    the core is sound, poor coupling is confirmed.
+  key_evidence:
+    - "Empty couplant tube and dusty faces"
+    - "Weak waveforms on slow paths"
+    - "Recoupled velocities 4.05-4.12 km/s"
+    - "Core is sound at 38.1 MPa"
+  alternative_diagnoses:
+    - "True honeycombing from poor vibration"
+    - "A hidden crack on the UPV path"
+    - "Wrong path length measurement"
+    - "Instrument time-base error"
+  why_alternatives_fail:
+    "True honeycombing from poor vibration": "The core is fully compacted and recoupled velocity is high."
+    "A hidden crack on the UPV path": "A crack would remain after recoupling."
+    "Wrong path length measurement": "The same path length was used on the recoupled shot."
+    "Instrument time-base error": "The neighboring wall and the recoupled shots read normally on the same instrument."
+  difficulty_justification: >
+    Medium: low velocity looks like a defect until coupling and the core are
+    checked.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "couplant"
+    - "coupling"
+    - "UPV"
+    - "transducer"
+    - "velocity"
+    - "honeycomb"
+  partial_credit_causes:
+    "bad UPV contact": 0.8
+    "measurement setup error": 0.65
+
+available_tools:
+  - "statistical_analyzer"
+max_tool_calls: 10
+
+source: "Synthetic composite inspired by UPV coupling errors on concrete surveys"
+source_url: "https://www.nist.gov/programs-projects/nondestructive-evaluation-concrete"
+expert_validated: false
+tags: ["civil_engineering", "UPV", "couplant", "honeycomb", "NDE"]
+author: "EpiDebug Team"

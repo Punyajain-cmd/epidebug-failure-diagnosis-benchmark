@@ -1,0 +1,94 @@
+id: RF-029
+title: Expired Immunoassay Calibrator Shifted the Whole Curve
+version: '1.0'
+domain: clinical
+subdomain: immunoassay
+failure_category: reagent_material_flaw
+difficulty: medium
+objective: Explain a sudden upward shift in patient immunoassay results after a calibration.
+protocol:
+- step: 1
+  action: Calibrate the analyzer with a kit from the back of the fridge
+  details: The lot is past its printed expiry.
+- step: 2
+  action: Run QC and patient samples
+  details: QC is high but still inside a wide local range.
+- step: 3
+  action: Repeat with an in-date calibrator
+  details: QC and patients return to the prior mean.
+telemetry:
+  qc:
+    description: Quality-control values around the calibration
+    data_type: numeric
+    values:
+    - 4.1
+    - 4.0
+    - 6.8
+    - 6.9
+    observations:
+    - QC jumped after the calibration.
+    - Patient results shifted by a similar fraction.
+  calibrator:
+    description: Calibrator lot record
+    data_type: text
+    observations:
+    - The calibrator vial is two months past expiry.
+    - An in-date calibrator restores QC and patient means.
+    - The reagent pack itself is in date.
+contextual_clues:
+- The fridge log shows the expired kit was used.
+- No new reagent lot was opened.
+- A second analyzer running the same patients stayed at the old mean.
+- The shift is proportional, not a single-sample outlier.
+ground_truth:
+  root_cause: An expired immunoassay calibrator shifted the calibration curve, raising
+    QC and patient results until an in-date calibrator restored the prior mean.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The analyzer was calibrated with an expired kit
+  - The calibration curve shifted upward
+  - QC and patient results rose together
+  - An in-date calibrator restored the prior mean
+  intervention: Recalibrate with an in-date calibrator, rerun QC, and repeat the shifted
+    patient samples.
+  key_evidence:
+  - Calibrator past expiry
+  - QC jumped after calibration
+  - Patient results shifted proportionally
+  - In-date calibrator restores the mean
+  alternative_diagnoses:
+  - A reagent-pack failure
+  - Patient-population change
+  - QC material degradation only
+  why_alternatives_fail:
+    A reagent-pack failure: The reagent pack is in date and a second analyzer stayed
+      stable.
+    Patient-population change: The second analyzer did not see the shift.
+    QC material degradation only: Patient results shifted with QC.
+  difficulty_justification: 'Medium: a proportional shift after calibration points
+    at the calibrator once expiry is checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - calibrator
+  - expired
+  - immunoassay
+  - calibration
+  - qc
+  partial_credit_causes:
+    expired calibrator: 0.9
+    calibration shift: 0.75
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by immunoassay calibration QC practice
+source_url: https://www.cdc.gov/labquality/index.html
+expert_validated: false
+tags:
+- clinical
+- immunoassay
+- calibrator
+- qc
+author: EpiDebug Team

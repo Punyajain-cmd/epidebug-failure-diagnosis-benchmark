@@ -39,6 +39,8 @@ class DiagnosisSession(BaseModel):
     experiment: Optional[ExperimentInput] = None
     # Visible catalog text only. Never the benchmark answer.
     case_record: str = ""
+    # Observed catalog results only. Protocol plans are not observations.
+    observed_record: str = ""
     extra_information: list[str] = Field(default_factory=list)
     rejected: dict[str, str] = Field(default_factory=dict)
     followups: list[FollowUpRecord] = Field(default_factory=list)

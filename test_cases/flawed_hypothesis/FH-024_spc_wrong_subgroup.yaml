@@ -1,0 +1,96 @@
+id: FH-024
+title: SPC Chart Used the Wrong Subgroup Size and Hid a Shift
+version: '1.0'
+domain: manufacturing
+subdomain: statistical_process_control
+failure_category: flawed_hypothesis
+difficulty: hard
+objective: Decide whether a shaft-diameter process is still in control after the chart
+  shows no alarms.
+protocol:
+- step: 1
+  action: Collect five shafts every hour
+  details: The control plan specifies subgroups of five.
+- step: 2
+  action: Enter the data into a chart configured for subgroups of two
+  details: Limits were never updated.
+- step: 3
+  action: Release the lot because the chart is quiet
+  details: Downstream assembly later finds tight fits.
+telemetry:
+  chart:
+    description: X-bar chart configured for n=2
+    data_type: text
+    observations:
+    - The plotted points stay inside the n=2 limits.
+    - The chart header still says subgroup size 2.
+  remeasure:
+    description: Same hourly means plotted with n=5 limits
+    data_type: numeric
+    values:
+    - 12.002
+    - 12.003
+    - 12.018
+    - 12.019
+    units: mm
+    observations:
+    - Hourly means jumped about 16 µm after a tool change.
+    - With n=5 limits the same means sit outside the upper control limit.
+    - Assembly failures start in the same hour as the mean shift.
+contextual_clues:
+- The control plan and the chart software disagree on subgroup size.
+- Gauge R&R from last month is acceptable.
+- Material certs did not change.
+- The quiet chart was treated as proof the process had not moved.
+ground_truth:
+  root_cause: The SPC chart used subgroup size 2 while the process was sampled at
+    size 5, so the limits were too wide and a real mean shift after the tool change
+    went unalarmed.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - Hourly samples contained five shafts, but the chart assumed two
+  - Control limits stayed too wide for the actual subgroup size
+  - A mean shift after the tool change stayed inside those wide limits
+  - The lot was released and assembly later found tight fits
+  intervention: Replot the same measurements with subgroup size 5 and the matching
+    limits, then confirm the tool-change shift alarms.
+  key_evidence:
+  - Chart header says subgroup size 2
+  - Control plan specifies five shafts
+  - Means jumped 16 µm after the tool change
+  - n=5 limits alarm on the same data
+  alternative_diagnoses:
+  - The process never shifted
+  - Gauge error
+  - A material change
+  why_alternatives_fail:
+    The process never shifted: Assembly failures start with the mean jump.
+    Gauge error: Gauge R&R is acceptable.
+    A material change: Certs did not change.
+  difficulty_justification: 'Hard: a quiet chart looks like proof of control unless
+    the subgroup size is checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - spc
+  - subgroup
+  - chart
+  - limits
+  - x-bar
+  partial_credit_causes:
+    wrong subgroup: 0.9
+    control limits: 0.7
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by SPC subgroup-size mistakes
+source_url: https://www.nist.gov/publications/engineering-statistics-handbook
+expert_validated: false
+tags:
+- manufacturing
+- spc
+- subgroup
+- control-chart
+author: EpiDebug Team

@@ -259,6 +259,13 @@ label {
   align-items: stretch;
 }
 
+@media (min-width: 1101px) {
+  .layout {
+    height: calc(100vh - 78px);
+    overflow: hidden;
+  }
+}
+
 .dossier {
   position: relative;
   padding: 1.05rem 1.1rem var(--dock-h);
@@ -274,7 +281,6 @@ label {
   gap: 0.7rem;
   margin-bottom: 0.25rem;
 }
-.dossier-title-row h2 { margin: 0; }
 .sample-actions,
 .empty-sample-actions {
   display: flex;
@@ -283,6 +289,7 @@ label {
   justify-content: flex-end;
 }
 .empty-sample-actions { margin-bottom: 0.85rem; }
+.dossier-title-row h2 { margin: 0; }
 .hint { color: var(--muted); font-size: 0.88rem; margin-bottom: 0; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
 
@@ -622,9 +629,11 @@ label {
   --ws-bad: #e07a72;
   padding: 0;
   min-width: 0;
-  min-height: calc(100vh - 78px);
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background:
     radial-gradient(900px 420px at 92% -8%, rgba(212, 120, 74, 0.12), transparent 52%),
     radial-gradient(700px 360px at 0% 100%, rgba(61, 155, 143, 0.08), transparent 46%),
@@ -1646,13 +1655,17 @@ ul, ol { margin: 0.3rem 0 0; padding-left: 1.1rem; }
   .confidence { justify-self: stretch; }
   .dossier { padding-bottom: calc(var(--dock-h) + 0.4rem); }
   .busy-pipeline { grid-template-columns: 1fr 1fr; }
-  .workspace { min-height: 0; }
+  .workspace {
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+  }
   .chat-panel {
-    position: sticky;
-    bottom: 0;
+    position: relative;
+    bottom: auto;
   }
   .chat-panel.has-thread {
-    max-height: min(56vh, 440px);
+    max-height: min(42vh, 360px);
   }
 }
 
@@ -1681,8 +1694,9 @@ ul, ol { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 }
 
 @media (min-width: 1101px) {
-  .layout { height: calc(100vh - 78px); }
+  .layout { height: calc(100vh - 78px); overflow: hidden; }
   .dossier { overflow-y: auto; }
+  .workspace { height: 100%; overflow: hidden; }
 }
 
 .sr-only {
@@ -1708,12 +1722,12 @@ ul, ol { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 }
 
 .chat-panel.has-thread {
-  grid-template-rows: auto minmax(10rem, 1fr) auto auto;
-  max-height: min(58vh, 540px);
+  grid-template-rows: auto minmax(8rem, 1fr) auto auto;
+  max-height: min(38vh, 320px);
 }
 
 .chat-panel.is-composing:not(.has-thread) {
-  max-height: min(52vh, 420px);
+  max-height: min(36vh, 280px);
 }
 
 .chat-head {

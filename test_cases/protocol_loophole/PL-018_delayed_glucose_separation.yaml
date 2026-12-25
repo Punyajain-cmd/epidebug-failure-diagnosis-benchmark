@@ -1,0 +1,118 @@
+id: "PL-018"
+title: "Delayed Separation Lets Glycolysis Fake Hypoglycemia"
+version: "1.0"
+
+domain: "clinical"
+subdomain: "glucose_preanalytics"
+failure_category: "protocol_human_loophole"
+difficulty: "easy"
+
+objective: >
+  Confirm a fasting glucose of 2.6 mmol/L before treating presumed hypoglycemia
+  in an outpatient endocrine clinic.
+
+protocol:
+  - step: 1
+    action: "Collect fasting blood into a plain serum tube"
+    details: "No fluoride/oxalate tube was stocked that morning."
+    notes: "The courier run was delayed by a clinic evacuation drill."
+  - step: 2
+    action: "Transport whole blood to the central lab"
+    details: "The tube sat unseparated at room temperature."
+  - step: 3
+    action: "Centrifuge and measure glucose"
+    details: "Time from draw to spin was recorded on the accession log."
+  - step: 4
+    action: "Redraw and separate within 20 minutes"
+    details: "The redraw used a fluoride tube and was walked to the lab."
+
+telemetry:
+  glucose_results:
+    description: "Glucose on the delayed specimen and the prompt redraw"
+    data_type: "table"
+    values:
+      specimen: ["delayed_plain", "prompt_fluoride"]
+      glucose_mmol_L: [2.6, 5.1]
+      minutes_to_spin: [145, 18]
+    expected_range:
+      min: 3.9
+      max: 5.6
+    observations:
+      - "The delayed plain tube reports hypoglycemia."
+      - "The prompt fluoride redraw is a normal fasting glucose."
+
+  accession_log:
+    description: "Processing times"
+    data_type: "text"
+    observations:
+      - "Draw 07:40, received 09:55, centrifuged 10:05."
+      - "The patient had no adrenergic or neuroglycopenic symptoms."
+
+contextual_clues:
+  - "Erythrocytes consume glucose in unseparated whole blood at roughly 5-7% per hour at room temperature."
+  - "Sodium fluoride inhibits glycolysis if added promptly."
+  - "The analyzer glucose QC passed that morning."
+  - "A fingerstick in clinic at the time of the first draw read 5.3 mmol/L."
+  - "The clinic had run out of fluoride tubes after a delayed supply delivery."
+
+ground_truth:
+  root_cause: >
+    The low glucose is a processing artifact. Whole blood sat unseparated for
+    about 145 minutes, so erythrocytes consumed glucose by glycolysis. A prompt
+    fluoride redraw and the clinic fingerstick show the patient was not
+    hypoglycemic.
+  root_cause_category: "protocol_human_loophole"
+  causal_chain:
+    - "A plain serum tube was used because fluoride tubes were unavailable"
+    - "Transport was delayed and the specimen sat unseparated for about 145 minutes"
+    - "Erythrocytes continued glycolysis and consumed glucose"
+    - "The analyzer reported 2.6 mmol/L on the delayed specimen"
+    - "A prompt fluoride redraw and a clinic fingerstick were both normal"
+  intervention: >
+    Discard delayed unseparated glucose specimens. Redraw into a fluoride tube
+    or separate plasma within 30 minutes, and compare with a point-of-care
+    glucose. If the prompt specimen is normal, delayed glycolysis is confirmed.
+  key_evidence:
+    - "145 minutes from draw to spin"
+    - "No fluoride additive on the first tube"
+    - "Prompt redraw and fingerstick are normal"
+    - "Patient is asymptomatic"
+  alternative_diagnoses:
+    - "True fasting hypoglycemia"
+    - "Analyzer glucose method failure"
+    - "Insulinoma workup error"
+    - "Wrong patient label"
+  why_alternatives_fail:
+    "True fasting hypoglycemia": "The patient is asymptomatic and both the fingerstick and prompt redraw are normal."
+    "Analyzer glucose method failure": "QC passed and the prompt specimen on the same analyzer is normal."
+    "Insulinoma workup error": "This was a routine fasting glucose, not a supervised fast with insulin levels."
+    "Wrong patient label": "The redraw was labeled at the bedside and matches the clinic fingerstick."
+  difficulty_justification: >
+    Easy: the delay, missing fluoride, and normal prompt redraw make the
+    glycolysis artifact recoverable.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "glycolysis"
+    - "delayed"
+    - "separation"
+    - "fluoride"
+    - "glucose"
+    - "unseparated"
+  partial_credit_causes:
+    "sample sat too long": 0.75
+    "pre-analytical glucose loss": 0.8
+
+available_tools:
+  - "clinical_sample_checker"
+max_tool_calls: 8
+
+source: "Synthetic composite inspired by glycolysis losses in delayed glucose specimens"
+source_url: "https://www.ncbi.nlm.nih.gov/books/NBK470273/"
+expert_validated: false
+tags: ["clinical", "glucose", "glycolysis", "fluoride", "preanalytical"]
+author: "EpiDebug Team"

@@ -1,0 +1,128 @@
+id: "RF-024"
+title: "K2-EDTA Pour-Over Creates False Hyperkalemia and Hypocalcemia"
+version: "1.0"
+
+domain: "clinical"
+subdomain: "preanalytical_chemistry"
+failure_category: "reagent_material_flaw"
+difficulty: "medium"
+
+objective: >
+  Confirm a critical potassium of 6.8 mmol/L on an emergency chemistry panel
+  before treating presumed hyperkalemia. Calcium and ALP were ordered on the
+  same draw.
+
+protocol:
+  - step: 1
+    action: "Collect venous blood for CBC and chemistry"
+    details: "Night-shift draw used a lavender K2-EDTA tube and a gold SST tube."
+    notes: "The SST tube was short-filled, so the tech topped it up from the EDTA tube."
+  - step: 2
+    action: "Clot, centrifuge, and run the chemistry panel"
+    details: "Analyzer reports K, Na, Ca, Mg, ALP, and hemolysis index."
+  - step: 3
+    action: "Repeat potassium on a freshly drawn lithium-heparin tube"
+    details: "Repeat draw followed the standard order of draw with no pour-over."
+
+telemetry:
+  first_panel:
+    description: "Chemistry results from the topped-up SST specimen"
+    data_type: "table"
+    values:
+      analyte: ["K_mmol_L", "Na_mmol_L", "Ca_mmol_L", "Mg_mmol_L", "ALP_U_L"]
+      result: [6.8, 139, 1.42, 0.48, 18]
+    expected_range:
+      min: 3.5
+      max: 5.1
+    observations:
+      - "Potassium is critically high while calcium, magnesium, and ALP are unexpectedly low."
+      - "Hemolysis index is 8, below the interference flag."
+
+  repeat_panel:
+    description: "Repeat chemistry from a clean lithium-heparin draw"
+    data_type: "table"
+    values:
+      analyte: ["K_mmol_L", "Ca_mmol_L", "ALP_U_L"]
+      result: [4.3, 2.31, 76]
+    observations:
+      - "Repeat potassium, calcium, and ALP are within reference intervals."
+      - "The patient remained asymptomatic with a normal ECG."
+
+  specimen_notes:
+    description: "Collection notes from the night shift"
+    data_type: "text"
+    observations:
+      - "Gold SST was short-filled and topped up from the lavender EDTA tube."
+      - "No clot was visible after centrifugation of the mixed specimen."
+
+contextual_clues:
+  - "K2-EDTA is a potassium salt and a calcium chelator."
+  - "ALP on this analyzer is zinc- and magnesium-dependent."
+  - "The morning QC on the chemistry analyzer passed."
+  - "The patient takes no potassium-sparing diuretic."
+  - "A previous chemistry panel 12 hours earlier showed K 4.2 mmol/L."
+
+ground_truth:
+  root_cause: >
+    The critical potassium is a pre-analytical artifact. Blood from a K2-EDTA
+    tube was poured into a short-filled serum tube. EDTA chelated calcium and
+    magnesium, ALP fell, and the potassium salt of EDTA produced
+    pseudohyperkalemia. A clean redraw normalized the panel.
+  root_cause_category: "reagent_material_flaw"
+  causal_chain:
+    - "The SST tube was short-filled and topped up from a K2-EDTA tube"
+    - "EDTA entered the chemistry specimen"
+    - "EDTA chelated calcium and magnesium and inhibited ALP"
+    - "The potassium salt of EDTA raised measured potassium"
+    - "The analyzer reported hyperkalemia with hypocalcemia on an otherwise non-hemolyzed sample"
+    - "A clean lithium-heparin redraw restored potassium, calcium, and ALP"
+  intervention: >
+    Discard the mixed specimen. Redraw a dedicated lithium-heparin or serum
+    tube with the correct order of draw and no pour-over. Repeat potassium,
+    calcium, and ALP. If the panel returns to the prior baseline, EDTA
+    contamination is confirmed.
+  key_evidence:
+    - "Short-filled SST was topped up from the lavender EDTA tube"
+    - "K is high while Ca, Mg, and ALP are low"
+    - "Hemolysis index is normal"
+    - "Clean redraw and ECG are normal"
+  alternative_diagnoses:
+    - "True hyperkalemia from acute kidney injury"
+    - "In-vitro hemolysis"
+    - "Analyzer ISE drift"
+    - "Occult tumor lysis"
+  why_alternatives_fail:
+    "True hyperkalemia from acute kidney injury": "The clean redraw is normal and the ECG is unchanged."
+    "In-vitro hemolysis": "Hemolysis index is 8 and the specimen is not visibly hemolyzed."
+    "Analyzer ISE drift": "QC passed and the redraw on the same analyzer is normal."
+    "Occult tumor lysis": "Calcium would not collapse in this pattern, and the redraw is normal."
+  difficulty_justification: >
+    Medium: the K/Ca/ALP pattern plus the pour-over note is diagnostic, but
+    true hyperkalemia is the first clinical fear.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "EDTA"
+    - "pour"
+    - "potassium"
+    - "calcium"
+    - "contamination"
+    - "tube"
+  partial_credit_causes:
+    "wrong tube": 0.7
+    "pre-analytical contamination": 0.75
+    "EDTA contamination": 0.9
+
+available_tools:
+  - "clinical_sample_checker"
+max_tool_calls: 10
+
+source: "Synthetic composite inspired by EDTA contamination of chemistry specimens"
+source_url: "https://www.ncbi.nlm.nih.gov/books/NBK470273/"
+expert_validated: false
+tags: ["clinical", "EDTA", "pseudohyperkalemia", "preanalytical", "calcium"]
+author: "EpiDebug Team"

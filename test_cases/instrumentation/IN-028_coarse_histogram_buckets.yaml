@@ -1,0 +1,102 @@
+id: IN-028
+title: Histogram Buckets Too Coarse to See a Real Latency Shift
+version: '1.0'
+domain: software_systems
+subdomain: metrics_histograms
+failure_category: instrumentation_artifact
+difficulty: hard
+objective: Decide whether a reported p99 improvement after a client change is real.
+protocol:
+- step: 1
+  action: Ship a client timeout change
+  details: The team expects lower tail latency.
+- step: 2
+  action: Read p99 from a histogram with buckets at 0.1, 0.5, 1, and 5 seconds
+  details: Dashboards use histogram_quantile.
+- step: 3
+  action: Compare with raw request logs
+  details: Logs keep millisecond timings.
+telemetry:
+  histogram:
+    description: Prometheus histogram quantile estimate
+    data_type: table
+    values:
+      window:
+      - before
+      - after
+      p99_s:
+      - 0.98
+      - 0.97
+    observations:
+    - The dashboard p99 barely moved.
+    - Almost every observation fell in the 0.5-1.0 s bucket both before and after.
+  logs:
+    description: Raw checkout timings from request logs
+    data_type: numeric
+    values:
+    - 820.0
+    - 840.0
+    - 610.0
+    - 600.0
+    units: ms
+    observations:
+    - Logged p99 fell from about 830 ms to about 605 ms.
+    - The coarse 0.5-1.0 s bucket hid that shift.
+contextual_clues:
+- The histogram buckets were copied from a default template.
+- No scrape failures occurred.
+- A debug deployment with finer buckets shows the same drop the logs show.
+- The client change did ship to every pod.
+ground_truth:
+  root_cause: Histogram buckets were too coarse, so histogram_quantile reported an
+    unchanged p99 even though raw logs and a finer histogram showed a real latency
+    drop.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - Latency histograms used only 0.1, 0.5, 1, and 5 second buckets
+  - Before and after traffic both landed in the 0.5-1.0 s bucket
+  - The quantile estimate stayed near 1 s
+  - Raw logs showed the true p99 drop that the coarse buckets hid
+  intervention: Recompute p99 from raw logs or from a histogram with buckets around
+    the observed 600-850 ms band, and compare with the coarse dashboard.
+  key_evidence:
+  - Buckets stop at 0.5 and 1.0 s
+  - Dashboard p99 barely moved
+  - Raw logs show a drop from 830 ms to 605 ms
+  - Finer buckets reproduce the log result
+  alternative_diagnoses:
+  - The client change did nothing
+  - Scrape loss
+  - A dashboard query bug unrelated to buckets
+  why_alternatives_fail:
+    The client change did nothing: Raw logs and the finer histogram both show a drop.
+    Scrape loss: No scrape failures occurred.
+    A dashboard query bug unrelated to buckets: The same query on finer buckets matches
+      the logs.
+  difficulty_justification: 'Hard: an unchanged dashboard looks like a failed rollout
+    unless bucket resolution is checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - histogram
+  - bucket
+  - quantile
+  - coarse
+  - latency
+  partial_credit_causes:
+    coarse buckets: 0.85
+    histogram quantile: 0.7
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by Prometheus histogram-bucket practice notes
+source_url: https://prometheus.io/docs/practices/histograms/
+expert_validated: false
+tags:
+- software
+- prometheus
+- histogram
+- latency
+author: EpiDebug Team

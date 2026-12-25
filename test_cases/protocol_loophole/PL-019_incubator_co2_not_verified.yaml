@@ -1,0 +1,119 @@
+id: "PL-019"
+title: "Unverified Incubator CO2 Alkalinizes Bicarbonate Medium"
+version: "1.0"
+
+domain: "biotech"
+subdomain: "cell_culture"
+failure_category: "protocol_human_loophole"
+difficulty: "medium"
+
+objective: >
+  Expand HEK293 cells for a transfection. After 48 hours the medium is
+  purple-red, growth is slow, and transfection efficiency collapses.
+
+protocol:
+  - step: 1
+    action: "Seed cells in DMEM with 10% FBS and bicarbonate buffer"
+    details: "Phenol red is included as a pH indicator."
+  - step: 2
+    action: "Place flasks in the shared CO2 incubator"
+    details: "The display reads 5.0% CO2."
+    notes: "The independent Fyrite check scheduled after a tank change was skipped."
+  - step: 3
+    action: "Inspect at 48 hours and transfect"
+    details: "A sister flask held in a second incubator grows normally."
+
+telemetry:
+  culture_readout:
+    description: "48-hour culture observations"
+    data_type: "text"
+    observations:
+      - "Medium in the shared incubator is purple-red, not salmon."
+      - "Confluence is about 40% versus 80% in the sister flask."
+      - "Transfection efficiency is 8% versus a historical 45%."
+
+  gas_and_ph:
+    description: "Independent checks after the failure"
+    data_type: "table"
+    values:
+      measurement: ["display_CO2_pct", "fyrite_CO2_pct", "medium_pH"]
+      shared_incubator: [5.0, 1.8, 7.82]
+      sister_incubator: [5.0, 5.1, 7.41]
+    observations:
+      - "The shared incubator display still reads 5.0% while Fyrite reads 1.8%."
+      - "Medium pH is 7.82 in the failed flasks."
+
+  seed_qc:
+    description: "Seed-stock checks"
+    data_type: "text"
+    observations:
+      - "The same seed stock grows normally in the sister incubator."
+      - "Mycoplasma PCR on the seed is negative."
+
+contextual_clues:
+  - "Bicarbonate medium needs about 5% CO2 to hold pH near 7.4."
+  - "A CO2 tank was changed the evening before seeding."
+  - "Phenol red turns purple-red as medium becomes alkaline."
+  - "The incubator display sensor had not been calibrated this quarter."
+  - "Room temperature logs are normal."
+
+ground_truth:
+  root_cause: >
+    The shared incubator CO2 was not verified after a tank change. The display
+    still read 5%, but chamber CO2 was 1.8%. Bicarbonate medium alkalinized,
+    phenol red turned purple, growth slowed, and transfection failed. The
+    sister incubator and a negative mycoplasma PCR rule out a bad seed.
+  root_cause_category: "protocol_human_loophole"
+  causal_chain:
+    - "A CO2 tank change was not followed by an independent chamber check"
+    - "Chamber CO2 fell to 1.8% while the display still read 5.0%"
+    - "Bicarbonate medium lost its CO2 equilibrium and pH rose to 7.82"
+    - "Phenol red turned purple-red and cell growth slowed"
+    - "Transfection efficiency collapsed while a sister incubator culture succeeded"
+  intervention: >
+    Measure chamber CO2 with a calibrated meter, restore 5% CO2, replace the
+    alkaline medium, and repeat the expansion from a retained seed aliquot.
+    If pH and growth recover, the skipped CO2 verification is confirmed.
+  key_evidence:
+    - "Fyrite 1.8% versus display 5.0%"
+    - "Medium pH 7.82 and purple-red phenol red"
+    - "Sister incubator culture is normal"
+    - "Mycoplasma PCR is negative"
+  alternative_diagnoses:
+    - "Bad seed stock or mycoplasma"
+    - "Expired medium or serum"
+    - "Transfection reagent failure"
+    - "Over-trypsinization at seeding"
+  why_alternatives_fail:
+    "Bad seed stock or mycoplasma": "The same seed grows in the sister incubator and PCR is negative."
+    "Expired medium or serum": "The sister flask used the same medium lot."
+    "Transfection reagent failure": "Growth was already slow before transfection."
+    "Over-trypsinization at seeding": "Viability at seed was 96% and the sister flask used the same suspension."
+  difficulty_justification: >
+    Medium: purple medium could be blamed on contamination until the display
+    and Fyrite readings are compared.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "CO2"
+    - "incubator"
+    - "pH"
+    - "alkaline"
+    - "bicarbonate"
+    - "Fyrite"
+  partial_credit_causes:
+    "incubator problem": 0.7
+    "wrong CO2": 0.85
+
+available_tools:
+  - "ph_calculator"
+max_tool_calls: 10
+
+source: "Synthetic composite inspired by unverified CO2 incubator failures in bicarbonate culture"
+expert_validated: false
+tags: ["biotech", "incubator", "CO2", "phenol_red", "cell_culture"]
+author: "EpiDebug Team"

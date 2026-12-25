@@ -1,0 +1,96 @@
+id: PL-022
+title: Canary Feature Flag Left On After the Experiment Ended
+version: '1.0'
+domain: software_systems
+subdomain: feature_flags
+failure_category: protocol_human_loophole
+difficulty: medium
+objective: Explain why 5% of users still hit a retired checkout path a week after
+  the canary was declared finished.
+protocol:
+- step: 1
+  action: Enable a canary flag for 5% of checkout traffic
+  details: The new path skips an address check.
+- step: 2
+  action: Declare the canary finished and revert the code path
+  details: The flag itself is not turned off.
+- step: 3
+  action: Watch address-validation failures
+  details: A small slice of users still skip the check.
+telemetry:
+  flag:
+    description: Feature-flag evaluation log
+    data_type: text
+    observations:
+    - checkout_skip_address_check still evaluates true for 5% of user ids.
+    - The flag changelog shows no disable event after the canary review.
+  failures:
+    description: Address-validation failures by cohort
+    data_type: table
+    values:
+      cohort:
+      - flag_on
+      - flag_off
+      fail_rate:
+      - 0.18
+      - 0.01
+    observations:
+    - Failures concentrate in the cohort that still receives the flag.
+    - Users with the flag off match the pre-canary baseline.
+contextual_clues:
+- The canary review ticket says the code was reverted.
+- No deploy happened on the day failures continued.
+- The flag service is independent of the application binary.
+- A teammate blamed a CDN cache of the old JavaScript.
+ground_truth:
+  root_cause: The canary feature flag was left on after the experiment ended, so 5%
+    of users still skipped address validation on the retired path.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The canary flag enabled a skip-address path for 5% of users
+  - The review reverted the code but left the flag enabled
+  - Flag evaluations continued to send that cohort down the retired path
+  - Address-validation failures persisted only in the flag-on cohort
+  intervention: Disable the canary flag, confirm evaluations return false, and remeasure
+    address-validation failures in the previously exposed cohort.
+  key_evidence:
+  - Flag still true for 5% of users
+  - No disable event after the review
+  - Failures concentrate in the flag-on cohort
+  - Flag-off users match baseline
+  alternative_diagnoses:
+  - CDN cached old JavaScript
+  - A new address-service outage
+  - The code revert never shipped
+  why_alternatives_fail:
+    CDN cached old JavaScript: Failures follow flag evaluation, not asset version.
+    A new address-service outage: Flag-off users match the baseline.
+    The code revert never shipped: No deploy was needed; the flag still selects the
+      path.
+  difficulty_justification: 'Medium: a finished canary looks closed until the flag
+    service is checked.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - flag
+  - canary
+  - feature
+  - cohort
+  - enabled
+  partial_credit_causes:
+    feature flag left on: 0.9
+    canary flag: 0.8
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by leftover feature-flag incident patterns
+source_url: https://martinfowler.com/articles/feature-toggles.html
+expert_validated: false
+tags:
+- software
+- feature-flag
+- canary
+- checkout
+author: EpiDebug Team

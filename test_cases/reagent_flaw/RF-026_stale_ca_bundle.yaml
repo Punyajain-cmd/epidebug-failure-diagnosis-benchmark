@@ -1,0 +1,95 @@
+id: RF-026
+title: Stale CA Bundle Rejected a Rotated Payment Certificate
+version: '1.0'
+domain: software_systems
+subdomain: tls_trust
+failure_category: reagent_material_flaw
+difficulty: medium
+objective: Restore payment authorization after TLS handshakes started failing on only
+  the older worker image.
+protocol:
+- step: 1
+  action: Payment provider rotates its intermediate certificate
+  details: The new chain uses a newer public CA.
+- step: 2
+  action: Workers keep the CA bundle baked into last quarter's image
+  details: No bundle refresh job ran.
+- step: 3
+  action: Authorize a test payment from old and new images
+  details: Only the old image fails.
+telemetry:
+  handshake:
+    description: TLS handshake results by worker image
+    data_type: table
+    values:
+      image:
+      - workers-2026-09
+      - workers-2026-12
+      result:
+      - unknown CA
+      - ok
+    observations:
+    - 'The old image logs x509: certificate signed by unknown authority.'
+    - The new image, with a current CA bundle, completes the handshake.
+  bundle:
+    description: CA bundle dates inside each image
+    data_type: text
+    observations:
+    - The September image bundle predates the provider's new intermediate.
+    - The provider certificate itself is unexpired and matches the published chain.
+contextual_clues:
+- The provider status page reports a planned certificate rotation.
+- DNS still resolves the payment host.
+- A laptop with a current OS trust store can reach the same endpoint.
+- No application code changed in the failing workers.
+ground_truth:
+  root_cause: The worker image still carried a stale CA bundle, so the rotated payment
+    certificate chain could not be trusted and TLS handshakes failed.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The payment provider rotated to a newer intermediate CA
+  - Old workers kept a CA bundle baked before that rotation
+  - The handshake failed with an unknown-authority error
+  - Workers with a current bundle authorized the same payment
+  intervention: Refresh the CA bundle on the old workers or roll the current image,
+    then repeat the payment handshake against the rotated endpoint.
+  key_evidence:
+  - Old image logs unknown authority
+  - New image handshake succeeds
+  - Bundle date predates the rotation
+  - Provider certificate is unexpired
+  alternative_diagnoses:
+  - Payment provider outage
+  - Expired server certificate
+  - DNS failure
+  why_alternatives_fail:
+    Payment provider outage: A current trust store reaches the same endpoint.
+    Expired server certificate: The provider certificate is unexpired.
+    DNS failure: The payment host still resolves.
+  difficulty_justification: 'Medium: TLS failures look like a provider outage until
+    the two images are compared.'
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - ca
+  - bundle
+  - certificate
+  - tls
+  - stale
+  partial_credit_causes:
+    stale CA bundle: 0.9
+    unknown authority: 0.75
+available_tools: []
+max_tool_calls: 10
+source: Synthetic composite inspired by CA-bundle rotation incident patterns
+source_url: https://curl.se/docs/sslcerts.html
+expert_validated: false
+tags:
+- software
+- tls
+- ca-bundle
+- certificate
+author: EpiDebug Team

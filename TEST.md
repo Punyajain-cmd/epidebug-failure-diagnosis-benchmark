@@ -15,7 +15,7 @@ curl -s http://127.0.0.1:8000/api/health | python3 -c "import sys,json; h=json.l
 curl -s http://127.0.0.1:8000/api/fixtures | python3 -c "import sys,json; h=json.load(sys.stdin); print(h.get('fixtures'))"
 ```
 
-Expect `0.6`, a catalog size of at least 60, and a `dump_demo` file list.
+Expect `0.6`, a catalog size of at least 70, and a `dump_demo` file list.
 
 ## 2. UI (sample fill)
 
@@ -35,6 +35,7 @@ From the repo root, with the server running:
 
 ```bash
 curl -sS -X POST http://127.0.0.1:8000/api/diagnose-bundle \
+  -H "X-EpiDebug-Client: web" \
   -F "title=Housing bore drift / pack venting" \
   -F "domain=machining" \
   -F "unexpected_outcome=The CNC bore is 0.18 mm undersize and smeared; three 21700 cells vented on 2C charge." \
@@ -76,6 +77,7 @@ Chat (heuristic, no API key):
 ```bash
 curl -sS -X POST http://127.0.0.1:8000/api/chat \
   -H "Content-Type: application/json" \
+  -H "X-EpiDebug-Client: web" \
   -d '{"message":"The CNC bore is 0.18 mm undersize and three cells vented on 2C charge."}' \
   | python3 -c 'import json,sys; b=json.load(sys.stdin); print(b["session_id"]); print(b["view"]["chat"]["last_reply"][:200])'
 ```
@@ -85,6 +87,7 @@ HITL (replace `SESSION`):
 ```bash
 curl -sS -X POST http://127.0.0.1:8000/api/sessions/SESSION/add-info \
   -H "Content-Type: application/json" \
+  -H "X-EpiDebug-Client: web" \
   -d '{"information":"Karl Fischer water in electrolyte was 480 ppm"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['view']['history'][-1])"
 ```
 
@@ -118,6 +121,7 @@ print("files", sorted(p.name for p in demo.iterdir() if p.is_file()))
 PY
 
 curl -sS -X POST http://127.0.0.1:8000/api/diagnose-bundle \
+  -H "X-EpiDebug-Client: web" \
   -F "title=Coordinator full dump" \
   -F "domain=machining" \
   -F "unexpected_outcome=Multi-file dump smoke" \

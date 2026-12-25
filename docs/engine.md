@@ -6,7 +6,7 @@ The engine implements the workflow from the research plan:
 
 ## Modes
 
-- **Heuristic** (default, no API key): scores a domain pattern library against the presented text. It does **not** read ground truth. After the self-check, the causal chain keeps the mechanism steps and adds up to four observations from the presented record. The intervention names the check and the observation to remeasure. Chat still asks for missing dump slots.
+- **Heuristic** (default, no API key): scores a domain pattern library against the presented text. It does **not** read ground truth. After the self-check, the causal chain starts with the leading cause, keeps the mechanism steps, and adds up to four observations from the presented record. The intervention names the check and the observation to remeasure. Chat still asks for missing dump slots.
 - **LLM** (if `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is set): asks a model for structured JSON with ranked hypotheses, evidence, and an intervention, and uses the same router for conversational turns. Falls back to heuristic if parsing fails. Default model: `EPIDEBUG_MODEL=gpt-4o-mini`. `OPENAI_BASE_URL` (or `EPIDEBUG_OPENAI_BASE_URL`) points that OpenAI client at a compatible server (vLLM, SGLang, llama.cpp). `https` URLs are allowed; `http` is only allowed on loopback. A rejected URL disables the OpenAI route instead of falling through to the public API.
 
 ## Autonomous self-check
@@ -29,7 +29,7 @@ A lead is not settled because the model stated it. After the self-check commits 
 
 - Standalone: one auditor role, run automatically when a session commits a lead (also after a re-rank).
 - Team: `POST /api/sessions/{id}/audit` runs a proposer, a skeptic, and an evidence clerk in separate prompts. The team does not close on an unresolved objection or an unsupported citation.
-- A failed check writes `mistake_log`, marks the claim rejected by the self-audit, and immediately checks the replacement lead (up to three passes). The dump can falsify a lead on its own when it already matches the recorded falsifier, or when it denies the mechanism the lead claims. Catalog cases are checked against the visible case record, not the benchmark answer. A follow-up that matches the falsifier does the same. The heuristic path does not need an API key and does not read benchmark labels.
+- A failed check writes `mistake_log`, marks the claim rejected by the self-audit, and immediately checks the replacement lead (up to three passes). Observed results can falsify a lead on their own when they already match the recorded falsifier, or when the dump denies the mechanism the lead claims. A protocol step that only plans the check is not that observation. Catalog cases are checked against the visible case record, not the benchmark answer. A follow-up that matches the falsifier does the same. The heuristic path does not need an API key and does not read benchmark labels.
 
 ## Human-in-the-loop
 

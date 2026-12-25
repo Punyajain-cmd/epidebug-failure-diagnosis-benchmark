@@ -1,0 +1,123 @@
+id: "RF-025"
+title: "Mycoplasma Contamination Slows a Mammalian Culture"
+version: "1.0"
+
+domain: "biotech"
+subdomain: "cell_culture_qc"
+failure_category: "reagent_material_flaw"
+difficulty: "hard"
+
+objective: >
+  Maintain a CHO producer line for a titer assay. Over two passages the
+  doubling time lengthens, titer falls, and the medium stays only slightly
+  hazy.
+
+protocol:
+  - step: 1
+    action: "Thaw a working bank vial and expand in shake flasks"
+    details: "A new bottle of glutamine supplement was opened for this thaw."
+  - step: 2
+    action: "Passage twice and seed the titer assay"
+    details: "No mycoplasma test was run on this bank vial after receipt."
+  - step: 3
+    action: "Investigate slow growth"
+    details: "Hoechst stain and mycoplasma PCR are added after the titer miss."
+
+telemetry:
+  growth:
+    description: "Doubling time and titer across passages"
+    data_type: "table"
+    values:
+      passage: ["historical", "P1", "P2"]
+      doubling_h: [22, 31, 38]
+      titer_mg_L: [420, 260, 180]
+    observations:
+      - "Doubling time lengthens and titer falls over two passages."
+      - "Viability remains above 90%."
+
+  microscopy:
+    description: "Hoechst stain and broth appearance"
+    data_type: "text"
+    observations:
+      - "Medium is only slightly hazy, not frankly turbid."
+      - "Hoechst shows extranuclear filamentous DNA around many cells."
+      - "No rods or cocci are seen on a Gram stain."
+
+  pcr:
+    description: "Mycoplasma PCR on culture, bank, and supplement"
+    data_type: "table"
+    values:
+      sample: ["culture_P2", "working_bank", "glutamine_lot", "sister_flask_old_glutamine"]
+      pcr: ["positive", "negative", "positive", "negative"]
+    observations:
+      - "The new glutamine lot and the affected culture are PCR positive."
+      - "The working bank and a sister flask on the old glutamine lot are negative."
+
+contextual_clues:
+  - "Mycoplasma can slow mammalian cultures without classic bacterial turbidity."
+  - "Hoechst extranuclear staining is a classic mycoplasma clue."
+  - "A contaminated supplement can introduce mycoplasma after a clean thaw."
+  - "The incubator CO2 and temperature logs are normal."
+  - "A nutrient top-up did not restore doubling time."
+
+ground_truth:
+  root_cause: >
+    The new glutamine supplement carried mycoplasma into a clean working bank.
+    The contaminant lengthened doubling time and cut titer without frank
+    turbidity. Hoechst staining and PCR identify the infection; a sister flask
+    on the old supplement stays clean.
+  root_cause_category: "reagent_material_flaw"
+  causal_chain:
+    - "A new glutamine lot was opened for the thaw"
+    - "The lot carried mycoplasma into the culture"
+    - "Mycoplasma competed for nutrients and altered host metabolism"
+    - "Doubling time rose and titer fell while viability stayed high"
+    - "Hoechst and PCR detect mycoplasma in the culture and the glutamine lot"
+  intervention: >
+    Discard the contaminated glutamine lot and the affected cultures. Repeat
+    the expansion from the PCR-negative bank with a certified clean supplement
+    and retest by PCR. If growth and titer recover, mycoplasma from the
+    supplement is confirmed.
+  key_evidence:
+    - "Extranuclear Hoechst staining"
+    - "PCR positive culture and glutamine lot"
+    - "PCR negative bank and sister flask"
+    - "No classic bacterial turbidity"
+  alternative_diagnoses:
+    - "Incubator CO2 drift"
+    - "Exhausted or expired medium"
+    - "Genetic drift of the producer clone"
+    - "Bacterial contamination"
+  why_alternatives_fail:
+    "Incubator CO2 drift": "CO2 logs are normal and the sister flask in the same incubator is healthy."
+    "Exhausted or expired medium": "A nutrient top-up did not restore growth."
+    "Genetic drift of the producer clone": "The bank is PCR negative and recovers with a clean supplement."
+    "Bacterial contamination": "Gram stain is negative and the medium is not frankly turbid."
+  difficulty_justification: >
+    Hard: slow growth is easy to blame on medium or incubator until PCR maps
+    the contaminant to the new supplement.
+
+scoring:
+  weights:
+    root_cause: 0.30
+    causal_chain: 0.40
+    intervention: 0.30
+  root_cause_keywords:
+    - "mycoplasma"
+    - "contamination"
+    - "PCR"
+    - "Hoechst"
+    - "glutamine"
+    - "culture"
+  partial_credit_causes:
+    "culture contamination": 0.75
+    "mycoplasma": 0.95
+
+available_tools:
+  - "statistical_analyzer"
+max_tool_calls: 12
+
+source: "Synthetic composite inspired by mycoplasma introduction through contaminated culture supplements"
+expert_validated: false
+tags: ["biotech", "mycoplasma", "CHO", "contamination", "PCR"]
+author: "EpiDebug Team"
