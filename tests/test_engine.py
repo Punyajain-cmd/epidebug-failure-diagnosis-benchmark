@@ -60,6 +60,16 @@ def test_engine_diagnoses_buffer_case(all_cases):
     assert case.ground_truth.root_cause not in " ".join(diagnosis.leading_causal_chain)
 
 
+def test_grounding_does_not_treat_the_objective_as_an_observation(all_cases):
+    case = next(c for c in all_cases if c.id == "RF-029")
+    diagnosis = EpistemicDebuggingEngine(prefer_llm=False).diagnose_case(case)
+    chain = " ".join(diagnosis.leading_causal_chain)
+    intervention = diagnosis.recommended_intervention.description
+    assert case.objective not in chain
+    assert case.objective not in intervention
+    assert any(step.lower().startswith("observed:") for step in diagnosis.leading_causal_chain)
+
+
 def test_engine_hitl_reject_and_add_info(all_cases):
     case = next(c for c in all_cases if c.id == "IN-001")
     engine = EpistemicDebuggingEngine(prefer_llm=False)

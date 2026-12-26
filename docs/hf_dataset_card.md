@@ -42,7 +42,7 @@ Gold labels are public because the GitHub corpus is public. Held-out still means
 
 ## Scoring
 
-The repository scorer weights root cause 30%, causal chain 40%, and intervention 30%. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of 0.532 on all 99 cases. Closed-model scores are not part of this release.
+The repository scorer weights root cause 30%, causal chain 40%, and intervention 30%. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of 0.530 on all 99 cases. Closed-model scores are not part of this release.
 
 ## Limits
 
