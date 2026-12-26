@@ -51,6 +51,14 @@ The AI or engine must then provide:
 
 The current set contains **99 YAML cases** across these domains, including incomplete and ambiguous information-regime cases. The December 2026 expansion closed the documented targets of 10 additional software, manufacturing, civil, and clinical/biotech cases, plus 10 expert-level cases where the obvious explanation is wrong.
 
+Public copies of this release:
+
+- Researcher UI: [https://epidebug.vercel.app](https://epidebug.vercel.app)
+- Long-form dataset: [https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis](https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis)
+- Manuscript: `paper/draft.md`
+
+The Hugging Face dataset `punyajain/epistemic-debugging-benchmark` is an older multiple-choice set and is not this 99-case corpus. Export the long-form files with `python scripts/export_hf_dataset.py`.
+
 ---
 
 ## 🚀 Quick Start

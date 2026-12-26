@@ -1,7 +1,7 @@
 # EpiDebug: Evidence-Grounded Diagnosis of Scientific and Engineering Failures
 
 **Punya Malaiya Jain**  
-EpiDebug project manuscript · 23 December 2026
+EpiDebug project manuscript · 25 December 2026
 
 ## Abstract
 
@@ -106,7 +106,7 @@ The EpiDebug heuristic engine is scored as a model on the same rubric. Epistemic
 
 ## 7. Results
 
-All numbers below are from the heuristic engine and deterministic scorer on 23 December 2026. No API keys were used.
+All numbers below are from the heuristic engine and deterministic scorer on 23 December 2026. No API keys were used. The 25 December 2026 release republishes the same 99-case scores and adds the public dataset export and the live catalog deploy.
 
 ### 7.1 Reference baselines (n = 99)
 
@@ -178,7 +178,11 @@ Failed experiments are a large, poorly captured part of the scientific record. A
 
 EpiDebug scores must not be used for safety-critical decisions in batteries, pressure systems, medicine, structures, or robotics. A qualified engineer and a discriminating test remain required.
 
-## 10. Reproducibility
+## 10. Public release
+
+The long-form corpus is published as `punyajain/epidebug-failure-diagnosis` on Hugging Face, separate from the older multiple-choice dataset `punyajain/epistemic-debugging-benchmark`. `cases.jsonl` keeps gold labels because the GitHub YAML is already public. `inputs.jsonl` removes `ground_truth` and `scoring` and adds the model prompt. The researcher UI is served at [https://epidebug.vercel.app](https://epidebug.vercel.app). A production function that omits `test_cases/` reports an empty catalog, so the Vercel bundle now includes that directory explicitly.
+
+## 11. Reproducibility
 
 ```bash
 pip install -e ".[dev,web]"
@@ -191,6 +195,10 @@ python scripts/serve.py
 ```
 
 Code and cases: [https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark](https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark)
+
+Dataset: [https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis](https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis)
+
+Live UI: [https://epidebug.vercel.app](https://epidebug.vercel.app)
 
 ## References
 

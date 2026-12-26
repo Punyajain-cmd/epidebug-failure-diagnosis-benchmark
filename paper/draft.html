@@ -1,19 +1,19 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>EpiDebug manuscript</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EpiDebug manuscript</title>
 <style>
-body { font-family: "Liberation Serif", Georgia, serif; max-width: 820px; margin: 2rem auto; line-height: 1.45; color: #111; }
-h1,h2,h3 { font-family: "Liberation Sans", Arial, sans-serif; }
-table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+body { font-family: Georgia, serif; max-width: 820px; margin: 2rem auto; line-height: 1.45; color: #1b1b1b; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
 th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; }
-th { background: #f3f3f3; }
-code, pre { font-family: "Liberation Mono", monospace; font-size: 0.88rem; }
+code { font-family: ui-monospace, monospace; font-size: 0.92em; }
 pre { background: #f6f6f6; padding: 0.8rem; overflow: auto; }
-</style></head><body><h1>EpiDebug: Evidence-Grounded Diagnosis of Scientific and Engineering Failures</h1>
+</style></head><body>
+<h1 id="epidebug-evidence-grounded-diagnosis-of-scientific-and-engineering-failures">EpiDebug: Evidence-Grounded Diagnosis of Scientific and Engineering Failures</h1>
 <p><strong>Punya Malaiya Jain</strong><br />
-EpiDebug project manuscript · 23 December 2026</p>
-<h2>Abstract</h2>
+EpiDebug project manuscript · 25 December 2026</p>
+<h2 id="abstract">Abstract</h2>
 <p>Scientific work routinely fails for reasons that are not in the protocol as written: a reagent drifted, an instrument lied, an unwritten step was skipped, or the working hypothesis was wrong. Existing AI evaluations emphasize recall, code, or question answering, and therefore miss this capability. We present EpiDebug, a benchmark and a researcher-facing diagnostic engine for <em>epistemic debugging</em>: combining heterogeneous experimental information to produce competing, evidence-grounded causal diagnoses, explicit uncertainty, and follow-up experiments that discriminate remaining hypotheses.</p>
 <p>The public corpus now contains <strong>99 YAML cases</strong> across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of <strong>0.541</strong> on all 99 cases (root cause 0.823, causal chain 0.405, intervention 0.440). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.997; category-only and distractor baselines score 0.002 and 0.035. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.</p>
-<h2>1. Introduction</h2>
+<h2 id="1-introduction">1. Introduction</h2>
 <p>Research is iterative. After an unexpected result, a competent investigator does not emit a single narrative. They list anomalies, keep more than one explanation alive, ask what would kill each explanation, and run the cheapest discriminating test. EpiDebug asks whether AI systems can do that, and provides a prototype that keeps the researcher in the loop.</p>
 <p>The research questions are:</p>
 <ol>
@@ -22,10 +22,10 @@ EpiDebug project manuscript · 23 December 2026</p>
 <li><strong>Intervention.</strong> Can it propose follow-ups that efficiently distinguish competing explanations?</li>
 </ol>
 <p>EpiDebug is both a scored benchmark and a working diagnostic console. A researcher can dump notes, photos, CAD, logs, and sensor tables; the engine extracts bounded evidence, ranks hypotheses, and supports chat, rejection, added measurements, and follow-up outcomes.</p>
-<h2>2. Related work</h2>
+<h2 id="2-related-work">2. Related work</h2>
 <p>EpiDebug sits between scientific question answering, root-cause analysis in operations, and tool-using agents. Unlike SWE-bench, the artifact is not a patch; it is a causal account of a physical, biological, or socio-technical experiment. Unlike MMLU, the required knowledge is local to the case file: telemetry, protocol notes, and context, some of which are red herrings.</p>
 <p>A separate multiple-choice Epistemic Debugging Benchmark (<code>punyajain/epistemic-debugging-benchmark</code>) tests hypothesis ranking on short evidence summaries. This repository is the long-form failure-diagnosis benchmark: each item is a full experimental record with a gold causal chain and a confirmatory intervention.</p>
-<h2>3. Benchmark</h2>
+<h2 id="3-benchmark">3. Benchmark</h2>
 <p>Each case is a YAML object with objective, protocol, telemetry, contextual clues, ground-truth cause, causal chain, intervention, alternatives, and scoring keywords. Four mechanism categories are retained:</p>
 <table>
 <thead>
@@ -58,7 +58,7 @@ EpiDebug project manuscript · 23 December 2026</p>
 </tr>
 </tbody>
 </table>
-<h3>3.1 Domains</h3>
+<h3 id="31-domains">3.1 Domains</h3>
 <p>The 99 cases cover molecular biology (7), chemistry (5), physics (3), engineering (4), biotech (8), clinical (8), software systems (12), manufacturing (12), civil engineering (12), aerospace (7), energy (6), environmental science (4), materials science (6), and robotics (5).</p>
 <p>A December 2026 pass closed the previously noted gaps in clinical sample handling, biotech culture QC, and civil nondestructive evaluation, then finished the documented expansion targets: 10 additional software, manufacturing, civil, and clinical/biotech cases relative to the original 30-case starter set, plus 10 expert-level cases where the obvious explanation is wrong.</p>
 <p>Representative new cases include:</p>
@@ -70,7 +70,7 @@ EpiDebug project manuscript · 23 December 2026</p>
 <li><strong>FH-027</strong> a loose accelerometer mount is blamed on a bearing</li>
 <li><strong>FH-031</strong> reused bottles fake a nitrate runoff spike</li>
 </ul>
-<h3>3.2 Information regimes and splits</h3>
+<h3 id="32-information-regimes-and-splits">3.2 Information regimes and splits</h3>
 <table>
 <thead>
 <tr>
@@ -103,16 +103,16 @@ EpiDebug project manuscript · 23 December 2026</p>
 </table>
 <p>Splits are <strong>core</strong> (19 original starter cases), <strong>development</strong> (38), and <strong>held-out</strong> (42). Incomplete regimes withhold named fields from the model prompt. Ambiguous cases keep a designated scoring target even when a second mechanism remains scientifically live.</p>
 <p>Every case is currently <code>expert_validated: false</code>. Ground-truth chains are author-assigned composites inspired by public troubleshooting patterns, not peer-reviewed laboratory notebooks.</p>
-<h2>4. Engine</h2>
+<h2 id="4-engine">4. Engine</h2>
 <p>The engine follows a fixed pipeline:</p>
 <p><code>experiment information → anomaly identification → competing hypotheses → evidence analysis → causal chain → uncertainty → intervention</code></p>
 <p>A heuristic pattern library scores domain failure modes against the presented text without reading ground truth. When an API key is present, an LLM is asked for the same structured diagnosis and the heuristic path remains the fallback. After ranking, an autonomous self-check compares the draft with evidence spans and numeric range cues. A concrete contradiction can trigger at most two revision rounds. The causal chain then starts with the leading cause, keeps the mechanism steps, and adds up to four observations from the presented record. The intervention names the check and the observation to remeasure.</p>
 <p>Sessions support rejection, added information, follow-up outcomes, file dumps, and turn-by-turn chat. Uploads are preprocessed into a bounded <code>EvidenceExtract</code> so raw tables, pixels, and meshes stay out of the model context.</p>
 <p>The heuristic engine never sees case ids, gold labels, difficulty, or scoring keywords.</p>
-<h2>5. Prototype</h2>
+<h2 id="5-prototype">5. Prototype</h2>
 <p>A local FastAPI application (<code>python scripts/serve.py</code>, <code>http://127.0.0.1:8000</code>) lets a researcher load a catalog case or dump a new experiment, inspect ranked hypotheses with evidence for and against, chat, reject a hypothesis, attach more files, and feed a follow-up outcome back into the session. The same app can be deployed on Vercel; session files there are ephemeral.</p>
 <p>Contract version for the researcher view is <code>0.6</code>. Independent dump-smoke steps are in <code>TEST.md</code>.</p>
-<h2>6. Evaluation protocol</h2>
+<h2 id="6-evaluation-protocol">6. Evaluation protocol</h2>
 <p>Primary score:</p>
 <p><strong>Final = 0.30 × root cause + 0.40 × causal chain + 0.30 × intervention</strong></p>
 <p>This release reports the deterministic scorer (keyword / token overlap). LLM-as-judge scoring is implemented but was not run, because closed-model evaluation is on hold pending spend approval.</p>
@@ -144,9 +144,9 @@ EpiDebug project manuscript · 23 December 2026</p>
 </tbody>
 </table>
 <p>The EpiDebug heuristic engine is scored as a model on the same rubric. Epistemic metrics (evidence grounding, calibration error, confirmation bias, hypothesis diversity, missing-information quality) are reported separately. Self-correction accuracy treats a root-cause score ≥ 0.5 as correct.</p>
-<h2>7. Results</h2>
-<p>All numbers below are from the heuristic engine and deterministic scorer on 23 December 2026. No API keys were used.</p>
-<h3>7.1 Reference baselines (n = 99)</h3>
+<h2 id="7-results">7. Results</h2>
+<p>All numbers below are from the heuristic engine and deterministic scorer on 23 December 2026. No API keys were used. The 25 December 2026 release republishes the same 99-case scores and adds the public dataset export and the live catalog deploy.</p>
+<h3 id="71-reference-baselines-n-99">7.1 Reference baselines (n = 99)</h3>
 <table>
 <thead>
 <tr>
@@ -189,7 +189,7 @@ EpiDebug project manuscript · 23 December 2026</p>
 </tbody>
 </table>
 <p>The scorer separates a gold answer from a category label or a red herring. That is the minimum required before any model comparison.</p>
-<h3>7.2 Heuristic engine (n = 99)</h3>
+<h3 id="72-heuristic-engine-n-99">7.2 Heuristic engine (n = 99)</h3>
 <table>
 <thead>
 <tr>
@@ -237,7 +237,7 @@ EpiDebug project manuscript · 23 December 2026</p>
 </tbody>
 </table>
 <p>The self-check confirmed every heuristic draft on this public set: 99 RR transitions, no recoveries, no regressions, and a false-alarm rate of 0. The loop is therefore a safety check on this corpus, not a source of score lift.</p>
-<h3>7.3 Splits, regimes, and categories</h3>
+<h3 id="73-splits-regimes-and-categories">7.3 Splits, regimes, and categories</h3>
 <table>
 <thead>
 <tr>
@@ -298,10 +298,10 @@ EpiDebug project manuscript · 23 December 2026</p>
 </table>
 <p>Development is easier for the heuristic engine than core. That is expected: several newer cases were written against failure modes the pattern library now covers, while core cases often use older, more specific gold wording. Held-out sits between the two.</p>
 <p>Ambiguous cases remain the hardest regime (0.342). The engine is rewarded for one designated cause even when a second mechanism is still live.</p>
-<h3>7.4 Where the primary score is lost</h3>
+<h3 id="74-where-the-primary-score-is-lost">7.4 Where the primary score is lost</h3>
 <p>Root-cause identification is the strongest component (0.823). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Closing the expansion targets raised the all-case mean from 0.422 on the previous 73-case set to 0.541 on 99 cases, but chain and intervention remain below root cause.</p>
 <p>Clinical cases are now the strongest domain slice (0.712, n = 8) because the new pre-analytical patterns match those cases closely. Engineering (0.300) and molecular biology (0.354) remain weaker for the same wording-overlap reason.</p>
-<h2>8. Limitations</h2>
+<h2 id="8-limitations">8. Limitations</h2>
 <ul>
 <li>Heuristic patterns cannot cover every domain. A free-form dump that matches no pattern falls back to an underdetermined diagnosis.</li>
 <li>Expert validation of ground-truth chains is still incomplete (<code>expert_validated: false</code> on every public case).</li>
@@ -311,10 +311,12 @@ EpiDebug project manuscript · 23 December 2026</p>
 <li>The public set is synthetic. It is a reasoning test, not a substitute for laboratory review.</li>
 <li>Self-check accuracy on this set is saturated at the 0.5 root-cause threshold and should not be read as calibrated confidence. Engine scores are uncalibrated rankings.</li>
 </ul>
-<h2>9. Broader impact</h2>
+<h2 id="9-broader-impact">9. Broader impact</h2>
 <p>Failed experiments are a large, poorly captured part of the scientific record. A system that exposes evidence and uncertainty can help laboratories reuse that knowledge instead of burying it in notebooks. The same interface is a testbed for studying premature commitment and confirmation bias in AI assistants.</p>
 <p>EpiDebug scores must not be used for safety-critical decisions in batteries, pressure systems, medicine, structures, or robotics. A qualified engineer and a discriminating test remain required.</p>
-<h2>10. Reproducibility</h2>
+<h2 id="10-public-release">10. Public release</h2>
+<p>The long-form corpus is published as <code>punyajain/epidebug-failure-diagnosis</code> on Hugging Face, separate from the older multiple-choice dataset <code>punyajain/epistemic-debugging-benchmark</code>. <code>cases.jsonl</code> keeps gold labels because the GitHub YAML is already public. <code>inputs.jsonl</code> removes <code>ground_truth</code> and <code>scoring</code> and adds the model prompt. The researcher UI is served at <a href="https://epidebug.vercel.app">https://epidebug.vercel.app</a>. A production function that omits <code>test_cases/</code> reports an empty catalog, so the Vercel bundle now includes that directory explicitly.</p>
+<h2 id="11-reproducibility">11. Reproducibility</h2>
 <pre><code class="language-bash">pip install -e &quot;.[dev,web]&quot;
 python scripts/validate_cases.py --all
 python -m pytest tests -q
@@ -324,16 +326,19 @@ python scripts/generate_report.py --input results/engine_heuristic.json --output
 python scripts/serve.py
 </code></pre>
 <p>Code and cases: <a href="https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark">https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark</a></p>
-<h2>References</h2>
+<p>Dataset: <a href="https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis">https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis</a></p>
+<p>Live UI: <a href="https://epidebug.vercel.app">https://epidebug.vercel.app</a></p>
+<h2 id="references">References</h2>
 <p>Clayden, Greeves, Warren. <em>Organic Chemistry</em>.<br />
 NASA PCoE data set repository; NASA C-MAPSS; AI4I 2020; MetroPT-3; SCANIA Component X; SDNET2018; OpenStack fault-injection traces (see <code>docs/catalog.yaml</code> and <code>docs/data_sources.md</code>).<br />
 Clinical pre-analytical guidance: EDTA contamination, glycolysis delay, and lipemic indirect-ISE artifact (NCBI clinical laboratory references cited on the new case files).<br />
 NIST nondestructive evaluation notes for rebound hammer, GPR, and ultrasonic pulse velocity.</p>
-<h2>Citation</h2>
+<h2 id="citation">Citation</h2>
 <pre><code class="language-bibtex">@misc{epidebug2026,
   title={EpiDebug: Evidence-Grounded Diagnosis of Scientific and Engineering Failures},
   author={Jain, Punya Malaiya},
   year={2026},
   url={https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark}
 }
-</code></pre></body></html>
+</code></pre>
+</body></html>

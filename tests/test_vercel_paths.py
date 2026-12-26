@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from web.app import ROOT, create_app, default_upload_dir
+from web.app import CASES_DIR, ROOT, create_app, default_upload_dir, resolve_data_dir
 
 
 def test_default_upload_dir_local(monkeypatch):
@@ -31,3 +31,15 @@ def test_create_app_honors_vercel_tmp(monkeypatch):
     app = create_app(prefer_llm=False, cases=[])
     assert app.state.upload_dir == Path("/tmp/epidebug-uploads")
     assert (Path("/tmp/epidebug-uploads") / "sessions").is_dir()
+
+
+def test_cases_dir_resolves_next_to_the_package():
+    assert CASES_DIR == ROOT / "test_cases"
+    assert CASES_DIR.is_dir()
+    assert resolve_data_dir("test_cases") == CASES_DIR
+
+
+def test_vercel_config_bundles_the_case_catalog():
+    text = (ROOT / "vercel.json").read_text(encoding="utf-8")
+    assert "test_cases/**" in text
+    assert "mock_data/**" in text
