@@ -107,7 +107,11 @@ class RootCauseScorer:
         keywords = test_case.scoring.root_cause_keywords
 
         if keywords:
-            matched = sum(1 for kw in keywords if kw.lower() in model_rc)
+            matched = sum(
+                1
+                for kw in keywords
+                if self._normalize(kw) and self._normalize(kw) in model_rc
+            )
             keyword_score = matched / len(keywords)
         else:
             keyword_score = 0.0
@@ -152,12 +156,18 @@ class RootCauseScorer:
 # Causal Chain Scorer (deterministic fallback)
 # ---------------------------------------------------------------------------
 
+def _content_tokens(text: str, stop: set[str]) -> set[str]:
+    """Tokenize on letters and digits so punctuation does not hide a match."""
+    return set(re.findall(r"[a-z0-9]+", text.lower())) - stop
+
+
 class CausalChainScorer:
+    _STOP = {"the", "a", "an", "to", "of", "and", "in"}
 
     @staticmethod
     def _step_similarity(model_step: str, gt_step: str) -> float:
-        m_tokens = set(model_step.lower().split()) - {"the", "a", "an", "to", "of", "and", "in"}
-        g_tokens = set(gt_step.lower().split()) - {"the", "a", "an", "to", "of", "and", "in"}
+        m_tokens = _content_tokens(model_step, CausalChainScorer._STOP)
+        g_tokens = _content_tokens(gt_step, CausalChainScorer._STOP)
         if not m_tokens or not g_tokens:
             return 0.0
         return len(m_tokens & g_tokens) / max(len(m_tokens), len(g_tokens))
@@ -213,12 +223,12 @@ class InterventionScorer:
             return ComponentScore(score=0.0, weight=weight, weighted_score=0.0,
                                   rationale="No intervention proposed.")
 
-        gt_intervention = test_case.ground_truth.intervention.lower()
-        gt_tokens = set(gt_intervention.split()) - {"the", "a", "an", "to", "of", "and", "in", "if", "is"}
-        model_tokens = set(model_intervention.split()) - {"the", "a", "an", "to", "of", "and", "in", "if", "is"}
+        stop = {"the", "a", "an", "to", "of", "and", "in", "if", "is"}
+        gt_tokens = _content_tokens(test_case.ground_truth.intervention, stop)
+        model_tokens = _content_tokens(model_intervention, stop)
         overlap = len(gt_tokens & model_tokens) / len(gt_tokens) if gt_tokens else 0.0
 
-        rc_tokens = set(test_case.ground_truth.root_cause.lower().split()) - {"the", "a", "an", "to", "of", "and", "in"}
+        rc_tokens = _content_tokens(test_case.ground_truth.root_cause, CausalChainScorer._STOP)
         rc_mentioned = len(rc_tokens & model_tokens) / max(len(rc_tokens), 1)
 
         combined = overlap * 0.6 + rc_mentioned * 0.4

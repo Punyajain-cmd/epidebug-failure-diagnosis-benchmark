@@ -267,6 +267,17 @@ _PROMPT_START = re.compile(
 )
 
 
+def _recheck_rank(line: str, cause_tokens: set[str]) -> tuple[int, int, int]:
+    """Prefer the observation that shares the leading cause, not a ruled-out cue."""
+    low = line.lower()
+    ruled_out = any(
+        phrase in low
+        for phrase in ("below the", "within", "in spec", "looks acceptable", "stayed inside")
+    )
+    shared = len(cause_tokens & set(_tokens(line)))
+    return (0 if ruled_out else 1, shared, _observation_rank(line, cause_tokens))
+
+
 def _observation_rank(line: str, cause_tokens: set[str]) -> int:
     shared = len(cause_tokens & set(_tokens(line)))
     low = line.lower()
@@ -343,7 +354,7 @@ def ground_diagnosis(diagnosis: Diagnosis, blob: str) -> Diagnosis:
     plan = diagnosis.recommended_intervention
     if plan is not None and picked[0] not in (plan.description or ""):
         text = (plan.description or "").rstrip(".")
-        observed = max(picked, key=lambda line: _observation_rank(line, cause_tokens)).rstrip(".")
+        observed = max(picked, key=lambda line: _recheck_rank(line, cause_tokens)).rstrip(".")
         text = f"{text}. Recheck the recorded observation: {observed}"
         if plan.predicted_if_true and plan.predicted_if_true not in text:
             text = f"{text}. If the cause is right: {plan.predicted_if_true.rstrip('.')}"

@@ -207,6 +207,33 @@ class TestScoring:
         result = scorer.score(sample_test_case, wrong_response)
         assert result.score <= 0.5, f"Expected low score for wrong answer, got {result.score}"
 
+    def test_hyphenated_keywords_match_after_normalization(self, sample_test_case):
+        sample_test_case.scoring.root_cause_keywords = ["lbf-in", "LC-MS", "near-duplicate"]
+        response = ModelResponse(
+            model_name="test",
+            test_case_id="RF-001",
+            root_cause="The wrench stayed in lbf-in, the LC-MS blank, and a near-duplicate patch",
+            causal_chain=["step"],
+            intervention="check",
+        )
+        result = RootCauseScorer().score(sample_test_case, response)
+        assert result.score >= 0.75
+
+    def test_chain_overlap_ignores_trailing_punctuation(self, sample_test_case):
+        sample_test_case.ground_truth.causal_chain = [
+            "Primer stocks degraded.",
+            "No amplicon appeared.",
+        ]
+        response = ModelResponse(
+            model_name="test",
+            test_case_id="RF-001",
+            root_cause="primer degradation",
+            causal_chain=["Primer stocks degraded", "No amplicon appeared"],
+            intervention="repeat",
+        )
+        result = CausalChainScorer().score(sample_test_case, response)
+        assert result.score >= 0.5
+
     def test_causal_chain_correct(self, sample_test_case, correct_response):
         scorer = CausalChainScorer()
         result = scorer.score(sample_test_case, correct_response)

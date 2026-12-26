@@ -339,10 +339,39 @@ def heuristic_after_diagnosis(session: DiagnosisSession) -> str:
     return "\n\n".join(parts)
 
 
+def _diagnosis_followup(session: DiagnosisSession, message: str) -> str | None:
+    """Answer a question about an existing ranking instead of asking to diagnose again."""
+    diagnosis = session.diagnosis
+    if diagnosis is None or not (diagnosis.leading_cause or "").strip():
+        return None
+    plan = diagnosis.recommended_intervention
+    active = [h for h in diagnosis.hypotheses if h.status == "active"]
+    rival = "the next competing cause"
+    if len(active) > 1:
+        rival = active[1].statement.split(". Observed cues:")[0].strip().rstrip(".")
+    asked = message.lower()
+    wants_measure = any(
+        token in asked
+        for token in ("measurement", "separate", "discriminat", "follow-up", "follow up", "check")
+    )
+    parts = [f"The current lead is: {diagnosis.leading_cause}"]
+    if wants_measure and plan and plan.description:
+        parts.append(
+            f"To separate that lead from {rival}, run this check: {plan.description}"
+        )
+    elif plan and plan.description:
+        parts.append(f"A discriminating follow-up is: {plan.description}")
+    parts.append("Reject a hypothesis, add a measurement, or send the follow-up outcome.")
+    return "\n\n".join(parts)
+
+
 def heuristic_clarify(session: DiagnosisSession, message: str) -> tuple[str, list[str]]:
     gaps = missing_slots(session)
     present = present_slot_ids(session)
     heard = message.strip()
+    answered = _diagnosis_followup(session, heard)
+    if answered and not _looks_like_failure(heard):
+        return answered, []
     opener = "I heard you."
     if _looks_like_failure(heard):
         opener = "That's a usable failure description — I'll keep it as the unexpected outcome."

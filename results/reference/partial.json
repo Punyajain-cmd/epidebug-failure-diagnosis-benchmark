@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "model": "partial",
   "mode": "text",
-  "timestamp": "2026-12-25T11:20:38.553794+00:00",
+  "timestamp": "2026-12-26T21:44:08.362801+00:00",
   "total_cases": 99,
   "reference_model": true,
   "results": [
@@ -12,7 +12,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.441540+00:00",
+      "timestamp": "2026-12-26T21:44:08.334956+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-014",
@@ -83,7 +83,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.442879+00:00",
+      "timestamp": "2026-12-26T21:44:08.335326+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-017",
@@ -154,7 +154,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.444146+00:00",
+      "timestamp": "2026-12-26T21:44:08.335669+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-019",
@@ -187,9 +187,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.81,
+          "score": 0.82,
           "weight": 0.4,
-          "weighted_score": 0.324,
+          "weighted_score": 0.328,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -198,7 +198,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.774,
+        "final_score": 0.778,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -225,7 +225,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.446026+00:00",
+      "timestamp": "2026-12-26T21:44:08.336148+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-003",
@@ -234,10 +234,10 @@
         "causal_chain": [
           "Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate",
           "However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile",
-          "Reaction was run at reflux (78\u00c2\u00b0C) \u00e2\u20ac\u201d high temperature strongly favors elimination over substitution"
+          "Reaction was run at reflux (78\u00b0C) \u2014 high temperature strongly favors elimination over substitution"
         ],
-        "intervention": "Rerun the reaction at room temperature (25\u00c2\u00b0C) or 0\u00c2\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00c2\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.",
-        "raw_response": "### Root Cause\nelimination instead of substitution\n\n### Causal Chain\n1. Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate\n2. However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile\n3. Reaction was run at reflux (78\u00c2\u00b0C) \u00e2\u20ac\u201d high temperature strongly favors elimination over substitution\n\n### Intervention\nRerun the reaction at room temperature (25\u00c2\u00b0C) or 0\u00c2\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00c2\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.\n",
+        "intervention": "Rerun the reaction at room temperature (25\u00b0C) or 0\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.",
+        "raw_response": "### Root Cause\nelimination instead of substitution\n\n### Causal Chain\n1. Researcher assumed SN2 would dominate because 1-bromobutane is a primary substrate\n2. However, NaOEt is a strong base (pKb very low), which can promote E2 as well as act as nucleophile\n3. Reaction was run at reflux (78\u00b0C) \u2014 high temperature strongly favors elimination over substitution\n\n### Intervention\nRerun the reaction at room temperature (25\u00b0C) or 0\u00b0C, using a weaker/smaller nucleophile (e.g., NaI in acetone for Finkelstein, then NaOEt at 25\u00b0C) or switching to a polar aprotic solvent (DMF) to maximize SN2.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -264,12 +264,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.99,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.297,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.797,
+        "final_score": 0.8,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -296,7 +296,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.449132+00:00",
+      "timestamp": "2026-12-26T21:44:08.336948+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-005",
@@ -307,8 +307,8 @@
           "FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius",
           "Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa"
         ],
-        "intervention": "(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u00e2\u2030\u00a4 0.2 mm, or \u00e2\u2030\u00a4 r/10 where r is the notch radius), confirming the 412 MPa peak stress.",
-        "raw_response": "### Root Cause\nFEA mesh was too coarse to capture stress concentration\n\n### Causal Chain\n1. Design included a 2 mm radius notch (step-down feature) at the base of the 15 mm fillet, creating a geometric stress concentration\n2. FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius\n3. Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa\n\n### Intervention\n(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u00e2\u2030\u00a4 0.2 mm, or \u00e2\u2030\u00a4 r/10 where r is the notch radius), confirming the 412 MPa peak stress.\n",
+        "intervention": "(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u2264 0.2 mm, or \u2264 r/10 where r is the notch radius), confirming the 412 MPa peak stress.",
+        "raw_response": "### Root Cause\nFEA mesh was too coarse to capture stress concentration\n\n### Causal Chain\n1. Design included a 2 mm radius notch (step-down feature) at the base of the 15 mm fillet, creating a geometric stress concentration\n2. FEA mesh used a global 2.0 mm element size with no local refinement, resulting in only 1-2 elements across the 2 mm notch radius\n3. Coarse mesh could not resolve the steep stress gradient at the notch root, reporting 190.3 MPa peak stress instead of the true 412 MPa\n\n### Intervention\n(1) Re-run the FEA with proper mesh refinement at the notch root (element size \u2264 0.2 mm, or \u2264 r/10 where r is the notch radius), confirming the 412 MPa peak stress.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -367,7 +367,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.450600+00:00",
+      "timestamp": "2026-12-26T21:44:08.337352+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-009",
@@ -406,12 +406,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.81,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.243,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.65,
+        "final_score": 0.743,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -438,7 +438,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.451584+00:00",
+      "timestamp": "2026-12-26T21:44:08.337629+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-010",
@@ -477,12 +477,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.89,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.267,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.65,
+        "final_score": 0.767,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -509,7 +509,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.452493+00:00",
+      "timestamp": "2026-12-26T21:44:08.337877+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-011",
@@ -548,12 +548,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.88,
+          "score": 0.86,
           "weight": 0.3,
-          "weighted_score": 0.264,
+          "weighted_score": 0.258,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.896,
+        "final_score": 0.89,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -580,7 +580,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.453436+00:00",
+      "timestamp": "2026-12-26T21:44:08.338146+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-012",
@@ -613,18 +613,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.83,
+          "score": 0.86,
           "weight": 0.4,
-          "weighted_score": 0.332,
+          "weighted_score": 0.344,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.94,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.282,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.914,
+        "final_score": 0.944,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -651,7 +651,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.454411+00:00",
+      "timestamp": "2026-12-26T21:44:08.338440+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-013",
@@ -690,12 +690,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.96,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.288,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.788,
+        "final_score": 0.8,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -722,7 +722,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.455477+00:00",
+      "timestamp": "2026-12-26T21:44:08.338731+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-015",
@@ -761,12 +761,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.9,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.27,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.774,
+        "final_score": 0.894,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -793,7 +793,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.456439+00:00",
+      "timestamp": "2026-12-26T21:44:08.338989+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-019",
@@ -826,9 +826,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.79,
+          "score": 0.84,
           "weight": 0.4,
-          "weighted_score": 0.316,
+          "weighted_score": 0.336,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -837,7 +837,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.766,
+        "final_score": 0.786,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -864,7 +864,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.457500+00:00",
+      "timestamp": "2026-12-26T21:44:08.339250+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-020",
@@ -935,7 +935,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.458574+00:00",
+      "timestamp": "2026-12-26T21:44:08.339544+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-021",
@@ -968,18 +968,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.83,
+          "score": 0.82,
           "weight": 0.4,
-          "weighted_score": 0.332,
+          "weighted_score": 0.328,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.84,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.252,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.782,
+        "final_score": 0.88,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -1006,7 +1006,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.459420+00:00",
+      "timestamp": "2026-12-26T21:44:08.339775+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-022",
@@ -1076,7 +1076,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.460111+00:00",
+      "timestamp": "2026-12-26T21:44:08.339949+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-023",
@@ -1146,7 +1146,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.460869+00:00",
+      "timestamp": "2026-12-26T21:44:08.340141+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-024",
@@ -1216,7 +1216,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.461586+00:00",
+      "timestamp": "2026-12-26T21:44:08.340316+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-025",
@@ -1286,7 +1286,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.462261+00:00",
+      "timestamp": "2026-12-26T21:44:08.340481+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-026",
@@ -1356,7 +1356,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.462909+00:00",
+      "timestamp": "2026-12-26T21:44:08.340648+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-027",
@@ -1426,7 +1426,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.463616+00:00",
+      "timestamp": "2026-12-26T21:44:08.340827+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-028",
@@ -1496,7 +1496,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.464286+00:00",
+      "timestamp": "2026-12-26T21:44:08.340992+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-029",
@@ -1566,7 +1566,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.464926+00:00",
+      "timestamp": "2026-12-26T21:44:08.341148+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-030",
@@ -1636,7 +1636,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.465614+00:00",
+      "timestamp": "2026-12-26T21:44:08.341310+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-031",
@@ -1706,7 +1706,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.466283+00:00",
+      "timestamp": "2026-12-26T21:44:08.341482+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-032",
@@ -1776,7 +1776,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.467390+00:00",
+      "timestamp": "2026-12-26T21:44:08.341817+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-016",
@@ -1815,12 +1815,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.98,
+          "score": 0.97,
           "weight": 0.3,
-          "weighted_score": 0.294,
+          "weighted_score": 0.291,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.934,
+        "final_score": 0.931,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -1847,7 +1847,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.468513+00:00",
+      "timestamp": "2026-12-26T21:44:08.342109+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-018",
@@ -1880,9 +1880,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.81,
+          "score": 0.8,
           "weight": 0.4,
-          "weighted_score": 0.324,
+          "weighted_score": 0.32,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -1891,7 +1891,7 @@
           "weighted_score": 0.0,
           "rationale": "Intervention does not address the identified root cause."
         },
-        "final_score": 0.624,
+        "final_score": 0.62,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -1918,7 +1918,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.470859+00:00",
+      "timestamp": "2026-12-26T21:44:08.342521+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-015",
@@ -1989,7 +1989,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.471831+00:00",
+      "timestamp": "2026-12-26T21:44:08.342736+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-016",
@@ -2059,7 +2059,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.472988+00:00",
+      "timestamp": "2026-12-26T21:44:08.343041+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-017",
@@ -2130,7 +2130,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.474553+00:00",
+      "timestamp": "2026-12-26T21:44:08.343341+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-018",
@@ -2163,18 +2163,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.77,
+          "score": 0.8,
           "weight": 0.4,
-          "weighted_score": 0.308,
+          "weighted_score": 0.32,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.84,
+          "score": 0.96,
           "weight": 0.3,
-          "weighted_score": 0.252,
+          "weighted_score": 0.288,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.86,
+        "final_score": 0.908,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -2201,7 +2201,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.475732+00:00",
+      "timestamp": "2026-12-26T21:44:08.343620+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-020",
@@ -2234,9 +2234,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.8,
+          "score": 0.79,
           "weight": 0.4,
-          "weighted_score": 0.32,
+          "weighted_score": 0.316,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -2245,7 +2245,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.77,
+        "final_score": 0.766,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -2272,7 +2272,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.477059+00:00",
+      "timestamp": "2026-12-26T21:44:08.343910+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-023",
@@ -2343,20 +2343,20 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.478718+00:00",
+      "timestamp": "2026-12-26T21:44:08.344353+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-010",
         "mode": "text",
         "root_cause": "inoculation error",
         "causal_chain": [
-          "Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing",
+          "Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing",
           "In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol",
           "Researcher scraped from the top, transferring mostly glycerol with very few cells",
           "Extremely low starting inoculum in 5 mL overnight culture"
         ],
         "intervention": "Thaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.",
-        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
+        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2377,18 +2377,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.9,
+          "score": 0.88,
           "weight": 0.4,
-          "weighted_score": 0.36,
+          "weighted_score": 0.352,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.82,
+          "score": 0.86,
           "weight": 0.3,
-          "weighted_score": 0.246,
+          "weighted_score": 0.258,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.906,
+        "final_score": 0.91,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -2415,7 +2415,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.479775+00:00",
+      "timestamp": "2026-12-26T21:44:08.344624+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-014",
@@ -2448,9 +2448,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.78,
+          "score": 0.8,
           "weight": 0.4,
-          "weighted_score": 0.312,
+          "weighted_score": 0.32,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -2459,7 +2459,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.762,
+        "final_score": 0.77,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -2486,7 +2486,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.480879+00:00",
+      "timestamp": "2026-12-26T21:44:08.344906+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-016",
@@ -2519,9 +2519,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.81,
+          "score": 0.8,
           "weight": 0.4,
-          "weighted_score": 0.324,
+          "weighted_score": 0.32,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -2530,7 +2530,7 @@
           "weighted_score": 0.075,
           "rationale": "Intervention addresses the problem area but is too vague."
         },
-        "final_score": 0.699,
+        "final_score": 0.695,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -2557,7 +2557,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.482695+00:00",
+      "timestamp": "2026-12-26T21:44:08.345400+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-015",
@@ -2566,11 +2566,11 @@
         "causal_chain": [
           "Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks",
           "The nearby CO2 incubator vented CO2 into the ambient air on the bench",
-          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)",
+          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)",
           "Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5"
         ],
         "intervention": "Re-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.",
-        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
+        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2591,18 +2591,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.79,
+          "score": 0.85,
           "weight": 0.4,
-          "weighted_score": 0.316,
+          "weighted_score": 0.34,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.81,
+          "score": 0.84,
           "weight": 0.3,
-          "weighted_score": 0.243,
+          "weighted_score": 0.252,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.859,
+        "final_score": 0.892,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -2629,7 +2629,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.484055+00:00",
+      "timestamp": "2026-12-26T21:44:08.345760+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-016",
@@ -2700,7 +2700,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.485152+00:00",
+      "timestamp": "2026-12-26T21:44:08.346046+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-017",
@@ -2739,12 +2739,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.25,
+          "score": 0.5,
           "weight": 0.3,
-          "weighted_score": 0.075,
-          "rationale": "Intervention addresses the problem area but is too vague."
+          "weighted_score": 0.15,
+          "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.683,
+        "final_score": 0.758,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -2771,7 +2771,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.486967+00:00",
+      "timestamp": "2026-12-26T21:44:08.346464+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-001",
@@ -2842,7 +2842,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.490132+00:00",
+      "timestamp": "2026-12-26T21:44:08.347218+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-005",
@@ -2850,11 +2850,11 @@
         "root_cause": "ADC interleaving reduced the effective sample rate per channel",
         "causal_chain": [
           "Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously",
-          "The MDO3104's ADC architecture uses interleaving \u00e2\u20ac\u201d maximum 5 GS/s sample rate is only available when a single channel is active",
+          "The MDO3104's ADC architecture uses interleaving \u2014 maximum 5 GS/s sample rate is only available when a single channel is active",
           "With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate"
         ],
         "intervention": "Disable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate.",
-        "raw_response": "### Root Cause\nADC interleaving reduced the effective sample rate per channel\n\n### Causal Chain\n1. Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously\n2. The MDO3104's ADC architecture uses interleaving \u00e2\u20ac\u201d maximum 5 GS/s sample rate is only available when a single channel is active\n3. With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate\n\n### Intervention\nDisable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate.\n",
+        "raw_response": "### Root Cause\nADC interleaving reduced the effective sample rate per channel\n\n### Causal Chain\n1. Engineer enables both Channel 1 (signal) and Channel 2 (power rail) on the oscilloscope simultaneously\n2. The MDO3104's ADC architecture uses interleaving \u2014 maximum 5 GS/s sample rate is only available when a single channel is active\n3. With 2 channels active, the ADC interleaving is split and each channel receives approximately 50 MS/s effective sample rate\n\n### Intervention\nDisable Channel 2 (or any other active channels) so that Channel 1 receives the full 5 GS/s sample rate.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2895,7 +2895,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.03,
+          "evidence_grounding": 0.031,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -2913,7 +2913,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.493443+00:00",
+      "timestamp": "2026-12-26T21:44:08.348027+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-007",
@@ -2921,11 +2921,11 @@
         "root_cause": "laser misalignment on flow cytometer",
         "causal_chain": [
           "488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge",
-          "Laser spot is no longer centered on the flow cell interrogation point \u00e2\u20ac\u201d cells at different positions in the sample stream receive different excitation intensities",
+          "Laser spot is no longer centered on the flow cell interrogation point \u2014 cells at different positions in the sample stream receive different excitation intensities",
           "Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue"
         ],
         "intervention": "(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment.",
-        "raw_response": "### Root Cause\nlaser misalignment on flow cytometer\n\n### Causal Chain\n1. 488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge\n2. Laser spot is no longer centered on the flow cell interrogation point \u00e2\u20ac\u201d cells at different positions in the sample stream receive different excitation intensities\n3. Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue\n\n### Intervention\n(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment.\n",
+        "raw_response": "### Root Cause\nlaser misalignment on flow cytometer\n\n### Causal Chain\n1. 488 nm laser alignment gradually drifted over months of heavy use (2-3 sessions/day by 8 users), possibly exacerbated by vibrations from the adjacent centrifuge\n2. Laser spot is no longer centered on the flow cell interrogation point \u2014 cells at different positions in the sample stream receive different excitation intensities\n3. Newly hired technician (3 weeks experience) was unaware of or skipped the mandatory daily CS&T bead QC check that would have detected the alignment issue\n\n### Intervention\n(1) Immediately run CS&T beads and confirm the FITC CV >3% and asymmetric peak shape, documenting the misalignment.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -2984,7 +2984,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.494845+00:00",
+      "timestamp": "2026-12-26T21:44:08.348413+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-009",
@@ -3055,7 +3055,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.495858+00:00",
+      "timestamp": "2026-12-26T21:44:08.348687+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-011",
@@ -3088,18 +3088,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.83,
+          "score": 0.82,
           "weight": 0.4,
-          "weighted_score": 0.332,
+          "weighted_score": 0.328,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.93,
+          "score": 0.9,
           "weight": 0.3,
-          "weighted_score": 0.279,
+          "weighted_score": 0.27,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.911,
+        "final_score": 0.898,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -3126,7 +3126,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.496824+00:00",
+      "timestamp": "2026-12-26T21:44:08.348943+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-012",
@@ -3165,12 +3165,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.87,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.261,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.786,
+        "final_score": 0.897,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -3197,7 +3197,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.497768+00:00",
+      "timestamp": "2026-12-26T21:44:08.349186+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-013",
@@ -3230,18 +3230,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.87,
+          "score": 0.86,
           "weight": 0.4,
-          "weighted_score": 0.348,
+          "weighted_score": 0.344,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.94,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.282,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.93,
+        "final_score": 0.944,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -3268,7 +3268,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.498556+00:00",
+      "timestamp": "2026-12-26T21:44:08.349385+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-014",
@@ -3338,7 +3338,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.499540+00:00",
+      "timestamp": "2026-12-26T21:44:08.349672+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-019",
@@ -3377,12 +3377,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.81,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.243,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.774,
+        "final_score": 0.867,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -3409,7 +3409,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.500568+00:00",
+      "timestamp": "2026-12-26T21:44:08.349948+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-021",
@@ -3480,7 +3480,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.501600+00:00",
+      "timestamp": "2026-12-26T21:44:08.350238+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-022",
@@ -3513,18 +3513,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.79,
+          "score": 0.83,
           "weight": 0.4,
-          "weighted_score": 0.316,
+          "weighted_score": 0.332,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.86,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.258,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.766,
+        "final_score": 0.89,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -3551,7 +3551,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.502630+00:00",
+      "timestamp": "2026-12-26T21:44:08.350504+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-024",
@@ -3584,18 +3584,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.78,
+          "score": 0.77,
           "weight": 0.4,
-          "weighted_score": 0.312,
+          "weighted_score": 0.308,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.94,
+          "score": 0.88,
           "weight": 0.3,
-          "weighted_score": 0.282,
+          "weighted_score": 0.264,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.894,
+        "final_score": 0.872,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -3622,7 +3622,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.503426+00:00",
+      "timestamp": "2026-12-26T21:44:08.350706+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-025",
@@ -3660,12 +3660,12 @@
           "rationale": "Causal chain has correct direction but misses most steps."
         },
         "intervention_score": {
-          "score": 0.86,
+          "score": 0.93,
           "weight": 0.3,
-          "weighted_score": 0.258,
+          "weighted_score": 0.279,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.658,
+        "final_score": 0.679,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -3692,7 +3692,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.504304+00:00",
+      "timestamp": "2026-12-26T21:44:08.350917+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-026",
@@ -3762,7 +3762,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.505014+00:00",
+      "timestamp": "2026-12-26T21:44:08.351105+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-027",
@@ -3832,7 +3832,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.505723+00:00",
+      "timestamp": "2026-12-26T21:44:08.351286+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-028",
@@ -3864,9 +3864,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.83,
+          "score": 0.86,
           "weight": 0.4,
-          "weighted_score": 0.332,
+          "weighted_score": 0.344,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -3875,7 +3875,7 @@
           "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.932,
+        "final_score": 0.944,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -3902,7 +3902,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.506498+00:00",
+      "timestamp": "2026-12-26T21:44:08.351462+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-029",
@@ -3972,7 +3972,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.507202+00:00",
+      "timestamp": "2026-12-26T21:44:08.351622+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-030",
@@ -4042,7 +4042,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.507870+00:00",
+      "timestamp": "2026-12-26T21:44:08.351777+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-031",
@@ -4112,7 +4112,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.508506+00:00",
+      "timestamp": "2026-12-26T21:44:08.351922+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-032",
@@ -4182,20 +4182,20 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.510441+00:00",
+      "timestamp": "2026-12-26T21:44:08.352363+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-001",
         "mode": "text",
         "root_cause": "inoculation error",
         "causal_chain": [
-          "Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing",
+          "Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing",
           "In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol",
           "Researcher scraped from the top, transferring mostly glycerol with very few cells",
           "Extremely low starting inoculum in 5 mL overnight culture"
         ],
         "intervention": "Thaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.",
-        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00c2\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
+        "raw_response": "### Root Cause\ninoculation error\n\n### Causal Chain\n1. Glycerol stock was retrieved from -80\u00b0C without vortexing or mixing\n2. In frozen glycerol stocks, cells sediment to the bottom; top layer is mostly glycerol\n3. Researcher scraped from the top, transferring mostly glycerol with very few cells\n4. Extremely low starting inoculum in 5 mL overnight culture\n\n### Intervention\nThaw a new aliquot of the same glycerol stock, vortex thoroughly for 10-15 seconds to fully resuspend cells, then inoculate a fresh overnight culture.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4216,18 +4216,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.9,
+          "score": 0.88,
           "weight": 0.4,
-          "weighted_score": 0.36,
+          "weighted_score": 0.352,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.82,
+          "score": 0.86,
           "weight": 0.3,
-          "weighted_score": 0.246,
+          "weighted_score": 0.258,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.906,
+        "final_score": 0.91,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -4254,7 +4254,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.513762+00:00",
+      "timestamp": "2026-12-26T21:44:08.353134+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-004",
@@ -4263,10 +4263,10 @@
         "causal_chain": [
           "Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug",
           "During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)",
-          "Once the reaction was running at 70\u00c2\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack"
+          "Once the reaction was running at 70\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack"
         ],
-        "intervention": "(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u00e2\u20ac\u201d a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.",
-        "raw_response": "### Root Cause\noxygen exposure caused catalyst decomposition\n\n### Causal Chain\n1. Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug\n2. During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)\n3. Once the reaction was running at 70\u00c2\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack\n\n### Intervention\n(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u00e2\u20ac\u201d a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.\n",
+        "intervention": "(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u2014 a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.",
+        "raw_response": "### Root Cause\noxygen exposure caused catalyst decomposition\n\n### Causal Chain\n1. Stopcock #3 grease on the Schlenk line dried and cracked over 8 months without maintenance, creating a hairline channel between the bore and plug\n2. During vacuum-N2 purge cycles, the leak was too slow to detect at the manifold gauge (~50 mTorr base pressure vs expected 10-30 mTorr, a subtle sign)\n3. Once the reaction was running at 70\u00b0C with N2 flow, the slight positive room air pressure from HVAC and thermal gradients slowly pushed O2 through the stopcock crack\n\n### Intervention\n(1) Perform a static vacuum leak test: evacuate the Schlenk line to base pressure, isolate from the pump, and monitor pressure rise over 10 minutes \u2014 a well-sealed system should show <5 mTorr rise, a leaking system will show continuous pressure increase.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -4325,7 +4325,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.514715+00:00",
+      "timestamp": "2026-12-26T21:44:08.353382+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-006",
@@ -4358,18 +4358,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.75,
+          "score": 0.79,
           "weight": 0.4,
-          "weighted_score": 0.3,
+          "weighted_score": 0.316,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.8,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.24,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.75,
+        "final_score": 0.856,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 8,
@@ -4396,7 +4396,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.515854+00:00",
+      "timestamp": "2026-12-26T21:44:08.353629+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-007",
@@ -4429,9 +4429,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.83,
+          "score": 0.86,
           "weight": 0.4,
-          "weighted_score": 0.332,
+          "weighted_score": 0.344,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -4440,7 +4440,7 @@
           "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.932,
+        "final_score": 0.944,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -4467,7 +4467,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.516908+00:00",
+      "timestamp": "2026-12-26T21:44:08.353866+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-008",
@@ -4500,18 +4500,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.79,
+          "score": 0.78,
           "weight": 0.4,
-          "weighted_score": 0.316,
+          "weighted_score": 0.312,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.89,
+          "score": 0.97,
           "weight": 0.3,
-          "weighted_score": 0.267,
+          "weighted_score": 0.291,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.883,
+        "final_score": 0.903,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -4538,7 +4538,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.517819+00:00",
+      "timestamp": "2026-12-26T21:44:08.354088+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-009",
@@ -4571,18 +4571,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.85,
+          "score": 0.88,
           "weight": 0.4,
-          "weighted_score": 0.34,
+          "weighted_score": 0.352,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.99,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.297,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.937,
+        "final_score": 0.952,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -4609,7 +4609,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.518897+00:00",
+      "timestamp": "2026-12-26T21:44:08.354377+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-011",
@@ -4648,12 +4648,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.96,
+          "score": 0.88,
           "weight": 0.3,
-          "weighted_score": 0.288,
+          "weighted_score": 0.264,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.908,
+        "final_score": 0.884,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -4680,7 +4680,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.520008+00:00",
+      "timestamp": "2026-12-26T21:44:08.354664+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-012",
@@ -4713,9 +4713,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.81,
+          "score": 0.82,
           "weight": 0.4,
-          "weighted_score": 0.324,
+          "weighted_score": 0.328,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -4724,7 +4724,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.774,
+        "final_score": 0.778,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -4751,7 +4751,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.520951+00:00",
+      "timestamp": "2026-12-26T21:44:08.354915+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-013",
@@ -4822,7 +4822,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.521932+00:00",
+      "timestamp": "2026-12-26T21:44:08.355177+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-015",
@@ -4893,7 +4893,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.522863+00:00",
+      "timestamp": "2026-12-26T21:44:08.355474+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-017",
@@ -4926,9 +4926,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.86,
+          "score": 0.9,
           "weight": 0.4,
-          "weighted_score": 0.344,
+          "weighted_score": 0.36,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -4937,7 +4937,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.794,
+        "final_score": 0.81,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -4964,7 +4964,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.523702+00:00",
+      "timestamp": "2026-12-26T21:44:08.355681+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-018",
@@ -5034,7 +5034,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.524517+00:00",
+      "timestamp": "2026-12-26T21:44:08.355901+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-019",
@@ -5072,12 +5072,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.95,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.285,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.785,
+        "final_score": 0.8,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -5104,7 +5104,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.525284+00:00",
+      "timestamp": "2026-12-26T21:44:08.356101+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-020",
@@ -5174,7 +5174,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.525989+00:00",
+      "timestamp": "2026-12-26T21:44:08.356273+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-021",
@@ -5244,7 +5244,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.526677+00:00",
+      "timestamp": "2026-12-26T21:44:08.356449+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-022",
@@ -5276,9 +5276,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.83,
+          "score": 0.92,
           "weight": 0.4,
-          "weighted_score": 0.332,
+          "weighted_score": 0.368,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -5287,7 +5287,7 @@
           "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.932,
+        "final_score": 0.968,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -5314,7 +5314,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.527338+00:00",
+      "timestamp": "2026-12-26T21:44:08.356617+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-023",
@@ -5384,7 +5384,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.528030+00:00",
+      "timestamp": "2026-12-26T21:44:08.356789+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-024",
@@ -5454,7 +5454,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.528645+00:00",
+      "timestamp": "2026-12-26T21:44:08.356941+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-025",
@@ -5486,9 +5486,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.8,
+          "score": 0.86,
           "weight": 0.4,
-          "weighted_score": 0.32,
+          "weighted_score": 0.344,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -5497,7 +5497,7 @@
           "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.92,
+        "final_score": 0.944,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -5524,7 +5524,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.529248+00:00",
+      "timestamp": "2026-12-26T21:44:08.357094+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-026",
@@ -5556,9 +5556,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.75,
+          "score": 0.8,
           "weight": 0.4,
-          "weighted_score": 0.3,
+          "weighted_score": 0.32,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -5567,7 +5567,7 @@
           "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.9,
+        "final_score": 0.92,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -5594,7 +5594,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.531036+00:00",
+      "timestamp": "2026-12-26T21:44:08.357587+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-001",
@@ -5603,11 +5603,11 @@
         "causal_chain": [
           "Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks",
           "The nearby CO2 incubator vented CO2 into the ambient air on the bench",
-          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)",
+          "Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)",
           "Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5"
         ],
         "intervention": "Re-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.",
-        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u00e2\u2020\u2019 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
+        "raw_response": "### Root Cause\nbuffer pH changed\n\n### Causal Chain\n1. Tris-HCl lysis buffer was prepared and left at room temperature for 3 weeks\n2. The nearby CO2 incubator vented CO2 into the ambient air on the bench\n3. Atmospheric CO2 dissolved into the buffer: CO2 + H2O \u2192 H2CO3 (carbonic acid)\n4. Carbonic acid overwhelmed the Tris buffering capacity, lowering pH from 8.0 to ~6.5\n\n### Intervention\nRe-prepare fresh lysis buffer from stock solutions, verify pH = 8.0 with a freshly calibrated pH meter immediately before use.\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5628,18 +5628,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.79,
+          "score": 0.85,
           "weight": 0.4,
-          "weighted_score": 0.316,
+          "weighted_score": 0.34,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.81,
+          "score": 0.84,
           "weight": 0.3,
-          "weighted_score": 0.243,
+          "weighted_score": 0.252,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.859,
+        "final_score": 0.892,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 15,
@@ -5666,19 +5666,19 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.532979+00:00",
+      "timestamp": "2026-12-26T21:44:08.357954+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-002",
         "mode": "text",
         "root_cause": "primer quality issue",
         "causal_chain": [
-          "Primer working stocks (10 \u00c2\u00b5M) were stored at 4\u00c2\u00b0C instead of -20\u00c2\u00b0C",
-          "At 4\u00c2\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis",
+          "Primer working stocks (10 \u00b5M) were stored at 4\u00b0C instead of -20\u00b0C",
+          "At 4\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis",
           "Multiple freeze-thaw cycles (~15) further accelerated degradation"
         ],
-        "intervention": "Order fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00c2\u00b0C).",
-        "raw_response": "### Root Cause\nprimer quality issue\n\n### Causal Chain\n1. Primer working stocks (10 \u00c2\u00b5M) were stored at 4\u00c2\u00b0C instead of -20\u00c2\u00b0C\n2. At 4\u00c2\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis\n3. Multiple freeze-thaw cycles (~15) further accelerated degradation\n\n### Intervention\nOrder fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00c2\u00b0C).\n",
+        "intervention": "Order fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00b0C).",
+        "raw_response": "### Root Cause\nprimer quality issue\n\n### Causal Chain\n1. Primer working stocks (10 \u00b5M) were stored at 4\u00b0C instead of -20\u00b0C\n2. At 4\u00b0C, dilute oligonucleotides undergo slow depurination and phosphodiester hydrolysis\n3. Multiple freeze-thaw cycles (~15) further accelerated degradation\n\n### Intervention\nOrder fresh primers or prepare new working stocks from the concentrated frozen master stock (-20\u00b0C).\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5705,12 +5705,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.8,
+          "score": 0.88,
           "weight": 0.3,
-          "weighted_score": 0.24,
+          "weighted_score": 0.264,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.74,
+        "final_score": 0.764,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -5719,7 +5719,7 @@
           "anti_patterns": []
         },
         "epistemic": {
-          "evidence_grounding": 0.017,
+          "evidence_grounding": 0.018,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,
@@ -5737,7 +5737,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.536029+00:00",
+      "timestamp": "2026-12-26T21:44:08.358624+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-004",
@@ -5748,8 +5748,8 @@
           "Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum",
           "THF water content rose from <50 ppm (specification) to 1,850 ppm"
         ],
-        "intervention": "Repeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u00e2\u20ac\u201d the ketyl radical should turn deep purple, confirming dryness).",
-        "raw_response": "### Root Cause\nGrignard reagent was destroyed by water\n\n### Causal Chain\n1. Sure/Seal THF bottle septum degraded after ~40 punctures over 14 months, creating micro-channels for atmospheric moisture ingress\n2. Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum\n3. THF water content rose from <50 ppm (specification) to 1,850 ppm\n\n### Intervention\nRepeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u00e2\u20ac\u201d the ketyl radical should turn deep purple, confirming dryness).\n",
+        "intervention": "Repeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u2014 the ketyl radical should turn deep purple, confirming dryness).",
+        "raw_response": "### Root Cause\nGrignard reagent was destroyed by water\n\n### Causal Chain\n1. Sure/Seal THF bottle septum degraded after ~40 punctures over 14 months, creating micro-channels for atmospheric moisture ingress\n2. Lab humidity at 65-70% RH accelerated moisture permeation through the compromised septum\n3. THF water content rose from <50 ppm (specification) to 1,850 ppm\n\n### Intervention\nRepeat the reaction using THF from a freshly opened Sure/Seal bottle (or THF freshly distilled from sodium/benzophenone \u2014 the ketyl radical should turn deep purple, confirming dryness).\n",
         "tool_calls": [],
         "total_tokens": null,
         "latency_seconds": null,
@@ -5776,12 +5776,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.25,
+          "score": 0.5,
           "weight": 0.3,
-          "weighted_score": 0.075,
-          "rationale": "Intervention addresses the problem area but is too vague."
+          "weighted_score": 0.15,
+          "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.575,
+        "final_score": 0.65,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 20,
@@ -5808,7 +5808,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.537607+00:00",
+      "timestamp": "2026-12-26T21:44:08.358983+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-009",
@@ -5879,7 +5879,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.538901+00:00",
+      "timestamp": "2026-12-26T21:44:08.359309+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-010",
@@ -5918,12 +5918,12 @@
           "rationale": "Causal chain captures some key steps but has significant gaps."
         },
         "intervention_score": {
-          "score": 0.97,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.291,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.791,
+        "final_score": 0.8,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -5950,7 +5950,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.540104+00:00",
+      "timestamp": "2026-12-26T21:44:08.359587+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-011",
@@ -5983,18 +5983,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.82,
+          "score": 0.83,
           "weight": 0.4,
-          "weighted_score": 0.328,
+          "weighted_score": 0.332,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.96,
+          "score": 1.0,
           "weight": 0.3,
-          "weighted_score": 0.288,
+          "weighted_score": 0.3,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.916,
+        "final_score": 0.932,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -6021,7 +6021,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.541104+00:00",
+      "timestamp": "2026-12-26T21:44:08.359863+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-012",
@@ -6060,12 +6060,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.9,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.27,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.774,
+        "final_score": 0.894,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -6092,7 +6092,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.542017+00:00",
+      "timestamp": "2026-12-26T21:44:08.360090+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-013",
@@ -6131,12 +6131,12 @@
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.82,
+          "score": 0.95,
           "weight": 0.3,
-          "weighted_score": 0.246,
+          "weighted_score": 0.285,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.846,
+        "final_score": 0.885,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -6163,7 +6163,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.542846+00:00",
+      "timestamp": "2026-12-26T21:44:08.360284+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-014",
@@ -6233,7 +6233,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.544105+00:00",
+      "timestamp": "2026-12-26T21:44:08.360600+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-018",
@@ -6266,9 +6266,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.78,
+          "score": 0.77,
           "weight": 0.4,
-          "weighted_score": 0.312,
+          "weighted_score": 0.308,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -6277,7 +6277,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.762,
+        "final_score": 0.758,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -6304,7 +6304,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.545221+00:00",
+      "timestamp": "2026-12-26T21:44:08.360892+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-020",
@@ -6375,7 +6375,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.546258+00:00",
+      "timestamp": "2026-12-26T21:44:08.361159+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-021",
@@ -6408,18 +6408,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.84,
+          "score": 0.83,
           "weight": 0.4,
-          "weighted_score": 0.336,
+          "weighted_score": 0.332,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.88,
+          "score": 0.95,
           "weight": 0.3,
-          "weighted_score": 0.264,
+          "weighted_score": 0.285,
           "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.9,
+        "final_score": 0.917,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -6446,7 +6446,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.547575+00:00",
+      "timestamp": "2026-12-26T21:44:08.361436+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-022",
@@ -6479,18 +6479,18 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.8,
+          "score": 0.84,
           "weight": 0.4,
-          "weighted_score": 0.32,
+          "weighted_score": 0.336,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
-          "score": 0.5,
+          "score": 0.81,
           "weight": 0.3,
-          "weighted_score": 0.15,
-          "rationale": "Intervention is related but may not isolate the suspected variable."
+          "weighted_score": 0.243,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
         },
-        "final_score": 0.77,
+        "final_score": 0.879,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -6517,7 +6517,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.548865+00:00",
+      "timestamp": "2026-12-26T21:44:08.361681+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-023",
@@ -6550,9 +6550,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.75,
+          "score": 0.79,
           "weight": 0.4,
-          "weighted_score": 0.3,
+          "weighted_score": 0.316,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -6561,7 +6561,7 @@
           "weighted_score": 0.15,
           "rationale": "Intervention is related but may not isolate the suspected variable."
         },
-        "final_score": 0.75,
+        "final_score": 0.766,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 12,
@@ -6588,7 +6588,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.549915+00:00",
+      "timestamp": "2026-12-26T21:44:08.361931+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-024",
@@ -6621,9 +6621,9 @@
           "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
         },
         "causal_chain_score": {
-          "score": 0.84,
+          "score": 0.86,
           "weight": 0.4,
-          "weighted_score": 0.336,
+          "weighted_score": 0.344,
           "rationale": "Causal chain covers most key mechanistic steps."
         },
         "intervention_score": {
@@ -6632,7 +6632,7 @@
           "weighted_score": 0.0,
           "rationale": "Intervention does not address the identified root cause."
         },
-        "final_score": 0.636,
+        "final_score": 0.644,
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
@@ -6659,7 +6659,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.550820+00:00",
+      "timestamp": "2026-12-26T21:44:08.362125+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-025",
@@ -6729,7 +6729,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.551562+00:00",
+      "timestamp": "2026-12-26T21:44:08.362307+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-026",
@@ -6799,7 +6799,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.552313+00:00",
+      "timestamp": "2026-12-26T21:44:08.362474+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-027",
@@ -6869,7 +6869,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.553032+00:00",
+      "timestamp": "2026-12-26T21:44:08.362638+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-028",
@@ -6939,7 +6939,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-25T11:20:38.553729+00:00",
+      "timestamp": "2026-12-26T21:44:08.362791+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-029",
