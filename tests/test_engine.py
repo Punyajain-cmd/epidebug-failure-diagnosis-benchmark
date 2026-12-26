@@ -70,6 +70,31 @@ def test_grounding_does_not_treat_the_objective_as_an_observation(all_cases):
     assert any(step.lower().startswith("observed:") for step in diagnosis.leading_causal_chain)
 
 
+def test_flange_leak_is_diagnosed_as_a_skipped_torque_sequence(all_cases):
+    case = next(c for c in all_cases if c.id == "PL-009")
+    diagnosis = EpistemicDebuggingEngine(prefer_llm=False).diagnose_case(case)
+    lead = diagnosis.leading_cause.lower()
+    assert "star" in lead or "torque sequence" in lead or "sequence" in lead
+    chain = " ".join(diagnosis.leading_causal_chain)
+    intervention = diagnosis.recommended_intervention.description
+    assert "{'" not in chain and '{"' not in chain
+    assert "{'" not in intervention and '{"' not in intervention
+    assert case.objective.strip() not in chain
+    assert case.objective.strip() not in intervention
+
+
+def test_grounded_chains_use_observations_rather_than_objectives_or_tables(all_cases):
+    engine = EpistemicDebuggingEngine(prefer_llm=False)
+    for case in all_cases:
+        diagnosis = engine.diagnose_case(case)
+        chain = " ".join(diagnosis.leading_causal_chain)
+        intervention = diagnosis.recommended_intervention.description
+        assert case.objective.strip() not in chain, case.id
+        assert case.objective.strip() not in intervention, case.id
+        assert "{'" not in chain and '{"' not in chain, case.id
+        assert "{'" not in intervention and '{"' not in intervention, case.id
+
+
 def test_engine_hitl_reject_and_add_info(all_cases):
     case = next(c for c in all_cases if c.id == "IN-001")
     engine = EpistemicDebuggingEngine(prefer_llm=False)

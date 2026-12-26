@@ -67,6 +67,18 @@ def _blob_from_case(case: TestCase, extra: Iterable[str] = ()) -> str:
     return "\n".join(parts)
 
 
+def _format_values(values: object) -> list[str]:
+    """Turn a telemetry table into short readable lines, not a dict dump."""
+    if isinstance(values, dict):
+        lines = []
+        for key, value in values.items():
+            lines.append(f"{key}: {value}")
+        return lines
+    if isinstance(values, list):
+        return [str(item) for item in values]
+    return [str(values)]
+
+
 def _observed_from_case(case: TestCase, extra: Iterable[str] = ()) -> str:
     """Telemetry observations and added notes. Protocol plans stay out."""
     parts: list[str] = []
@@ -77,9 +89,20 @@ def _observed_from_case(case: TestCase, extra: Iterable[str] = ()) -> str:
         if entry.note:
             parts.append(entry.note)
         if entry.values is not None:
-            parts.append(str(entry.values))
+            parts.extend(_format_values(entry.values))
     parts.extend(extra)
     return "\n".join(parts)
+
+
+def _observed_from_experiment(exp: ExperimentInput, extra: Iterable[str] = ()) -> str:
+    """Free-form results only. The objective and protocol stay out."""
+    parts: list[str] = []
+    if exp.unexpected_outcome:
+        parts.append(exp.unexpected_outcome)
+    parts.extend(exp.telemetry_notes)
+    parts.extend(exp.contextual_clues)
+    parts.extend(extra)
+    return "\n".join(part for part in parts if part)
 
 
 def _blob_from_experiment(exp: ExperimentInput, extra: Iterable[str] = ()) -> str:
@@ -239,7 +262,7 @@ _PROTOCOL_START = re.compile(
     re.I,
 )
 _PROMPT_START = re.compile(
-    r"^(explain|find|decide|determine|identify|diagnose)\b",
+    r"^(explain|find|decide|determine|identify|diagnose|assemble|tune|perform|synthesize|set up|compare|hold|machine|build|produce)\b",
     re.I,
 )
 
@@ -252,6 +275,10 @@ def _observation_rank(line: str, cause_tokens: set[str]) -> int:
         score += 2
     if any(word in low for word in _ANOMALY_WORDS):
         score += 2
+    if line.startswith("{") or line.startswith("["):
+        return 0
+    if low.startswith("objective:"):
+        return 0
     if _PROMPT_START.search(line):
         return 0
     if _PROTOCOL_START.search(line) and not any(word in low for word in _ANOMALY_WORDS):
@@ -379,6 +406,7 @@ class EpistemicDebuggingEngine:
             case_id=case.id,
             domain=case.domain.value,
             rejected=rejected or {},
+            observed=_observed_from_case(case, extra),
         )
         return diagnosis
 
@@ -408,6 +436,7 @@ class EpistemicDebuggingEngine:
             domain=experiment.domain,
             rejected=rejected or {},
             extra_lines=_stat_lines(experiment),
+            observed=_observed_from_experiment(experiment, extra),
         )
 
     def open_session(
@@ -584,6 +613,7 @@ class EpistemicDebuggingEngine:
         domain: str | None,
         rejected: dict[str, str],
         evidence: str | None = None,
+        observed: str | None = None,
         extra_lines: list[str] | None = None,
     ) -> Diagnosis:
         logger = TrajectoryLogger(case_id=case_id or "FREEFORM")
@@ -667,7 +697,7 @@ class EpistemicDebuggingEngine:
             f"Logged {len(logger.calls)} investigation step(s).",
         ]
         return self._apply_self_check(
-            diagnosis, blob=blob, rejected=rejected, extra_lines=extra_lines,
+            diagnosis, blob=blob, rejected=rejected, extra_lines=extra_lines, observed=observed,
         )
 
     def _apply_self_check(
@@ -677,10 +707,12 @@ class EpistemicDebuggingEngine:
         blob: str,
         rejected: dict[str, str],
         extra_lines: list[str] | None,
+        observed: str | None = None,
     ) -> Diagnosis:
         """Run the autonomous self-check. Fail closed to the draft on error."""
         from epidebug.engine.self_check import run_self_correction
 
+        source = observed if observed else blob
         try:
             checked = run_self_correction(
                 diagnosis,
@@ -691,10 +723,10 @@ class EpistemicDebuggingEngine:
                 max_rounds=self.max_self_correction_rounds,
                 extra_lines=extra_lines,
             )
-            return ground_diagnosis(checked, blob)
+            return ground_diagnosis(checked, source)
         except Exception as exc:
             _log.warning("self-check failed closed: %s", type(exc).__name__)
-            return ground_diagnosis(diagnosis, blob)
+            return ground_diagnosis(diagnosis, source)
 
     def _diagnose_heuristic(
         self,

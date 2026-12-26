@@ -26,7 +26,7 @@ The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sen
 | Multimodal ingest and bounded evidence extracts | Complete |
 | FastAPI researcher UI, chat, HITL, dump fixtures | Complete |
 | Deterministic scorer, reference models, HTML reports | Complete |
-| Test suite | 295 passed |
+| Test suite | 298 passed |
 | Manuscript | `paper/draft.md` |
 
 ## How to run
@@ -52,7 +52,7 @@ python scripts/serve.py
 | Distractor reference | 0.036 |
 | Category-only reference | 0.002 |
 
-Engine component means: root cause **0.818**, causal chain **0.395**, intervention **0.422**. Every public case scores at least 0.50 on root cause.
+Engine component means: root cause **0.823**, causal chain **0.407**, intervention **0.400**. Every public case scores at least 0.50 on root cause.
 
 ## Case inventory
 
