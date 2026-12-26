@@ -259,7 +259,7 @@ experiments that discriminate remaining hypotheses.</p>
 14 domains, four failure categories, and five information regimes. A
 deterministic heuristic engine, scored without reading ground truth,
 reaches a mean primary score of <strong>0.530</strong> on all 99 cases
-(root cause 0.818, causal chain 0.395, intervention 0.422). Every case
+(root cause 0.823, causal chain 0.407, intervention 0.400). Every case
 receives a root-cause score of at least 0.50. Reference oracles score
 0.997; category-only and distractor baselines score 0.002 and 0.036.
 Closed-model scoring is intentionally omitted from this release because
@@ -530,15 +530,15 @@ herring. That is the minimum required before any model comparison.</p>
 <tbody>
 <tr>
 <td>Mean root-cause score</td>
-<td style="text-align: right;">0.818</td>
+<td style="text-align: right;">0.823</td>
 </tr>
 <tr>
 <td>Mean causal-chain score</td>
-<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.407</td>
 </tr>
 <tr>
 <td>Mean intervention score</td>
-<td style="text-align: right;">0.422</td>
+<td style="text-align: right;">0.400</td>
 </tr>
 <tr>
 <td>Mean primary score</td>
@@ -554,7 +554,7 @@ herring. That is the minimum required before any model comparison.</p>
 </tr>
 <tr>
 <td>Cases with root-cause = 1.00</td>
-<td style="text-align: right;">51 / 99</td>
+<td style="text-align: right;">52 / 99</td>
 </tr>
 <tr>
 <td>Self-check Acc_0 / Acc_final</td>
@@ -639,7 +639,7 @@ rewarded for one designated cause even when a second mechanism is still
 live.</p>
 <h3 id="where-the-primary-score-is-lost">7.4 Where the primary score is
 lost</h3>
-<p>Root-cause identification is the strongest component (0.818).
+<p>Root-cause identification is the strongest component (0.823).
 Causal-chain scoring is still a token-overlap comparison against each
 case’s gold chain, so a scientifically reasonable mechanism that uses
 different wording scores low. Intervention scoring likewise rewards
