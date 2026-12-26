@@ -7,7 +7,7 @@ EpiDebug project manuscript · 25 December 2026
 
 Scientific work routinely fails for reasons that are not in the protocol as written: a reagent drifted, an instrument lied, an unwritten step was skipped, or the working hypothesis was wrong. Existing AI evaluations emphasize recall, code, or question answering, and therefore miss this capability. We present EpiDebug, a benchmark and a researcher-facing diagnostic engine for *epistemic debugging*: combining heterogeneous experimental information to produce competing, evidence-grounded causal diagnoses, explicit uncertainty, and follow-up experiments that discriminate remaining hypotheses.
 
-The public corpus now contains **99 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.532** on all 99 cases (root cause 0.818, causal chain 0.395, intervention 0.430). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.997; category-only and distractor baselines score 0.002 and 0.036. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
+The public corpus now contains **99 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.530** on all 99 cases (root cause 0.818, causal chain 0.395, intervention 0.422). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.997; category-only and distractor baselines score 0.002 and 0.036. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
 
 ## 1. Introduction
 
@@ -127,8 +127,8 @@ The scorer separates a gold answer from a category label or a red herring. That 
 |--------|------:|
 | Mean root-cause score | 0.818 |
 | Mean causal-chain score | 0.395 |
-| Mean intervention score | 0.430 |
-| Mean primary score | 0.532 |
+| Mean intervention score | 0.422 |
+| Mean primary score | 0.530 |
 | Mean evidence grounding | 0.536 |
 | Cases with root-cause ≥ 0.50 | 99 / 99 |
 | Cases with root-cause = 1.00 | 51 / 99 |
@@ -160,7 +160,7 @@ Ambiguous cases remain the hardest regime (0.342). The engine is rewarded for on
 
 ### 7.4 Where the primary score is lost
 
-Root-cause identification is the strongest component (0.818). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Closing the expansion targets raised the all-case mean from 0.419 on the previous 73-case tree to 0.532 on 99 cases. Chain and intervention remain below root cause.
+Root-cause identification is the strongest component (0.818). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Closing the expansion targets raised the all-case mean from 0.419 on the previous 73-case tree to 0.530 on 99 cases. Chain and intervention remain below root cause.
 
 Clinical cases are the strongest domain slice (0.712, n = 8) because the new pre-analytical patterns match those cases closely. Engineering (0.300) and molecular biology (0.354) remain weaker for the same wording-overlap reason.
 

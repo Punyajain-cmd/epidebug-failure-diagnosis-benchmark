@@ -238,6 +238,10 @@ _PROTOCOL_START = re.compile(
     r"^(retrieve|inoculate|install|load|prepare|run|inspect|compare|assemble|rinse|expose|transfer|elute|wash|collect)\b",
     re.I,
 )
+_PROMPT_START = re.compile(
+    r"^(explain|find|decide|determine|identify|diagnose)\b",
+    re.I,
+)
 
 
 def _observation_rank(line: str, cause_tokens: set[str]) -> int:
@@ -248,6 +252,8 @@ def _observation_rank(line: str, cause_tokens: set[str]) -> int:
         score += 2
     if any(word in low for word in _ANOMALY_WORDS):
         score += 2
+    if _PROMPT_START.search(line):
+        return 0
     if _PROTOCOL_START.search(line) and not any(word in low for word in _ANOMALY_WORDS):
         return 0
     if line[:1].islower():
