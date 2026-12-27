@@ -313,6 +313,46 @@ def test_heuristic_covers_new_domain_cases(all_cases, case_id, category, keyword
     )
 
 
+@pytest.mark.parametrize(
+    "case_id,hyp_id,needles",
+    [
+        ("RF-016", "tramp_oil_coolant", ("tramp", "rust", "coolant")),
+        ("RF-022", "contaminated_filter_lot", ("filter", "phosphate")),
+        ("RF-012", "lipf6_electrolyte_water", ("lipf6", "electrolyte", "water")),
+        ("RF-021", "electrode_moisture", ("anode", "moisture")),
+        ("RF-027", "lean_coolant_concentration", ("lean", "coolant", "concentration")),
+        ("IN-012", "compressor_pressure_bias", ("pressure", "bias", "compressor")),
+        ("IN-024", "analog_transmitter_offset", ("transmitter", "analog", "offset")),
+        ("FH-003", "sn2_e2_competition", ("e2", "sn2", "elimination")),
+        ("FH-014", "nonlinear_overload_damage", ("miner", "overload", "nonlinear")),
+    ],
+)
+def test_specific_failure_modes_outrank_generic_patterns(all_cases, case_id, hyp_id, needles):
+    case = next(c for c in all_cases if c.id == case_id)
+    diagnosis = EpistemicDebuggingEngine(prefer_llm=False).diagnose_case(case)
+    assert diagnosis.hypotheses[0].id == hyp_id
+    blob = (diagnosis.leading_cause + " " + " ".join(diagnosis.leading_causal_chain)).lower()
+    assert any(token in blob for token in needles)
+
+
+def test_tramp_oil_recheck_does_not_cite_the_ruled_out_tool(all_cases):
+    case = next(c for c in all_cases if c.id == "RF-016")
+    diagnosis = EpistemicDebuggingEngine(prefer_llm=False).diagnose_case(case)
+    intervention = diagnosis.recommended_intervention.description.lower()
+    assert "recheck the recorded observation" in intervention
+    recheck = intervention.split("recheck the recorded observation:", 1)[1]
+    assert "flank wear" not in recheck
+    assert any(token in recheck for token in ("ph", "rust", "tramp", "refractometer", "coolant"))
+
+
+def test_every_public_case_keeps_root_cause_at_least_half(all_cases):
+    engine = EpistemicDebuggingEngine(prefer_llm=False)
+    scorer = EpiDebugScorer()
+    for case in all_cases:
+        score = scorer.score_deterministic(case, engine.diagnose_case(case).to_model_response())
+        assert score.root_cause_score.score >= 0.5, case.id
+
+
 def test_tools_registry():
     from epidebug.tools import TOOL_REGISTRY, get_tool, list_tools
 

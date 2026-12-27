@@ -19,7 +19,7 @@ Each component scores 0.0 – 1.0.
 ## Root Cause Identification (30%)
 
 ### Scoring Method
-1. **Keyword match**: Check if the model's response contains key terms from `scoring.root_cause_keywords`
+1. **Keyword match**: Check if the model's response contains key terms from `scoring.root_cause_keywords`. Keywords and the response are compared after the same punctuation stripping, so `lbf-in` matches `lbf in` and `LC-MS` matches `LC-MS/MS`. Chain and intervention overlap uses the same letter-and-digit tokens.
 2. **Semantic similarity**: Compute cosine similarity between model response and ground truth using sentence embeddings
 3. **Partial credit**: If `scoring.partial_credit_causes` is defined, check for partially correct answers
 

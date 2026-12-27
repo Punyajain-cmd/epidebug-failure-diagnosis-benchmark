@@ -4,11 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>EpiDebug project report</title>
+  <title>PROJECT_REPORT</title>
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
     html {
       color: #1a1a1a;
       background-color: #fdfdfd;
@@ -63,10 +60,6 @@
     img {
       max-width: 100%;
     }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -110,8 +103,8 @@
      overflow: visible;
     }
     hr {
+      background-color: #1a1a1a;
       border: none;
-      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -170,9 +163,8 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
     /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span { line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -237,12 +229,9 @@
   </style>
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">EpiDebug project report</h1>
-</header>
 <h1 id="epidebug-complete-project-report">EpiDebug complete project
 report</h1>
-<p><strong>Date:</strong> 25 December 2026 (IST)<br />
+<p><strong>Date:</strong> 27 December 2026 (IST)<br />
 <strong>Repository:</strong>
 <code>Punyajain-cmd/epidebug-failure-diagnosis-benchmark</code><br />
 <strong>Dataset:</strong>
@@ -271,55 +260,55 @@ release</h2>
 <col style="width: 42%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Component</th>
 <th>Status</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>99 validated YAML cases, 14 domains, 4 categories, 5 regimes</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Splits: core 19 / development 38 / held-out 42</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Documented expansion targets</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Heuristic engine with pattern library, self-check, evidence
 grounding</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Standalone self-audit and team audit (proposer / skeptic / evidence
 clerk)</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Optional OpenAI / Anthropic routing with heuristic fallback</td>
 <td>Complete; no paid run in this release</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Multimodal ingest and bounded evidence extracts</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="even">
 <td>FastAPI researcher UI, chat, HITL, dump fixtures</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Deterministic scorer, reference models, HTML reports</td>
 <td>Complete</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Test suite</td>
-<td>298 passed</td>
+<td>312 passed</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Manuscript</td>
 <td><code>paper/draft.md</code></td>
 </tr>
@@ -339,36 +328,36 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 (heuristic, no API key)</h2>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>System</th>
 <th style="text-align: right;">Mean primary score</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Oracle reference</td>
-<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.998</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Partial reference</td>
-<td style="text-align: right;">0.801</td>
+<td style="text-align: right;">0.818</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>EpiDebug heuristic engine</td>
-<td style="text-align: right;">0.530</td>
+<td style="text-align: right;">0.638</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Distractor reference</td>
-<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">0.046</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Category-only reference</td>
 <td style="text-align: right;">0.002</td>
 </tr>
 </tbody>
 </table>
-<p>Engine component means: root cause <strong>0.823</strong>, causal
-chain <strong>0.407</strong>, intervention <strong>0.400</strong>. Every
+<p>Engine component means: root cause <strong>0.932</strong>, causal
+chain <strong>0.486</strong>, intervention <strong>0.548</strong>. Every
 public case scores at least 0.50 on root cause.</p>
 <h2 id="case-inventory">Case inventory</h2>
 <p>99 cases. The documented expansion targets in
@@ -379,29 +368,29 @@ public case scores at least 0.50 on root cause.</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Target</th>
 <th>Status</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>10 additional software/system cases</td>
 <td>software_systems now 12 (was 2 in the starter set)</td>
 </tr>
-<tr>
+<tr class="even">
 <td>10 additional manufacturing cases</td>
 <td>manufacturing now 12 (was 2)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>10 additional civil/structural cases</td>
 <td>civil_engineering now 12 (was 2)</td>
 </tr>
-<tr>
+<tr class="even">
 <td>10 additional clinical/biotech cases</td>
 <td>clinical + biotech now 16 (was 6)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>10 expert-level cases where the obvious explanation is wrong</td>
 <td>10 cases marked <code>difficulty: expert</code></td>
 </tr>
@@ -415,139 +404,139 @@ public case scores at least 0.50 on root cause.</p>
 <col style="width: 42%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>ID</th>
 <th>Domain</th>
 <th>Failure</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>IN-027</td>
 <td>software</td>
 <td>head sampling dropped error spans</td>
 </tr>
-<tr>
+<tr class="even">
 <td>PL-021</td>
 <td>software</td>
 <td>liveness probe timeout restarts</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>FH-023</td>
 <td>software</td>
 <td>cache stampede blamed on the database</td>
 </tr>
-<tr>
+<tr class="even">
 <td>RF-026</td>
 <td>software</td>
 <td>stale CA bundle</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>IN-028</td>
 <td>software</td>
 <td>coarse histogram buckets</td>
 </tr>
-<tr>
+<tr class="even">
 <td>PL-022</td>
 <td>software</td>
 <td>canary flag left on</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>IN-029</td>
 <td>manufacturing</td>
 <td>CMM stylus used after a crash</td>
 </tr>
-<tr>
+<tr class="even">
 <td>PL-023</td>
 <td>manufacturing</td>
 <td>skipped first-article inspection</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>RF-027</td>
 <td>manufacturing</td>
 <td>lean coolant concentration</td>
 </tr>
-<tr>
+<tr class="even">
 <td>FH-024</td>
 <td>manufacturing</td>
 <td>SPC wrong subgroup size</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>IN-030</td>
 <td>manufacturing</td>
 <td>laser tracker without atmosphere compensation</td>
 </tr>
-<tr>
+<tr class="even">
 <td>PL-024</td>
 <td>civil</td>
 <td>forms stripped before cure strength</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>RF-028</td>
 <td>civil</td>
 <td>alkali-silica reactive aggregate</td>
 </tr>
-<tr>
+<tr class="even">
 <td>FH-025</td>
 <td>civil</td>
 <td>deflection treated as strength failure</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>IN-031</td>
 <td>civil</td>
 <td>strain-gauge waterproofing leak</td>
 </tr>
-<tr>
+<tr class="even">
 <td>IN-032</td>
 <td>clinical</td>
 <td>icteric Jaffe creatinine</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>RF-029</td>
 <td>clinical</td>
 <td>expired immunoassay calibrator</td>
 </tr>
-<tr>
+<tr class="even">
 <td>PL-025</td>
 <td>clinical</td>
 <td>prolonged tourniquet</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>PL-026</td>
 <td>biotech</td>
 <td>culture kept past passage limit</td>
 </tr>
-<tr>
+<tr class="even">
 <td>FH-026</td>
 <td>biotech</td>
 <td>over-confluence mistaken for contamination</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>FH-027</td>
 <td>aerospace</td>
 <td>loose accelerometer blamed on a bearing</td>
 </tr>
-<tr>
+<tr class="even">
 <td>FH-028</td>
 <td>energy</td>
 <td>hot storage fade blamed on cycling</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>FH-029</td>
 <td>robotics</td>
 <td>wheel slip blamed on the map</td>
 </tr>
-<tr>
+<tr class="even">
 <td>FH-030</td>
 <td>chemistry</td>
 <td>leftover Boc blamed on the catalyst</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>FH-031</td>
 <td>environmental</td>
 <td>bottle contamination blamed on runoff</td>
 </tr>
-<tr>
+<tr class="even">
 <td>FH-032</td>
 <td>materials</td>
 <td>hardness scale mix-up</td>

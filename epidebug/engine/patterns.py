@@ -31,18 +31,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "primer_degradation",
-        "statement": "PCR primers degraded from freeze-thaw or warm storage while the rest of the reaction is intact",
+        "statement": (
+            "PCR primers degraded in storage after freeze-thaw cycles, so amplification failed"
+        ),
         "category": "reagent_material_flaw",
         "domains": ["molecular_biology", "biotech"],
-        "keywords": ["primer", "pcr", "no band", "freeze-thaw", "oligonucleotide", "fresh primers", "amplicon"],
+        "keywords": [
+            "primer", "pcr", "no band", "freeze-thaw", "oligonucleotide",
+            "fresh primers", "amplicon", "storage", "degradation", "4°c", "working stock",
+        ],
         "negative": ["polymerase failed", "thermocycler error"],
         "causal_chain": [
-            "Primer stock experienced repeated freeze-thaw or elevated storage temperature",
-            "Oligonucleotides hydrolyzed or lost concentration",
+            "Dilute primer working stocks were stored warm or freeze-thawed repeatedly",
+            "Oligonucleotide degradation and hydrolysis shortened the primers",
             "Annealing failed despite a working thermocycler and polymerase",
             "No specific amplicon appeared while a fresh-primer control succeeded",
         ],
-        "intervention": "Replace the primer aliquot with a freshly resuspended stock and repeat PCR side-by-side.",
+        "intervention": (
+            "Prepare fresh primer working stocks from the frozen master stock and repeat PCR "
+            "side-by-side. Amplification with fresh primers confirms primer degradation."
+        ),
         "variables": ["primer lot", "primer storage"],
         "missing": ["primer concentration by NanoDrop/Qubit", "fresh-primer control"],
         "if_true": "Fresh primers restore the expected band.",
@@ -50,18 +58,28 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "solvent_water_grignard",
-        "statement": "Moisture-contaminated solvent quenched an organometallic or water-sensitive reaction",
+        "statement": (
+            "Moisture and water in wet THF solvent quenched the Grignard reagent by protonolysis"
+        ),
         "category": "reagent_material_flaw",
-        "domains": ["chemistry", "materials_science", "energy"],
-        "keywords": ["thf", "grignard", "moisture", "karl fischer", "anhydrous", "wet solvent", "water-contaminated", "electrolyte", "opened bottle", "uncapped"],
-        "negative": ["dry solvent", "freshly distilled"],
-        "causal_chain": [
-            "Solvent or electrolyte contained residual water",
-            "Water protonated or hydrolyzed the reactive species",
-            "Desired product pathway collapsed",
-            "Yield dropped and hydrolysis byproducts appeared",
+        "domains": ["chemistry", "materials_science"],
+        "keywords": [
+            "thf", "grignard", "moisture", "karl fischer", "anhydrous", "wet solvent",
+            "water-contaminated", "septum", "protonolysis", "quench", "hydrolysis", "water",
         ],
-        "intervention": "Dry a fresh solvent lot (or replace electrolyte), verify water by Karl Fischer, and rerun.",
+        "negative": [
+            "dry solvent", "freshly distilled", "lipf6", "coin cell", "electrolyte bottle",
+        ],
+        "causal_chain": [
+            "A punctured septum let moisture enter the THF solvent bottle",
+            "Karl Fischer water in the wet solvent rose far above the anhydrous limit",
+            "Water quenched the Grignard reagent by protonolysis as it formed",
+            "Hydrolysis left unreacted electrophile and no alcohol product",
+        ],
+        "intervention": (
+            "Use freshly distilled anhydrous THF, verify water by Karl Fischer, and rerun "
+            "the Grignard reaction. Restored yield confirms solvent moisture."
+        ),
         "variables": ["solvent water content"],
         "missing": ["Karl Fischer water titer", "fresh anhydrous solvent control"],
         "if_true": "Dry solvent restores conversion.",
@@ -75,12 +93,15 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
         "keywords": ["end mill", "tool wear", "flank", "burr", "dimensional", "cnc", "surface roughness", "wear"],
         "negative": ["new tool", "fresh insert", "insert was new", "new carbide", "tramp oil", "dew point", "desiccant", "silicone"],
         "causal_chain": [
-            "Tool accumulated flank wear over successive parts",
-            "Effective cutter diameter and edge sharpness changed",
-            "Dimensions drifted and burrs formed",
-            "In-process probes lagged the wear-out event",
+            "The end mill was reused past its tool-life limit",
+            "Flank wear and edge chipping raised cutting force and vibration",
+            "The dull cutter deflected and rubbed instead of shearing",
+            "Slots drifted undersize and burrs formed on later parts",
         ],
-        "intervention": "Replace the tool at the wear threshold and recut the same program as a paired control.",
+        "intervention": (
+            "Replace the worn end mill and recut the same program as a paired control. "
+            "Restored slot size and lower spindle load confirm tool wear."
+        ),
         "variables": ["tool wear", "tool life"],
         "missing": ["flank-wear measurement", "tool-life counter"],
         "if_true": "New tool restores dimensions.",
@@ -129,18 +150,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "cooling_clog_heat",
-        "statement": "Clogged cooling or heat-dissipation path caused overheating failure",
+        "statement": (
+            "A clogged cooling intake filter cut airflow and heat dissipation, especially at low speed"
+        ),
         "category": "reagent_material_flaw",
         "domains": ["manufacturing", "engineering", "energy"],
-        "keywords": ["heat dissipation", "air temperature", "coolant", "clog", "intake", "overheat", "process temperature"],
+        "keywords": [
+            "heat dissipation", "air temperature", "coolant", "clog", "clogged", "intake",
+            "overheat", "process temperature", "filter", "airflow", "low speed", "fines",
+        ],
         "negative": ["tool wear failure", "power failure"],
         "causal_chain": [
-            "Cooling intake or fins were obstructed",
-            "Process and air temperatures rose together",
-            "Thermal protection or quality limits were exceeded",
-            "The machine flagged heat-dissipation failure rather than a mechanical fault",
+            "The cooling intake filter clogged with debris and restricted airflow",
+            "Heat dissipation fell while the process still generated heat",
+            "At low speed the machine could not shed heat fast enough",
+            "Quality checks failed in the heat-dissipation region",
         ],
-        "intervention": "Clear the intake, verify airflow, and rerun the same load cycle.",
+        "intervention": (
+            "Clean or replace the clogged intake filter, verify airflow, and rerun the same "
+            "low-speed load cycle. Recovered delta-T confirms the cooling-path diagnosis."
+        ),
         "variables": ["cooling path", "airflow"],
         "missing": ["intake inspection photo", "airflow measurement"],
         "if_true": "Temperatures normalize after cleaning.",
@@ -148,18 +177,23 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "endotoxin_lot",
-        "statement": "A contaminated reagent lot (e.g. endotoxin in serum) poisoned the biological assay",
+        "statement": (
+            "Endotoxin contamination in a new FBS serum lot raised baseline cytokines before treatment"
+        ),
         "category": "reagent_material_flaw",
         "domains": ["biotech", "molecular_biology", "clinical"],
-        "keywords": ["fbs", "endotoxin", "lot", "macrophage", "cytokine", "serum", "contamination", "lps"],
+        "keywords": ["fbs", "endotoxin", "lot", "macrophage", "cytokine", "serum", "contamination", "lps", "baseline"],
         "negative": ["mycoplasma-only"],
         "causal_chain": [
-            "A specific reagent lot carried pyrogenic contamination",
-            "Innate immune cells or cultures responded non-specifically",
-            "Assay windows collapsed across otherwise valid protocols",
-            "A different lot restored the expected phenotype",
+            "A new FBS serum lot carried elevated endotoxin",
+            "Macrophages sensed the endotoxin and secreted cytokines without treatment",
+            "High baseline cytokine levels collapsed the assay window",
+            "A low-endotoxin lot restored the untreated baseline",
         ],
-        "intervention": "Swap to a low-endotoxin certified lot and repeat the assay in parallel.",
+        "intervention": (
+            "Swap to a low-endotoxin certified FBS lot and repeat the assay in parallel. "
+            "A low untreated baseline with clean serum confirms the lot contamination."
+        ),
         "variables": ["reagent lot"],
         "missing": ["LAL/endotoxin titer", "lot-swap control"],
         "if_true": "New lot restores the assay.",
@@ -186,18 +220,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "nanodrop_pedestal",
-        "statement": "Contaminated spectrophotometer pedestal or poor blank produced a false concentration",
+        "statement": (
+            "Nanodrop pedestal residue and contamination raised the blank baseline and inflated DNA concentration"
+        ),
         "category": "instrumentation_artifact",
         "domains": ["molecular_biology", "biotech", "chemistry"],
-        "keywords": ["nanodrop", "pedestal", "blank", "absorbance", "concentration", "gel intensity", "260", "baseline"],
+        "keywords": [
+            "nanodrop", "pedestal", "blank", "absorbance", "concentration", "gel intensity",
+            "260", "baseline", "residue", "contamination",
+        ],
         "negative": ["qubit agrees"],
         "causal_chain": [
-            "Residue remained on the pedestal or the blank was dirty",
-            "Baseline absorbance inflated A260",
-            "Reported nucleic-acid concentration was far above true mass",
-            "Orthogonal gel or Qubit quantification disagreed",
+            "UV-absorbing residue remained on the Nanodrop pedestal after a previous sample",
+            "The blank baseline stayed elevated instead of returning near zero",
+            "Baseline contamination inflated A260 and the reported DNA concentration",
+            "Gel intensity or Qubit mass disagreed with the Nanodrop reading",
         ],
-        "intervention": "Deep-clean the pedestal, reblank, and compare Nanodrop with Qubit and gel standards.",
+        "intervention": (
+            "Deep-clean the pedestal, reblank until the baseline is low, and compare Nanodrop "
+            "with Qubit and gel standards. A lower remeasure confirms pedestal residue."
+        ),
         "variables": ["blank", "pedestal cleanliness"],
         "missing": ["Qubit reading", "cleaned-pedestal remeasure"],
         "if_true": "Clean blank drops the reported concentration into the gel-consistent range.",
@@ -205,18 +247,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "aliasing_sampling",
-        "statement": "Oscilloscope or DAQ aliasing from insufficient sample rate created a false waveform",
+        "statement": (
+            "Oscilloscope aliasing from ADC interleaving cut the per-channel sample rate below Nyquist"
+        ),
         "category": "instrumentation_artifact",
         "domains": ["physics", "engineering"],
-        "keywords": ["oscilloscope", "aliasing", "sample rate", "nyquist", "bandwidth", "waveform"],
+        "keywords": [
+            "oscilloscope", "aliasing", "sample rate", "nyquist", "bandwidth", "waveform",
+            "undersampling", "interleaving", "per-channel", "adc", "sampling",
+        ],
         "negative": ["spectrum analyzer agrees", "lock-in", "photodiode", "saturation"],
         "causal_chain": [
-            "Per-channel sample rate fell below twice the signal frequency",
-            "High-frequency content folded into a spurious low-frequency trace",
-            "The displayed waveform did not exist at the probe",
-            "Raising sample rate or using a single channel recovered the true signal",
+            "A second active channel split the interleaved ADC sample rate",
+            "Per-channel sampling fell below the Nyquist rate for the true frequency",
+            "Undersampling aliased the signal into a clean but false low-frequency waveform",
+            "A single-channel capture at full sample rate recovered the true frequency",
         ],
-        "intervention": "Capture the same node at >2.5× the expected frequency on one channel.",
+        "intervention": (
+            "Capture the same node on one channel at full sample rate, above Nyquist for the "
+            "expected frequency. The true waveform confirms the aliasing diagnosis."
+        ),
         "variables": ["sample rate"],
         "missing": ["timebase/sample-rate screenshot", "spectrum-analyzer check"],
         "if_true": "The artifact disappears at higher sample rate.",
@@ -224,18 +274,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "optical_alignment",
-        "statement": "Optical instrument alignment drift created a spurious population or peak",
+        "statement": (
+            "Flow cytometer 488 nm laser alignment drift and skipped CS&T bead QC split one optical peak"
+        ),
         "category": "instrumentation_artifact",
         "domains": ["biotech", "physics"],
-        "keywords": ["flow cytometer", "alignment", "laser", "bimodal", "cv", "beads", "pmt"],
+        "keywords": [
+            "flow cytometer", "alignment", "laser", "bimodal", "cv", "beads", "pmt",
+            "488", "drift", "calibration", "qc", "optical", "cs&t",
+        ],
         "negative": ["true biological bimodality", "photodiode", "friis", "near field", "lock-in", "ring-down"],
         "causal_chain": [
-            "Laser-stream alignment drifted",
-            "Collection efficiency and CV worsened",
-            "A single population split into an artifactual bimodal peak",
-            "Alignment beads failed QC while biology was unchanged",
+            "The 488 nm laser drifted off the flow-cell interrogation point",
+            "Cells in different stream positions received unequal excitation",
+            "Optical alignment drift raised CV and split one population into a bimodal peak",
+            "Skipped bead QC missed the calibration failure",
         ],
-        "intervention": "Run calibration beads, realign, and reacquire the same samples.",
+        "intervention": (
+            "Run CS&T calibration beads, realign the laser, and reacquire the same samples. "
+            "A unimodal peak after alignment confirms the optical artifact."
+        ),
         "variables": ["optical alignment"],
         "missing": ["bead QC report"],
         "if_true": "Beads and samples become unimodal after alignment.",
@@ -281,18 +339,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "carryover_contamination",
-        "statement": "Instrument carryover created false low-level positives",
+        "statement": (
+            "LC-MS autosampler needle carryover after a high standard created false low-level positives"
+        ),
         "category": "instrumentation_artifact",
         "domains": ["clinical", "chemistry", "biotech"],
-        "keywords": ["carryover", "lc-ms", "blank", "false positive", "biomarker", "injector", "needle"],
+        "keywords": [
+            "carryover", "lc-ms", "blank", "false positive", "biomarker", "injector", "needle",
+            "autosampler", "needle wash", "high standard",
+        ],
         "negative": ["orthogonal assay positive"],
         "causal_chain": [
-            "A high-concentration sample left residue in the flow path",
-            "Subsequent blanks or low samples showed ghost analyte",
-            "Calls were made on contamination rather than biology",
-            "Extended wash or a clean injector removed the signal",
+            "A high-concentration standard left residue on the autosampler needle",
+            "The needle wash did not clear the sticky analyte",
+            "Subsequent blanks and low samples showed ghost carryover above the blank limit",
+            "A stronger wash and blanks after the high standard removed the false positives",
         ],
-        "intervention": "Inject solvent blanks after a high standard and inspect carryover percentage.",
+        "intervention": (
+            "Inject solvent blanks after a high standard, use a stronger needle wash, and "
+            "inspect carryover percentage. Clean blanks confirm the LC-MS carryover diagnosis."
+        ),
         "variables": ["injector/column carryover"],
         "missing": ["blank-after-high chromatogram"],
         "if_true": "Blanks after highs show the analyte; extra wash removes it.",
@@ -319,18 +385,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "atmosphere_breach",
-        "statement": "Inert-atmosphere or containment integrity failed, oxidizing or contaminating the reaction",
+        "statement": (
+            "A Schlenk stopcock grease-seal leak admitted oxygen and oxidized the Pd catalyst"
+        ),
         "category": "protocol_human_loophole",
         "domains": ["chemistry", "materials_science", "energy"],
-        "keywords": ["schlenk", "nitrogen", "glovebox", "oxygen", "crack", "catalyst", "oxidation", "inert"],
+        "keywords": [
+            "schlenk", "nitrogen", "glovebox", "oxygen", "crack", "catalyst", "oxidation",
+            "inert", "stopcock", "leak", "atmosphere", "grease", "seal", "pd",
+        ],
         "negative": ["oxygen < 1 ppm"],
         "causal_chain": [
-            "A leak, crack, or incomplete purge admitted oxygen or moisture",
-            "Catalyst or reagent oxidized",
-            "Conversion stalled despite correct stoichiometry",
-            "A leak-checked inert setup restored activity",
+            "Dried stopcock grease cracked and opened a hairline leak on the Schlenk line",
+            "The leak admitted oxygen into the nominally inert atmosphere",
+            "Oxygen oxidized the Pd catalyst ligands and the metal aggregated",
+            "Cross-coupling stalled until the seal was restored and the catalyst replaced",
         ],
-        "intervention": "Leak-check the line/box, replace suspect glassware, and rerun under verified inert gas.",
+        "intervention": (
+            "Leak-check the Schlenk line, regrease the stopcocks, replace the oxidized catalyst, "
+            "and rerun under verified inert gas. Restored conversion confirms the atmosphere leak."
+        ),
         "variables": ["inert atmosphere integrity"],
         "missing": ["oxygen sensor log", "pressure-hold test"],
         "if_true": "Verified inert conditions restore yield.",
@@ -338,18 +412,26 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "skipped_degassing",
-        "statement": "Mobile phase or fluid was not degassed, injecting bubbles and noise into the measurement",
+        "statement": (
+            "Skipped HPLC mobile-phase degassing left bubbles, pressure noise, and retention-time drift"
+        ),
         "category": "protocol_human_loophole",
         "domains": ["chemistry", "biotech"],
-        "keywords": ["hplc", "degassed", "bubble", "baseline noise", "mobile phase", "pump"],
+        "keywords": [
+            "hplc", "degassed", "degassing", "bubble", "bubbles", "baseline noise",
+            "mobile phase", "pump", "inline degasser", "pressure",
+        ],
         "negative": ["helium sparge"],
         "causal_chain": [
-            "Dissolved gas remained in the mobile phase",
-            "Pump and detector saw bubble-induced noise",
-            "Peak integration became unreliable",
-            "Degassing restored a quiet baseline",
+            "The off-line mobile-phase degassing step was skipped",
+            "A weak inline degasser left dissolved gas in the HPLC solvent",
+            "Bubbles caused pump pressure pulsation and baseline noise",
+            "Retention time drifted until the same mobile phase was degassed",
         ],
-        "intervention": "Degas the same mobile-phase lot and rerun the sequence.",
+        "intervention": (
+            "Degas the same mobile-phase lot, verify inline degasser vacuum, and rerun the "
+            "HPLC sequence. Recovered pressure and baseline confirm skipped degassing."
+        ),
         "variables": ["degassing"],
         "missing": ["whether degassing was performed"],
         "if_true": "Noise collapses after degassing.",
@@ -379,8 +461,8 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
         "statement": "The working hypothesis assumed the wrong mechanism (SN2 vs E2, linear-elastic vs plastic, Miner linear damage vs overload interaction)",
         "category": "flawed_hypothesis",
         "domains": ["chemistry", "physics", "engineering", "materials_science", "aerospace"],
-        "keywords": ["sn2", "e2", "elimination", "substitution", "reflux", "naoet", "butene", "ether yield", "elastic", "yield strength", "plastic", "miner", "fatigue", "overload", "linear damage"],
-        "negative": ["mechanism confirmed by independent product"],
+        "keywords": ["elastic", "yield strength", "plastic", "miner", "fatigue", "overload", "linear damage"],
+        "negative": ["mechanism confirmed by independent product", "1-bromobutane", "naoet", "butene"],
         "causal_chain": [
             "The planned model ignored a competing pathway or nonlinearity",
             "Conditions (temperature, load sequence, geometry) favored the neglected mechanism",
@@ -395,18 +477,27 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "dataset_leakage",
-        "statement": "Train/test leakage or a non-causal split made a model look accurate until deployment",
+        "statement": (
+            "Data leakage from a random split let the model learn site, patch, or future shortcuts"
+        ),
         "category": "flawed_hypothesis",
         "domains": ["software_systems", "civil_engineering", "clinical"],
-        "keywords": ["leakage", "random split", "temporal", "site", "patch", "validation accuracy", "holdout", "defect"],
+        "keywords": [
+            "leakage", "data leakage", "random split", "temporal", "temporal leakage",
+            "site", "patch", "validation", "validation accuracy", "holdout", "defect",
+            "shortcut", "near-duplicate", "generalization", "future", "release", "module",
+        ],
         "negative": ["site-holdout remains high"],
         "causal_chain": [
-            "Random splitting leaked near-duplicate or future information",
-            "Validation metrics overstated generalization",
-            "A proper site/time holdout collapsed accuracy",
-            "The model had learned a shortcut, not the intended phenomenon",
+            "A random patch or row split leaked near-duplicate, site, or future module information",
+            "Validation accuracy overstated generalization because of that data leakage",
+            "The model learned a shortcut rather than the intended crack or defect signal",
+            "A site-held-out or time-held-out evaluation collapsed performance",
         ],
-        "intervention": "Re-evaluate with a site- or time-based holdout and inspect shortcut features.",
+        "intervention": (
+            "Re-evaluate with a site- or time-based holdout, remove near-duplicate leakage, "
+            "and inspect shortcut features. A performance drop on the proper holdout confirms leakage."
+        ),
         "variables": ["split protocol"],
         "missing": ["site/time holdout metrics"],
         "if_true": "Proper holdout drops performance sharply.",
@@ -414,16 +505,20 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "rigid_world_assumption",
-        "statement": "A planner assumed rigidity, linearity, or a single target identity that the real system violates",
+        "statement": (
+            "The grasp model assumed a rigid object, but the compliant pouch changed contact and force"
+        ),
         "category": "flawed_hypothesis",
-        "domains": ["robotics", "engineering", "molecular_biology"],
-        "keywords": ["gripper", "compliant", "rigid", "grasp", "paralog", "off-target", "crispr", "knockout"],
-        "negative": ["object is rigid", "unique locus confirmed"],
+        "domains": ["robotics", "engineering"],
+        "keywords": [
+            "gripper", "compliant", "rigid", "grasp", "pouch", "force relaxation", "contact",
+        ],
+        "negative": ["object is rigid", "unique locus confirmed", "paralog", "crispr"],
         "causal_chain": [
-            "The controller or biological hypothesis treated the target as unique/rigid",
-            "Compliance or a paralog absorbed the action",
-            "The intended state change did not occur",
-            "A model that includes the extra degree of freedom explains the failure",
+            "The planner modeled the pouch as a rigid object with a stable contact patch",
+            "The compliant pouch deformed and redistributed contents under finger force",
+            "Force relaxation and contact migration dropped effective friction",
+            "Pouches slipped during acceleration even when the initial grasp looked sufficient",
         ],
         "intervention": "Test the neglected degree of freedom (softer grasp, unique-guide RNA, etc.) as a paired experiment.",
         "variables": ["modeling assumption"],
@@ -528,10 +623,15 @@ FAILURE_PATTERNS: list[dict[str, Any]] = [
     },
     {
         "id": "tramp_oil_coolant",
-        "statement": "Tramp oil and biologically degraded metalworking fluid left an acidic film that rusted parts and scattered finish",
+        "statement": (
+            "Tramp oil and bacteria degraded the coolant emulsion, collapsed pH, and caused flash rust"
+        ),
         "category": "reagent_material_flaw",
         "domains": ["manufacturing"],
-        "keywords": ["tramp oil", "emulsion", "flash rust", "refractometer", "rancid", "sump", "dip-slide", "coolant pH"],
+        "keywords": [
+            "tramp oil", "emulsion", "flash rust", "refractometer", "rancid", "sump",
+            "dip-slide", "coolant pH", "coolant", "bacteria", "rust", "ph",
+        ],
         "negative": ["new end mill", "flank wear over threshold"],
         "causal_chain": [
             "Way-lube or tramp oil accumulated in the coolant sump",
@@ -933,7 +1033,9 @@ FAILURE_PATTERNS.extend([
     },
     {
         "id": "torque_unit_mixup",
-        "statement": "A torque wrench left in the wrong unit system applied several times the specified preload and damaged the fasteners",
+        "statement": (
+            "A torque wrench left in N-m instead of lbf-in over-torqued the fasteners by several times"
+        ),
         "category": "protocol_human_loophole",
         "domains": ["aerospace", "engineering", "manufacturing"],
         "keywords": ["lbf-in", "n-m", "n·m", "unit", "wrench", "over-torqued", "rivnut"],
@@ -990,10 +1092,12 @@ FAILURE_PATTERNS.extend([
     },
     {
         "id": "hydrogen_bake_skipped",
-        "statement": "High-strength fasteners picked up hydrogen during plating and were not baked, so they failed by hydrogen embrittlement",
+        "statement": (
+            "High-strength bolts picked up hydrogen during pickle and zinc plate and were not baked"
+        ),
         "category": "reagent_material_flaw",
         "domains": ["materials_science", "engineering"],
-        "keywords": ["hydrogen", "embrittlement", "bake", "zinc plate", "pickle", "high-strength"],
+        "keywords": ["hydrogen", "embrittlement", "bake", "zinc plate", "plate", "pickle", "high-strength", "10.9"],
         "negative": ["bake completed within the time limit"],
         "causal_chain": [
             "Acid pickle and electroplate charged the steel with hydrogen",
@@ -1009,10 +1113,15 @@ FAILURE_PATTERNS.extend([
     },
     {
         "id": "electrode_moisture",
-        "statement": "A wet electrode lot carried residual moisture into cell assembly and caused gas and low coulombic efficiency",
+        "statement": (
+            "A wet graphite anode lot carried residual moisture and water into cell assembly"
+        ),
         "category": "reagent_material_flaw",
         "domains": ["energy"],
-        "keywords": ["anode lot", "under-dried", "graphite anode", "pouch", "dehumidifier", "electrode moisture"],
+        "keywords": [
+            "anode lot", "under-dried", "graphite anode", "graphite", "pouch",
+            "dehumidifier", "electrode moisture", "moisture", "anode", "dry", "water",
+        ],
         "negative": ["anode moisture within the dry-room limit", "electrolyte bottle", "fresh electrolyte", "lipf6"],
         "causal_chain": [
             "The electrode absorbed moisture and was under-dried",
@@ -1028,11 +1137,16 @@ FAILURE_PATTERNS.extend([
     },
     {
         "id": "contaminated_filter_lot",
-        "statement": "A contaminated filter lot added analyte to every filtered sample and created a false concentration spike",
+        "statement": (
+            "A phosphate-contaminated filter lot added analyte to every filtered sample and blank"
+        ),
         "category": "reagent_material_flaw",
         "domains": ["environmental_science", "clinical"],
-        "keywords": ["filter lot", "phosphate", "rinse", "blank filter", "contaminated filter", "membrane"],
-        "negative": ["blank filters read zero"],
+        "keywords": [
+            "filter lot", "filter", "phosphate", "rinse", "blank", "blank filter",
+            "contaminated filter", "membrane", "lot", "disk",
+        ],
+        "negative": ["blank filters read zero", "bottle-only"],
         "causal_chain": [
             "The filter lot carried residual analyte",
             "The SOP rinse was skipped",
@@ -1050,7 +1164,10 @@ FAILURE_PATTERNS.extend([
         "statement": "The guide RNA also edited an expressed paralog, so the phenotype was not caused by the intended knockout alone",
         "category": "flawed_hypothesis",
         "domains": ["biotech", "molecular_biology"],
-        "keywords": ["paralog", "off-target", "sgrna", "indel", "knockout", "mismatch"],
+        "keywords": [
+            "paralog", "off-target", "sgrna", "indel", "knockout", "mismatch",
+            "crispr", "annotation",
+        ],
         "negative": ["unique locus confirmed"],
         "causal_chain": [
             "The guide had a near match in an expressed paralog",
@@ -1085,10 +1202,16 @@ FAILURE_PATTERNS.extend([
     },
     {
         "id": "nonlinear_overload_damage",
-        "statement": "Clustered overloads caused nonlinear damage interaction that a linear Miner sum does not capture",
+        "statement": (
+            "Linear Miner fatigue damage ignored nonlinear notch overload sequence effects"
+        ),
         "category": "flawed_hypothesis",
         "domains": ["aerospace", "materials_science", "engineering"],
-        "keywords": ["miner", "clustered overload", "nonlinear", "damage interaction", "overload sequence", "crack"],
+        "keywords": [
+            "miner", "clustered overload", "nonlinear", "damage interaction",
+            "overload sequence", "crack", "fatigue", "overload", "sequence",
+            "notch", "linear damage",
+        ],
         "negative": ["overloads were evenly spaced"],
         "causal_chain": [
             "Overload cycles were clustered rather than isolated",
@@ -1107,7 +1230,10 @@ FAILURE_PATTERNS.extend([
         "statement": "Chloride-bearing mix water pushed concrete chloride over the limit and started reinforcement corrosion",
         "category": "reagent_material_flaw",
         "domains": ["civil_engineering"],
-        "keywords": ["mix water", "well water", "chloride", "concrete", "reinforcement", "batch"],
+        "keywords": [
+            "mix water", "well water", "well", "chloride", "concrete",
+            "reinforcement", "batch", "carbonation", "ambiguous", "rebar",
+        ],
         "negative": ["mix water chloride within the limit"],
         "causal_chain": [
             "One batch used chloride-bearing water",
@@ -1735,7 +1861,10 @@ FAILURE_PATTERNS.extend([
         "category": "flawed_hypothesis",
         "domains": ["environmental_science"],
         "keywords": ["bottle", "blank", "reuse", "nitrate", "field blank", "rinse"],
-        "negative": ["clean bottle also high", "upstream high"],
+        "negative": [
+            "clean bottle also high", "upstream high", "filter lot", "phosphate",
+            "membrane", "cellulose", "bottle-only",
+        ],
         "causal_chain": [
             "Bottles that had held a standard were reused after a rinse",
             "Residual analyte entered the samples",
@@ -1792,8 +1921,11 @@ FAILURE_PATTERNS.extend([
         "statement": "Coolant concentration or contamination changed the cut and the surface",
         "category": "reagent_material_flaw",
         "domains": ["manufacturing", "engineering", "machining"],
-        "keywords": ["coolant", "concentration", "emulsion", "tramp", "sump", "refractometer"],
-        "negative": ["fresh coolant", "concentration in spec"],
+        "keywords": ["coolant", "concentration", "emulsion", "sump", "refractometer"],
+        "negative": [
+            "fresh coolant", "concentration in spec", "tramp oil", "flash rust",
+            "rancid", "lean", "water-only", "top-up", "top up",
+        ],
         "causal_chain": [
             "The sump was topped up or contaminated",
             "Lubricity and chip evacuation changed",
@@ -1895,6 +2027,118 @@ FAILURE_PATTERNS.extend([
         "missing": ["end-of-charge voltage", "cell age"],
         "if_true": "Only the dried or over-voltage cell vents.",
         "if_false": "A fresh sealed cell vents at the same rated charge.",
+    },
+    {
+        "id": "lipf6_electrolyte_water",
+        "statement": (
+            "Water contamination hydrolyzed LiPF6 electrolyte, generated HF, and damaged the SEI"
+        ),
+        "category": "reagent_material_flaw",
+        "domains": ["energy"],
+        "keywords": [
+            "electrolyte", "water", "moisture", "lipf6", "hf", "contamination",
+            "karl fischer", "coin cell", "sei", "formation",
+        ],
+        "negative": [
+            "fresh electrolyte", "karl fischer within the limit", "grignard",
+            "anode lot", "under-dried", "graphite anode", "same ones used",
+        ],
+        "causal_chain": [
+            "A shared LiPF6 electrolyte bottle was opened and picked up moisture",
+            "Water hydrolyzed LiPF6 and produced acidic HF-bearing decomposition products",
+            "The contaminated electrolyte formed an unstable SEI and raised interfacial resistance",
+            "Both baseline and new-protocol cells gassed and lost capacity",
+        ],
+        "intervention": (
+            "Measure Karl Fischer water in the suspect electrolyte, rebuild matched cells with a "
+            "fresh low-water bottle, and keep the formation protocol fixed. Recovered first-cycle "
+            "efficiency confirms electrolyte moisture."
+        ),
+        "variables": ["electrolyte water", "LiPF6 hydrolysis"],
+        "missing": ["Karl Fischer titer", "fresh-electrolyte control cells"],
+        "if_true": "Fresh electrolyte restores coulombic efficiency and capacity retention.",
+        "if_false": "Cells still fade on dry electrolyte, so the electrodes or formation are at fault.",
+    },
+    {
+        "id": "compressor_pressure_bias",
+        "statement": (
+            "A biased compressor discharge pressure sensor made the health monitor report false degradation"
+        ),
+        "category": "instrumentation_artifact",
+        "domains": ["aerospace"],
+        "keywords": [
+            "pressure sensor", "bias", "compressor", "calibration", "rul",
+            "instrumentation", "transducer", "health monitor", "cdp",
+        ],
+        "negative": ["vibration and egt also departed", "independent sensor agrees"],
+        "causal_chain": [
+            "Maintenance or reuse left the compressor discharge pressure channel biased",
+            "The prognostics model treated the biased pressure as compressor efficiency loss",
+            "RUL or health index fell while vibration and EGT stayed in family",
+            "A calibrated reference pressure disagreed with the installed transducer",
+        ],
+        "intervention": (
+            "Zero or reseat the pressure transducer, compare it with a calibrated reference, "
+            "and replay the health algorithm. A recovered RUL with unchanged mechanics confirms sensor bias."
+        ),
+        "variables": ["pressure-sensor bias", "health-monitor input"],
+        "missing": ["independent pressure reference", "transducer zero check"],
+        "if_true": "The health index recovers after the pressure channel is corrected.",
+        "if_false": "Mechanical channels also show degradation.",
+    },
+    {
+        "id": "analog_transmitter_offset",
+        "statement": (
+            "A drifting analog pressure transmitter created a false leak alarm on an otherwise tight receiver"
+        ),
+        "category": "instrumentation_artifact",
+        "domains": ["manufacturing", "energy"],
+        "keywords": [
+            "transmitter", "analog", "pressure", "offset", "calibration", "sensor",
+            "unload", "leak", "4-20",
+        ],
+        "negative": ["digital gauge agrees", "soap test finds a leak"],
+        "causal_chain": [
+            "An analog 4-20 mA pressure transmitter was reused without a zero check",
+            "Temperature change grew the analog offset",
+            "Unload decay computed from that channel looked like a real leak",
+            "A digital gauge and soap test showed the receiver was tight",
+        ],
+        "intervention": (
+            "Zero or replace the analog transmitter and log it beside a calibrated digital gauge "
+            "for one unload night. Analog decay collapsing to the digital rate confirms sensor offset."
+        ),
+        "variables": ["transmitter offset", "unload decay"],
+        "missing": ["digital reference gauge", "transmitter zero"],
+        "if_true": "The digital gauge stays flat while the analog channel still drifts.",
+        "if_false": "Both gauges show the same decay and a soap test finds the leak.",
+    },
+    {
+        "id": "sn2_e2_competition",
+        "statement": (
+            "High-temperature reflux with strong base shifted 1-bromobutane from SN2 substitution to E2 elimination"
+        ),
+        "category": "flawed_hypothesis",
+        "domains": ["chemistry"],
+        "keywords": [
+            "elimination", "e2", "temperature", "base", "sn2", "reflux",
+            "naoet", "butene", "ether",
+        ],
+        "negative": ["room temperature favored substitution"],
+        "causal_chain": [
+            "The plan assumed SN2 would dominate because the substrate is primary",
+            "NaOEt is a strong base and the reaction was run at reflux",
+            "Higher temperature favored entropy-driven E2 elimination over substitution",
+            "Butene became the major product and ether yield collapsed",
+        ],
+        "intervention": (
+            "Rerun the same substrates at room temperature or with a less basic nucleophile. "
+            "A higher ether yield confirms that reflux temperature selected E2 over SN2."
+        ),
+        "variables": ["reaction temperature", "base strength"],
+        "missing": ["product distribution at lower temperature"],
+        "if_true": "Cooler conditions restore substitution product.",
+        "if_false": "Elimination remains dominant even when the temperature is lowered.",
     },
 ])
 

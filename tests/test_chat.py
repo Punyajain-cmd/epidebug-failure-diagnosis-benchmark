@@ -102,6 +102,21 @@ def test_chat_multi_turn_and_force_diagnose(client):
     assert len(restored.messages) == len(forced_body["messages"])
 
 
+def test_chat_after_diagnosis_names_the_discriminating_check(client):
+    http, _ = client
+    opened = http.post("/api/diagnose", json={"case_id": "RF-016"}).json()
+    session_id = opened["session_id"]
+    follow = http.post(
+        f"/api/sessions/{session_id}/chat",
+        json={"message": "What single measurement would best separate the top two causes?"},
+    )
+    assert follow.status_code == 200
+    reply = follow.json()["view"]["chat"]["last_reply"].lower()
+    assert "noted. i folded that" not in reply
+    assert "tramp" in reply or "sump" in reply or "coolant" in reply
+    assert follow.json()["diagnosis"]["leading_cause"]
+
+
 def test_chat_empty_and_unknown(client):
     http, _ = client
     blank = http.post("/api/chat", json={"message": "  "})
