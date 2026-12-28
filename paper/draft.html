@@ -233,7 +233,7 @@
 id="epidebug-evidence-grounded-diagnosis-of-scientific-and-engineering-failures">EpiDebug:
 Evidence-Grounded Diagnosis of Scientific and Engineering Failures</h1>
 <p><strong>Punya Malaiya Jain</strong><br />
-EpiDebug project manuscript · 27 December 2026</p>
+EpiDebug project manuscript · 28 December 2026</p>
 <h2 id="abstract">Abstract</h2>
 <p>Scientific work routinely fails for reasons that are not in the
 protocol as written: a reagent drifted, an instrument lied, an unwritten
@@ -244,15 +244,16 @@ researcher-facing diagnostic engine for <em>epistemic debugging</em>:
 combining heterogeneous experimental information to produce competing,
 evidence-grounded causal diagnoses, explicit uncertainty, and follow-up
 experiments that discriminate remaining hypotheses.</p>
-<p>The public corpus now contains <strong>99 YAML cases</strong> across
+<p>The public corpus now contains <strong>120 YAML cases</strong> across
 14 domains, four failure categories, and five information regimes. A
 deterministic heuristic engine, scored without reading ground truth,
-reaches a mean primary score of <strong>0.638</strong> on all 99 cases
-(root cause 0.932, causal chain 0.486, intervention 0.548). Every case
-receives a root-cause score of at least 0.50. Reference oracles score
-0.998; category-only and distractor baselines score 0.002 and 0.046.
-Closed-model scoring is intentionally omitted from this release because
-paid evaluation remains gated on explicit spend approval.</p>
+reaches a mean primary score of <strong>0.701</strong> on all 120 cases
+(root cause 0.942, causal chain 0.576, intervention 0.627). Every case
+receives a root-cause score of at least 0.50. The original 99-case slice
+remains at 0.638. Reference oracles score 0.999; category-only and
+distractor baselines score 0.002 and 0.045. Closed-model scoring is
+intentionally omitted from this release because paid evaluation remains
+gated on explicit spend approval.</p>
 <h2 id="introduction">1. Introduction</h2>
 <p>Research is iterative. After an unexpected result, a competent
 investigator does not emit a single narrative. They list anomalies, keep
@@ -302,31 +303,31 @@ retained:</p>
 <tbody>
 <tr class="odd">
 <td>Reagent / material flaw</td>
-<td style="text-align: right;">24</td>
+<td style="text-align: right;">29</td>
 <td>Inputs were compromised</td>
 </tr>
 <tr class="even">
 <td>Instrumentation artifact</td>
-<td style="text-align: right;">26</td>
+<td style="text-align: right;">33</td>
 <td>The instrument or measurement lied</td>
 </tr>
 <tr class="odd">
 <td>Protocol / human loophole</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">29</td>
 <td>An unwritten or skipped step</td>
 </tr>
 <tr class="even">
 <td>Flawed hypothesis</td>
-<td style="text-align: right;">26</td>
+<td style="text-align: right;">29</td>
 <td>The working science was wrong</td>
 </tr>
 </tbody>
 </table>
 <h3 id="domains">3.1 Domains</h3>
-<p>The 99 cases cover molecular biology (7), chemistry (5), physics (3),
-engineering (4), biotech (8), clinical (8), software systems (12),
-manufacturing (12), civil engineering (12), aerospace (7), energy (6),
-environmental science (4), materials science (6), and robotics (5).</p>
+<p>The 120 cases cover molecular biology (8), chemistry (8), physics
+(7), engineering (7), biotech (9), clinical (8), software systems (12),
+manufacturing (12), civil engineering (12), aerospace (8), energy (7),
+environmental science (8), materials science (7), and robotics (7).</p>
 <p>A December 2026 pass closed the previously noted gaps in clinical
 sample handling, biotech culture QC, and civil nondestructive
 evaluation, then finished the documented expansion targets: 10
@@ -463,10 +464,11 @@ are reported separately. Self-correction accuracy treats a root-cause
 score ≥ 0.5 as correct.</p>
 <h2 id="results">7. Results</h2>
 <p>All numbers below are from the heuristic engine and deterministic
-scorer on 27 December 2026. No API keys were used. Keyword, chain, and
-intervention matching now ignore punctuation, so hyphenated terms such
-as <code>lbf-in</code> and <code>LC-MS</code> count.</p>
-<h3 id="reference-baselines-n-99">7.1 Reference baselines (n = 99)</h3>
+scorer on 28 December 2026. No API keys were used. Keyword, chain, and
+intervention matching ignore punctuation, so hyphenated terms such as
+<code>lbf-in</code> and <code>LC-MS</code> count.</p>
+<h3 id="reference-baselines-n-120">7.1 Reference baselines (n =
+120)</h3>
 <table>
 <thead>
 <tr class="header">
@@ -480,37 +482,37 @@ as <code>lbf-in</code> and <code>LC-MS</code> count.</p>
 <tbody>
 <tr class="odd">
 <td>oracle</td>
-<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">0.996</td>
 <td style="text-align: right;">1.000</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.999</td>
 </tr>
 <tr class="even">
 <td>partial</td>
-<td style="text-align: right;">1.000</td>
-<td style="text-align: right;">0.729</td>
-<td style="text-align: right;">0.755</td>
-<td style="text-align: right;">0.818</td>
+<td style="text-align: right;">0.896</td>
+<td style="text-align: right;">0.748</td>
+<td style="text-align: right;">0.791</td>
+<td style="text-align: right;">0.805</td>
 </tr>
 <tr class="odd">
 <td>category_only</td>
-<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.006</td>
 <td style="text-align: right;">0.000</td>
 <td style="text-align: right;">0.000</td>
 <td style="text-align: right;">0.002</td>
 </tr>
 <tr class="even">
 <td>distractor</td>
-<td style="text-align: right;">0.114</td>
+<td style="text-align: right;">0.108</td>
 <td style="text-align: right;">0.000</td>
-<td style="text-align: right;">0.040</td>
-<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">0.045</td>
 </tr>
 </tbody>
 </table>
 <p>The scorer separates a gold answer from a category label or a red
 herring. That is the minimum required before any model comparison.</p>
-<h3 id="heuristic-engine-n-99">7.2 Heuristic engine (n = 99)</h3>
+<h3 id="heuristic-engine-n-120">7.2 Heuristic engine (n = 120)</h3>
 <table>
 <thead>
 <tr class="header">
@@ -521,31 +523,31 @@ herring. That is the minimum required before any model comparison.</p>
 <tbody>
 <tr class="odd">
 <td>Mean root-cause score</td>
-<td style="text-align: right;">0.932</td>
+<td style="text-align: right;">0.942</td>
 </tr>
 <tr class="even">
 <td>Mean causal-chain score</td>
-<td style="text-align: right;">0.486</td>
+<td style="text-align: right;">0.576</td>
 </tr>
 <tr class="odd">
 <td>Mean intervention score</td>
-<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">0.627</td>
 </tr>
 <tr class="even">
 <td>Mean primary score</td>
-<td style="text-align: right;">0.638</td>
+<td style="text-align: right;">0.701</td>
 </tr>
 <tr class="odd">
 <td>Mean evidence grounding</td>
-<td style="text-align: right;">0.551</td>
+<td style="text-align: right;">0.558</td>
 </tr>
 <tr class="even">
 <td>Cases with root-cause ≥ 0.50</td>
-<td style="text-align: right;">99 / 99</td>
+<td style="text-align: right;">120 / 120</td>
 </tr>
 <tr class="odd">
 <td>Cases with root-cause = 1.00</td>
-<td style="text-align: right;">73 / 99</td>
+<td style="text-align: right;">93 / 120</td>
 </tr>
 <tr class="even">
 <td>Self-check Acc_0 / Acc_final</td>
@@ -557,10 +559,12 @@ herring. That is the minimum required before any model comparison.</p>
 </tr>
 </tbody>
 </table>
-<p>The self-check confirmed every heuristic draft on this public set: 99
-RR transitions, no recoveries, no regressions, and a false-alarm rate of
-0. The loop is therefore a safety check on this corpus, not a source of
-score lift.</p>
+<p>The self-check confirmed every heuristic draft on this public set:
+120 RR transitions, no recoveries, no regressions, and a false-alarm
+rate of 0. The loop is therefore a safety check on this corpus, not a
+source of score lift. The original 99 cases still average 0.638; the
+higher all-case mean comes from the 21 added cases, whose pattern
+coverage is closer to the gold wording.</p>
 <h3 id="splits-regimes-and-categories">7.3 Splits, regimes, and
 categories</h3>
 <table>
@@ -576,24 +580,24 @@ categories</h3>
 <td style="text-align: right;">0.478</td>
 </tr>
 <tr class="even">
-<td>development (38)</td>
-<td style="text-align: right;">0.684</td>
+<td>development (49)</td>
+<td style="text-align: right;">0.755</td>
 </tr>
 <tr class="odd">
-<td>held-out (42)</td>
-<td style="text-align: right;">0.669</td>
+<td>held-out (52)</td>
+<td style="text-align: right;">0.731</td>
 </tr>
 <tr class="even">
 <td>complete</td>
-<td style="text-align: right;">0.664</td>
+<td style="text-align: right;">0.724</td>
 </tr>
 <tr class="odd">
 <td>incomplete</td>
-<td style="text-align: right;">0.475</td>
+<td style="text-align: right;">0.550</td>
 </tr>
 <tr class="even">
 <td>noisy</td>
-<td style="text-align: right;">0.562</td>
+<td style="text-align: right;">0.650</td>
 </tr>
 <tr class="odd">
 <td>distractor-heavy</td>
@@ -601,23 +605,23 @@ categories</h3>
 </tr>
 <tr class="even">
 <td>ambiguous</td>
-<td style="text-align: right;">0.450</td>
+<td style="text-align: right;">0.588</td>
 </tr>
 <tr class="odd">
 <td>reagent / material flaw</td>
-<td style="text-align: right;">0.614</td>
+<td style="text-align: right;">0.680</td>
 </tr>
 <tr class="even">
 <td>instrumentation artifact</td>
-<td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.712</td>
 </tr>
 <tr class="odd">
 <td>protocol / human loophole</td>
-<td style="text-align: right;">0.626</td>
+<td style="text-align: right;">0.701</td>
 </tr>
 <tr class="even">
 <td>flawed hypothesis</td>
-<td style="text-align: right;">0.675</td>
+<td style="text-align: right;">0.709</td>
 </tr>
 </tbody>
 </table>
@@ -625,21 +629,19 @@ categories</h3>
 still use older, more specific gold wording, so chain overlap stays
 lower even when the leading cause is right. Held-out is now close to
 development.</p>
-<p>Ambiguous cases remain the hardest regime (0.450). The engine is
-rewarded for one designated cause even when a second mechanism is still
-live.</p>
+<p>Ambiguous cases remain among the harder regimes (0.588). The engine
+is rewarded for one designated cause even when a second mechanism is
+still live.</p>
 <h3 id="where-the-primary-score-is-lost">7.4 Where the primary score is
 lost</h3>
-<p>Root-cause identification is the strongest component (0.932).
+<p>Root-cause identification is the strongest component (0.942).
 Causal-chain scoring is still a token-overlap comparison against each
 case’s gold chain, so a scientifically reasonable mechanism that uses
 different wording scores low. Intervention scoring likewise rewards
-overlap with the gold confirmatory experiment. Specializing the older
-failure modes and ignoring punctuation in the scorer raised the all-case
-mean from 0.530 to 0.638. Chain remains below root cause.</p>
-<p>Clinical cases are the strongest domain slice (0.770, n = 8).
-Molecular biology (0.498) and engineering (0.525) remain the weaker
-slices because their gold chains use longer, case-specific wording.</p>
+overlap with the gold confirmatory experiment. The 120-case mean is
+0.701. The original 99-case slice is still 0.638, so the increase is
+mostly the new cases rather than a change on the older set. Chain
+remains below root cause.</p>
 <h2 id="limitations">8. Limitations</h2>
 <ul>
 <li>Heuristic patterns cannot cover every domain. A free-form dump that

@@ -1,0 +1,88 @@
+id: IN-036
+title: Robot Drove the Wrong Way After an Encoder Polarity Inversion
+version: '1.0'
+domain: robotics
+subdomain: wheel_odometry
+failure_category: instrumentation_artifact
+difficulty: hard
+information_regime: complete
+split: development
+objective: Drive a differential robot 2.0 m forward and stop within 5 cm of the mark.
+protocol:
+- step: 1
+  action: Replace the left wheel encoder cable
+  details: The A and B channels were swapped on the replacement cable.
+- step: 2
+  action: Command a 2.0 m forward move
+  details: The left wheel turns forward, but odometry reports reverse motion.
+- step: 3
+  action: Stop on the reported distance
+  details: The robot ends 1.7 m past the mark and curved left.
+telemetry:
+  odometry:
+    description: Commanded motion versus encoder signs
+    data_type: table
+    values:
+      wheel:
+      - left
+      - right
+      commanded:
+      - forward
+      - forward
+      encoder_sign:
+      - negative
+      - positive
+    observations: &id001
+    - The left encoder counts negative while the left wheel is visibly turning forward.
+    - After the A/B channels are restored, both encoders count positive and the robot
+      stops at 2.03 m.
+contextual_clues:
+- The left encoder cable was replaced that morning.
+- Motor current on both wheels matches a normal forward move.
+- The floor mark and tape measure are unchanged.
+ground_truth:
+  root_cause: The replacement left encoder cable swapped the A and B channels, inverting
+    the encoder polarity. The left wheel turned forward while odometry counted reverse,
+    so the controller fought the false motion and the robot missed the 2.0 m mark.
+    Restoring the channel order recovered the move.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The left encoder cable was replaced with A and B swapped
+  - Forward left-wheel motion produced negative encoder counts
+  - Odometry and the controller disagreed with the physical motion
+  - The robot curved and stopped far past the 2.0 m mark
+  intervention: Restore the left encoder A/B channel order, jog the wheel forward,
+    and repeat the 2.0 m move. Positive counts and a stop near the mark confirm the
+    polarity inversion.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The left motor is weak
+  - The wheel slipped
+  - The map origin shifted
+  why_alternatives_fail:
+    The left motor is weak: Motor current matches a normal forward move.
+    The wheel slipped: The floor was dry and the right encoder tracked the expected
+      distance.
+    The map origin shifted: The error appeared immediately after the cable replacement.
+  difficulty_justification: The wheel moves correctly, but the encoder sign is inverted.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - encoder
+  - polarity
+  - inverted
+  - channel
+  - odometry
+  - wheel
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- robotics
+- encoder
+- polarity
+author: Punya Malaiya Jain
+red_herrings:
+- The floor mark and tape measure are unchanged.

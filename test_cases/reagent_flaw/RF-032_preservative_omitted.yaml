@@ -1,0 +1,89 @@
+id: RF-032
+title: Low Dissolved Metal Result After the Acid Preservative Was Omitted
+version: '1.0'
+domain: environmental_science
+subdomain: trace_metals
+failure_category: reagent_material_flaw
+difficulty: medium
+information_regime: complete
+split: held_out
+objective: Measure dissolved copper and keep field duplicates within 10 percent.
+protocol:
+- step: 1
+  action: Filter the grab sample
+  details: 0.45 um filtration was completed in the field.
+- step: 2
+  action: Preserve the filtrate
+  details: The nitric acid preservative was not added; the bottle label was filled
+    in anyway.
+- step: 3
+  action: Analyze after 6 days
+  details: Copper is 4.1 ug/L versus 11.6 ug/L in the preserved duplicate.
+telemetry:
+  copper:
+    description: Dissolved copper in the paired bottles
+    data_type: table
+    values:
+      bottle:
+      - unpreserved
+      - preserved_duplicate
+      ug_L:
+      - 4.1
+      - 11.6
+      pH:
+      - 6.8
+      - 1.7
+    observations: &id001
+    - The unpreserved bottle is still near neutral pH and reads 4.1 ug/L copper.
+    - The preserved duplicate is at pH 1.7 and reads 11.6 ug/L.
+contextual_clues:
+- Dissolved copper adsorbs to bottle walls when the sample is not acidified.
+- Both bottles were filtered with the same lot of filters.
+- The laboratory blank is below 0.2 ug/L.
+ground_truth:
+  root_cause: The nitric acid preservative was omitted from one bottle. Over 6 days,
+    dissolved copper adsorbed to the unpreserved bottle wall, so the result fell to
+    4.1 ug/L while the preserved duplicate remained 11.6 ug/L.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The filtrate was bottled without the required nitric acid preservative
+  - The unpreserved sample stayed near pH 6.8
+  - Dissolved copper adsorbed to the bottle wall during the 6-day hold
+  - The reported copper fell to 4.1 ug/L while the preserved duplicate stayed at 11.6
+    ug/L
+  intervention: Collect a fresh pair, preserve one bottle immediately with nitric
+    acid, hold both for the same 6 days, and reanalyze. Recovery only in the preserved
+    bottle confirms the omitted preservative.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The stream copper actually dropped
+  - The filter removed copper
+  - The instrument blank drifted
+  why_alternatives_fail:
+    The stream copper actually dropped: The preserved duplicate from the same grab
+      stayed at 11.6 ug/L.
+    The filter removed copper: Both bottles used the same filter lot.
+    The instrument blank drifted: The laboratory blank stayed below 0.2 ug/L.
+  difficulty_justification: The low result looks like a cleaner stream unless the
+    missing preservative is noticed.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - preservative
+  - nitric
+  - acid
+  - copper
+  - adsorption
+  - bottle
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- environmental
+- preservative
+- metals
+author: Punya Malaiya Jain
+red_herrings:
+- Both bottles were filtered with the same lot of filters.

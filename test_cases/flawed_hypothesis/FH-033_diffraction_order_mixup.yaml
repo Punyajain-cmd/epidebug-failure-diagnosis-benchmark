@@ -1,0 +1,89 @@
+id: FH-033
+title: Laser Wavelength Error from Reading the Second Diffraction Order
+version: '1.0'
+domain: physics
+subdomain: diffraction_grating
+failure_category: flawed_hypothesis
+difficulty: hard
+information_regime: complete
+split: development
+objective: Measure a diode-laser wavelength with a 600 line/mm grating and confirm
+  532 nm within 2 nm.
+protocol:
+- step: 1
+  action: Illuminate the grating at normal incidence
+  details: Several diffraction spots are visible.
+- step: 2
+  action: Measure the brightest off-axis spot
+  details: That spot is at 39.6 degrees.
+- step: 3
+  action: Compute wavelength with m = 1
+  details: The notebook records 1062 nm.
+telemetry:
+  angles:
+    description: Diffraction spots from the 600 line/mm grating
+    data_type: table
+    values:
+      spot:
+      - inner
+      - outer_bright
+      angle_deg:
+      - 18.6
+      - 39.6
+    observations: &id001
+    - The weaker inner spot at 18.6 degrees is the first-order angle for 532 nm.
+    - The bright outer spot at 39.6 degrees is second order; treating it as first
+      order gives 1062 nm.
+contextual_clues:
+- The laser housing is labeled 532 nm and the beam looks green.
+- The grating equation was applied with order m = 1 to the brightest spot.
+- A handheld spectrometer in the same lab reads 531.6 nm.
+ground_truth:
+  root_cause: The wavelength hypothesis was wrong because the brightest spot was the
+    second diffraction order. Using m = 1 on the 39.6 degree spot produced 1062 nm,
+    while the first-order spot and an independent spectrometer both give about 532
+    nm.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - The grating produced first-order and second-order spots
+  - The second-order spot was brighter and was treated as first order
+  - The grating equation with m = 1 converted 39.6 degrees into a false 1062 nm wavelength
+  - The first-order spot at 18.6 degrees and the spectrometer both recover 532 nm
+  intervention: Recompute the wavelength from the inner first-order spot with m =
+    1, and check the outer spot with m = 2. Agreement with the spectrometer confirms
+    the diffraction-order mix-up.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The laser is actually 1062 nm
+  - The grating line density is wrong
+  - The spectrometer is miscalibrated
+  why_alternatives_fail:
+    The laser is actually 1062 nm: The beam is green and the spectrometer reads 531.6
+      nm.
+    The grating line density is wrong: The first-order angle matches 600 line/mm at
+      532 nm.
+    The spectrometer is miscalibrated: The first-order angle independently agrees
+      with 532 nm.
+  difficulty_justification: The brightest spot is not the first order, so the obvious
+    angle gives the wrong wavelength.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - diffraction
+  - order
+  - grating
+  - wavelength
+  - second
+  - '532'
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- physics
+- diffraction
+- order
+author: Punya Malaiya Jain
+red_herrings:
+- The laser housing is labeled 532 nm and the beam looks green.

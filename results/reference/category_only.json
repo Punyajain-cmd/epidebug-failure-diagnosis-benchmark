@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "model": "category_only",
   "mode": "text",
-  "timestamp": "2026-12-26T21:44:08.393992+00:00",
-  "total_cases": 99,
+  "timestamp": "2026-12-28T08:20:23.852082+00:00",
+  "total_cases": 120,
   "reference_model": true,
   "results": [
     {
@@ -12,7 +12,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.368926+00:00",
+      "timestamp": "2026-12-28T08:20:23.823300+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-014",
@@ -82,7 +82,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.369239+00:00",
+      "timestamp": "2026-12-28T08:20:23.823626+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-017",
@@ -148,11 +148,81 @@
       }
     },
     {
+      "test_case_id": "FH-034",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.823824+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "FH-034",
+        "mode": "text",
+        "root_cause": "This looks like a flawed hypothesis problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a flawed hypothesis problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-034",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-019",
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.369547+00:00",
+      "timestamp": "2026-12-28T08:20:23.824119+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-019",
@@ -222,7 +292,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.369959+00:00",
+      "timestamp": "2026-12-28T08:20:23.824511+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-003",
@@ -292,7 +362,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.370629+00:00",
+      "timestamp": "2026-12-28T08:20:23.825163+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-005",
@@ -362,7 +432,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.370977+00:00",
+      "timestamp": "2026-12-28T08:20:23.825501+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-009",
@@ -432,7 +502,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.371208+00:00",
+      "timestamp": "2026-12-28T08:20:23.825737+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-010",
@@ -502,7 +572,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.371427+00:00",
+      "timestamp": "2026-12-28T08:20:23.825968+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-011",
@@ -572,7 +642,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.371659+00:00",
+      "timestamp": "2026-12-28T08:20:23.826225+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-012",
@@ -642,7 +712,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.371899+00:00",
+      "timestamp": "2026-12-28T08:20:23.826470+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-013",
@@ -712,7 +782,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.372144+00:00",
+      "timestamp": "2026-12-28T08:20:23.826717+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-015",
@@ -782,7 +852,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.372371+00:00",
+      "timestamp": "2026-12-28T08:20:23.826958+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-019",
@@ -852,7 +922,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.372612+00:00",
+      "timestamp": "2026-12-28T08:20:23.827192+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-020",
@@ -922,7 +992,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.372870+00:00",
+      "timestamp": "2026-12-28T08:20:23.827468+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-021",
@@ -992,7 +1062,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.373080+00:00",
+      "timestamp": "2026-12-28T08:20:23.827692+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-022",
@@ -1062,7 +1132,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.373245+00:00",
+      "timestamp": "2026-12-28T08:20:23.827868+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-023",
@@ -1132,7 +1202,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.373436+00:00",
+      "timestamp": "2026-12-28T08:20:23.828058+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-024",
@@ -1202,7 +1272,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.373613+00:00",
+      "timestamp": "2026-12-28T08:20:23.828235+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-025",
@@ -1272,7 +1342,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.373778+00:00",
+      "timestamp": "2026-12-28T08:20:23.828408+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-026",
@@ -1342,7 +1412,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.373938+00:00",
+      "timestamp": "2026-12-28T08:20:23.828576+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-027",
@@ -1412,7 +1482,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.374103+00:00",
+      "timestamp": "2026-12-28T08:20:23.828760+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-028",
@@ -1482,7 +1552,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.374275+00:00",
+      "timestamp": "2026-12-28T08:20:23.828926+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-029",
@@ -1552,7 +1622,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.374431+00:00",
+      "timestamp": "2026-12-28T08:20:23.829080+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-030",
@@ -1622,7 +1692,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.374591+00:00",
+      "timestamp": "2026-12-28T08:20:23.829241+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-031",
@@ -1692,7 +1762,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.374754+00:00",
+      "timestamp": "2026-12-28T08:20:23.829411+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-032",
@@ -1758,11 +1828,151 @@
       }
     },
     {
+      "test_case_id": "FH-033",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.829584+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "FH-033",
+        "mode": "text",
+        "root_cause": "This looks like a flawed hypothesis problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a flawed hypothesis problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-033",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.024,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-035",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.829754+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "FH-035",
+        "mode": "text",
+        "root_cause": "This looks like a flawed hypothesis problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a flawed hypothesis problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-035",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "FH-016",
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.375009+00:00",
+      "timestamp": "2026-12-28T08:20:23.830009+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-016",
@@ -1832,7 +2042,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.375271+00:00",
+      "timestamp": "2026-12-28T08:20:23.830271+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "FH-018",
@@ -1902,7 +2112,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.375620+00:00",
+      "timestamp": "2026-12-28T08:20:23.830621+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-015",
@@ -1972,7 +2182,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.375836+00:00",
+      "timestamp": "2026-12-28T08:20:23.830840+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-016",
@@ -2042,7 +2252,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.376098+00:00",
+      "timestamp": "2026-12-28T08:20:23.831101+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-017",
@@ -2112,7 +2322,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.376359+00:00",
+      "timestamp": "2026-12-28T08:20:23.831377+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-018",
@@ -2182,7 +2392,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.376606+00:00",
+      "timestamp": "2026-12-28T08:20:23.831653+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-020",
@@ -2252,7 +2462,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.376854+00:00",
+      "timestamp": "2026-12-28T08:20:23.831922+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-023",
@@ -2318,11 +2528,81 @@
       }
     },
     {
+      "test_case_id": "IN-038",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.832090+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "IN-038",
+        "mode": "text",
+        "root_cause": "This looks like a instrumentation problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a instrumentation problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-038",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 0.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-010",
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.377199+00:00",
+      "timestamp": "2026-12-28T08:20:23.832429+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-010",
@@ -2392,7 +2672,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.377447+00:00",
+      "timestamp": "2026-12-28T08:20:23.832670+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-014",
@@ -2462,7 +2742,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.377707+00:00",
+      "timestamp": "2026-12-28T08:20:23.832932+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-016",
@@ -2532,7 +2812,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.378078+00:00",
+      "timestamp": "2026-12-28T08:20:23.833320+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-015",
@@ -2602,7 +2882,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.378409+00:00",
+      "timestamp": "2026-12-28T08:20:23.833631+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-016",
@@ -2672,7 +2952,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.378668+00:00",
+      "timestamp": "2026-12-28T08:20:23.833886+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-017",
@@ -2742,7 +3022,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.379010+00:00",
+      "timestamp": "2026-12-28T08:20:23.834237+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-001",
@@ -2812,7 +3092,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.379656+00:00",
+      "timestamp": "2026-12-28T08:20:23.834875+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-005",
@@ -2882,7 +3162,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.380336+00:00",
+      "timestamp": "2026-12-28T08:20:23.835577+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-007",
@@ -2952,7 +3232,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.380667+00:00",
+      "timestamp": "2026-12-28T08:20:23.835902+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-009",
@@ -3022,7 +3302,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.380898+00:00",
+      "timestamp": "2026-12-28T08:20:23.836142+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-011",
@@ -3092,7 +3372,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.381120+00:00",
+      "timestamp": "2026-12-28T08:20:23.836399+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-012",
@@ -3162,7 +3442,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.381328+00:00",
+      "timestamp": "2026-12-28T08:20:23.836698+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-013",
@@ -3232,7 +3512,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.381529+00:00",
+      "timestamp": "2026-12-28T08:20:23.836902+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-014",
@@ -3302,7 +3582,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.381764+00:00",
+      "timestamp": "2026-12-28T08:20:23.837139+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-019",
@@ -3372,7 +3652,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.381995+00:00",
+      "timestamp": "2026-12-28T08:20:23.837374+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-021",
@@ -3442,7 +3722,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.382320+00:00",
+      "timestamp": "2026-12-28T08:20:23.837625+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-022",
@@ -3512,7 +3792,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.382556+00:00",
+      "timestamp": "2026-12-28T08:20:23.837865+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-024",
@@ -3582,7 +3862,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.382764+00:00",
+      "timestamp": "2026-12-28T08:20:23.838071+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-025",
@@ -3652,7 +3932,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.382976+00:00",
+      "timestamp": "2026-12-28T08:20:23.838282+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-026",
@@ -3722,7 +4002,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.383153+00:00",
+      "timestamp": "2026-12-28T08:20:23.838466+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-027",
@@ -3792,7 +4072,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.383325+00:00",
+      "timestamp": "2026-12-28T08:20:23.838644+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-028",
@@ -3862,7 +4142,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.383502+00:00",
+      "timestamp": "2026-12-28T08:20:23.838826+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-029",
@@ -3932,7 +4212,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.383667+00:00",
+      "timestamp": "2026-12-28T08:20:23.838992+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-030",
@@ -4002,7 +4282,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.383828+00:00",
+      "timestamp": "2026-12-28T08:20:23.839154+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-031",
@@ -4072,7 +4352,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.383984+00:00",
+      "timestamp": "2026-12-28T08:20:23.839319+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "IN-032",
@@ -4138,11 +4418,431 @@
       }
     },
     {
+      "test_case_id": "IN-033",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.839498+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "IN-033",
+        "mode": "text",
+        "root_cause": "This looks like a instrumentation problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a instrumentation problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-033",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-034",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.839667+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "IN-034",
+        "mode": "text",
+        "root_cause": "This looks like a instrumentation problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a instrumentation problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-034",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-035",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.839824+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "IN-035",
+        "mode": "text",
+        "root_cause": "This looks like a instrumentation problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a instrumentation problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-035",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-036",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.839987+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "IN-036",
+        "mode": "text",
+        "root_cause": "This looks like a instrumentation problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a instrumentation problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-036",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-037",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.840149+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "IN-037",
+        "mode": "text",
+        "root_cause": "This looks like a instrumentation problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a instrumentation problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-037",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-039",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.840312+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "IN-039",
+        "mode": "text",
+        "root_cause": "This looks like a instrumentation problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a instrumentation problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-039",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-001",
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.384333+00:00",
+      "timestamp": "2026-12-28T08:20:23.840653+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-001",
@@ -4212,7 +4912,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.384946+00:00",
+      "timestamp": "2026-12-28T08:20:23.841270+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-004",
@@ -4282,7 +4982,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.385180+00:00",
+      "timestamp": "2026-12-28T08:20:23.841515+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-006",
@@ -4352,7 +5052,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.385399+00:00",
+      "timestamp": "2026-12-28T08:20:23.841739+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-007",
@@ -4422,7 +5122,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.385607+00:00",
+      "timestamp": "2026-12-28T08:20:23.841959+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-008",
@@ -4492,7 +5192,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.385806+00:00",
+      "timestamp": "2026-12-28T08:20:23.842163+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-009",
@@ -4562,7 +5262,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.386045+00:00",
+      "timestamp": "2026-12-28T08:20:23.842407+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-011",
@@ -4632,7 +5332,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.386315+00:00",
+      "timestamp": "2026-12-28T08:20:23.842657+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-012",
@@ -4702,7 +5402,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.386551+00:00",
+      "timestamp": "2026-12-28T08:20:23.842889+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-013",
@@ -4772,7 +5472,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.386780+00:00",
+      "timestamp": "2026-12-28T08:20:23.843119+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-015",
@@ -4842,7 +5542,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.387009+00:00",
+      "timestamp": "2026-12-28T08:20:23.843373+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-017",
@@ -4912,7 +5612,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.387208+00:00",
+      "timestamp": "2026-12-28T08:20:23.843580+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-018",
@@ -4982,7 +5682,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.387426+00:00",
+      "timestamp": "2026-12-28T08:20:23.843792+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-019",
@@ -5052,7 +5752,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.387636+00:00",
+      "timestamp": "2026-12-28T08:20:23.844000+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-020",
@@ -5122,7 +5822,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.387807+00:00",
+      "timestamp": "2026-12-28T08:20:23.844181+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-021",
@@ -5192,7 +5892,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.387981+00:00",
+      "timestamp": "2026-12-28T08:20:23.844357+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-022",
@@ -5262,7 +5962,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.388148+00:00",
+      "timestamp": "2026-12-28T08:20:23.844527+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-023",
@@ -5332,7 +6032,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.388315+00:00",
+      "timestamp": "2026-12-28T08:20:23.844694+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-024",
@@ -5402,7 +6102,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.388472+00:00",
+      "timestamp": "2026-12-28T08:20:23.844851+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-025",
@@ -5472,7 +6172,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.388627+00:00",
+      "timestamp": "2026-12-28T08:20:23.845008+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "PL-026",
@@ -5538,11 +6238,431 @@
       }
     },
     {
+      "test_case_id": "PL-027",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.845168+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "PL-027",
+        "mode": "text",
+        "root_cause": "This looks like a protocol/human problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a protocol/human problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-027",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-028",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.845338+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "PL-028",
+        "mode": "text",
+        "root_cause": "This looks like a protocol/human problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a protocol/human problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-028",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-029",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.845499+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "PL-029",
+        "mode": "text",
+        "root_cause": "This looks like a protocol/human problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a protocol/human problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-029",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-030",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.845663+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "PL-030",
+        "mode": "text",
+        "root_cause": "This looks like a protocol/human problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a protocol/human problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-030",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-031",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.845824+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "PL-031",
+        "mode": "text",
+        "root_cause": "This looks like a protocol/human problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a protocol/human problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-031",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-032",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.846006+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "PL-032",
+        "mode": "text",
+        "root_cause": "This looks like a protocol/human problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a protocol/human problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-032",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-001",
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.389006+00:00",
+      "timestamp": "2026-12-28T08:20:23.846399+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-001",
@@ -5612,7 +6732,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.389323+00:00",
+      "timestamp": "2026-12-28T08:20:23.846742+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-002",
@@ -5682,7 +6802,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.389915+00:00",
+      "timestamp": "2026-12-28T08:20:23.847335+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-004",
@@ -5752,7 +6872,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.390235+00:00",
+      "timestamp": "2026-12-28T08:20:23.847656+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-009",
@@ -5822,7 +6942,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.390513+00:00",
+      "timestamp": "2026-12-28T08:20:23.847938+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-010",
@@ -5892,7 +7012,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.390753+00:00",
+      "timestamp": "2026-12-28T08:20:23.848185+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-011",
@@ -5962,7 +7082,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.390990+00:00",
+      "timestamp": "2026-12-28T08:20:23.848413+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-012",
@@ -6032,7 +7152,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.391199+00:00",
+      "timestamp": "2026-12-28T08:20:23.848620+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-013",
@@ -6102,7 +7222,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.391392+00:00",
+      "timestamp": "2026-12-28T08:20:23.848823+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-014",
@@ -6172,7 +7292,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.391663+00:00",
+      "timestamp": "2026-12-28T08:20:23.849108+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-018",
@@ -6242,7 +7362,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.391922+00:00",
+      "timestamp": "2026-12-28T08:20:23.849371+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-020",
@@ -6312,7 +7432,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.392169+00:00",
+      "timestamp": "2026-12-28T08:20:23.849608+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-021",
@@ -6382,7 +7502,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.392422+00:00",
+      "timestamp": "2026-12-28T08:20:23.849863+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-022",
@@ -6452,7 +7572,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.392649+00:00",
+      "timestamp": "2026-12-28T08:20:23.850090+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-023",
@@ -6522,7 +7642,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.392874+00:00",
+      "timestamp": "2026-12-28T08:20:23.850329+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-024",
@@ -6592,7 +7712,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.393290+00:00",
+      "timestamp": "2026-12-28T08:20:23.850533+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-025",
@@ -6662,7 +7782,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.393474+00:00",
+      "timestamp": "2026-12-28T08:20:23.850707+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-026",
@@ -6732,7 +7852,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.393647+00:00",
+      "timestamp": "2026-12-28T08:20:23.850878+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-027",
@@ -6802,7 +7922,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.393820+00:00",
+      "timestamp": "2026-12-28T08:20:23.851050+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-028",
@@ -6872,7 +7992,7 @@
       "model": "category_only",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.393983+00:00",
+      "timestamp": "2026-12-28T08:20:23.851214+00:00",
       "response": {
         "model_name": "category_only",
         "test_case_id": "RF-029",
@@ -6919,6 +8039,356 @@
         "trajectory": {
           "tool_calls_made": 0,
           "tool_calls_budget": 10,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-030",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.851397+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "RF-030",
+        "mode": "text",
+        "root_cause": "This looks like a reagent/material problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a reagent/material problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-030",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-031",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.851572+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "RF-031",
+        "mode": "text",
+        "root_cause": "This looks like a reagent/material problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a reagent/material problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-031",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-032",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.851742+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "RF-032",
+        "mode": "text",
+        "root_cause": "This looks like a reagent/material problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a reagent/material problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-032",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-033",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.851913+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "RF-033",
+        "mode": "text",
+        "root_cause": "This looks like a reagent/material problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a reagent/material problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-033",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-034",
+      "model": "category_only",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.852072+00:00",
+      "response": {
+        "model_name": "category_only",
+        "test_case_id": "RF-034",
+        "mode": "text",
+        "root_cause": "This looks like a reagent/material problem, but the specific variable is uncertain.",
+        "causal_chain": [
+          "A problem in the broad failure category affected the experiment",
+          "That category-level problem propagated into the observed symptoms"
+        ],
+        "intervention": "Repeat the experiment while checking the broad suspected category.",
+        "raw_response": "### Root Cause\nThis looks like a reagent/material problem, but the specific variable is uncertain.\n\n### Causal Chain\n1. A problem in the broad failure category affected the experiment\n2. That category-level problem propagated into the observed symptoms\n\n### Intervention\nRepeat the experiment while checking the broad suspected category.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-034",
+        "model_name": "category_only",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
           "tool_efficiency": null,
           "budget_compliant": true,
           "anti_patterns": []

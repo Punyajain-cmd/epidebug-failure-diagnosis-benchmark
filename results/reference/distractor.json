@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "model": "distractor",
   "mode": "text",
-  "timestamp": "2026-12-26T21:44:08.424205+00:00",
-  "total_cases": 99,
+  "timestamp": "2026-12-28T08:20:23.887202+00:00",
+  "total_cases": 120,
   "reference_model": true,
   "results": [
     {
@@ -12,7 +12,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.399869+00:00",
+      "timestamp": "2026-12-28T08:20:23.859139+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-014",
@@ -82,7 +82,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.400198+00:00",
+      "timestamp": "2026-12-28T08:20:23.859482+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-017",
@@ -148,11 +148,81 @@
       }
     },
     {
+      "test_case_id": "FH-034",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.859680+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "FH-034",
+        "mode": "text",
+        "root_cause": "The river nitrate truly reached 5 mg/L",
+        "causal_chain": [
+          "The river nitrate truly reached 5 mg/L occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The river nitrate truly reached 5 mg/L.",
+        "raw_response": "### Root Cause\nThe river nitrate truly reached 5 mg/L\n\n### Causal Chain\n1. The river nitrate truly reached 5 mg/L occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The river nitrate truly reached 5 mg/L.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-034",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.075,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.097,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-019",
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.400491+00:00",
+      "timestamp": "2026-12-28T08:20:23.859961+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-019",
@@ -222,7 +292,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.400888+00:00",
+      "timestamp": "2026-12-28T08:20:23.860355+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-003",
@@ -292,7 +362,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.401560+00:00",
+      "timestamp": "2026-12-28T08:20:23.861029+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-005",
@@ -362,7 +432,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.401897+00:00",
+      "timestamp": "2026-12-28T08:20:23.861363+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-009",
@@ -432,7 +502,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.402120+00:00",
+      "timestamp": "2026-12-28T08:20:23.861604+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-010",
@@ -502,7 +572,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.402346+00:00",
+      "timestamp": "2026-12-28T08:20:23.861813+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-011",
@@ -572,7 +642,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.402565+00:00",
+      "timestamp": "2026-12-28T08:20:23.862026+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-012",
@@ -642,7 +712,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.402795+00:00",
+      "timestamp": "2026-12-28T08:20:23.862260+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-013",
@@ -712,7 +782,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.403029+00:00",
+      "timestamp": "2026-12-28T08:20:23.862495+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-015",
@@ -782,7 +852,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.403242+00:00",
+      "timestamp": "2026-12-28T08:20:23.862717+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-019",
@@ -852,7 +922,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.403480+00:00",
+      "timestamp": "2026-12-28T08:20:23.862950+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-020",
@@ -922,7 +992,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.403735+00:00",
+      "timestamp": "2026-12-28T08:20:23.863199+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-021",
@@ -992,7 +1062,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.403938+00:00",
+      "timestamp": "2026-12-28T08:20:23.863414+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-022",
@@ -1062,7 +1132,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.404097+00:00",
+      "timestamp": "2026-12-28T08:20:23.863574+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-023",
@@ -1132,7 +1202,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.404277+00:00",
+      "timestamp": "2026-12-28T08:20:23.863757+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-024",
@@ -1202,7 +1272,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.404452+00:00",
+      "timestamp": "2026-12-28T08:20:23.863934+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-025",
@@ -1272,7 +1342,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.404610+00:00",
+      "timestamp": "2026-12-28T08:20:23.864092+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-026",
@@ -1342,7 +1412,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.404768+00:00",
+      "timestamp": "2026-12-28T08:20:23.864252+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-027",
@@ -1412,7 +1482,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.404924+00:00",
+      "timestamp": "2026-12-28T08:20:23.864410+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-028",
@@ -1482,7 +1552,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.405079+00:00",
+      "timestamp": "2026-12-28T08:20:23.864568+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-029",
@@ -1552,7 +1622,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.405232+00:00",
+      "timestamp": "2026-12-28T08:20:23.864720+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-030",
@@ -1622,7 +1692,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.405394+00:00",
+      "timestamp": "2026-12-28T08:20:23.864883+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-031",
@@ -1692,7 +1762,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.405558+00:00",
+      "timestamp": "2026-12-28T08:20:23.865043+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-032",
@@ -1758,11 +1828,151 @@
       }
     },
     {
+      "test_case_id": "FH-033",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.865209+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "FH-033",
+        "mode": "text",
+        "root_cause": "The laser is actually 1062 nm",
+        "causal_chain": [
+          "The laser is actually 1062 nm occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The laser is actually 1062 nm.",
+        "raw_response": "### Root Cause\nThe laser is actually 1062 nm\n\n### Causal Chain\n1. The laser is actually 1062 nm occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The laser is actually 1062 nm.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-033",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.079,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-035",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.865365+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "FH-035",
+        "mode": "text",
+        "root_cause": "The robot slipped",
+        "causal_chain": [
+          "The robot slipped occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The robot slipped.",
+        "raw_response": "### Root Cause\nThe robot slipped\n\n### Causal Chain\n1. The robot slipped occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The robot slipped.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-035",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "FH-016",
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.405805+00:00",
+      "timestamp": "2026-12-28T08:20:23.865620+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-016",
@@ -1832,7 +2042,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.406058+00:00",
+      "timestamp": "2026-12-28T08:20:23.865875+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "FH-018",
@@ -1902,7 +2112,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.406419+00:00",
+      "timestamp": "2026-12-28T08:20:23.866222+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-015",
@@ -1972,7 +2182,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.406628+00:00",
+      "timestamp": "2026-12-28T08:20:23.866425+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-016",
@@ -2042,7 +2252,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.406887+00:00",
+      "timestamp": "2026-12-28T08:20:23.866708+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-017",
@@ -2112,7 +2322,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.407140+00:00",
+      "timestamp": "2026-12-28T08:20:23.866970+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-018",
@@ -2182,7 +2392,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.407387+00:00",
+      "timestamp": "2026-12-28T08:20:23.867217+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-020",
@@ -2252,7 +2462,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.407638+00:00",
+      "timestamp": "2026-12-28T08:20:23.867491+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-023",
@@ -2318,11 +2528,81 @@
       }
     },
     {
+      "test_case_id": "IN-038",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.867652+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "IN-038",
+        "mode": "text",
+        "root_cause": "The filter changed",
+        "causal_chain": [
+          "The filter changed occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The filter changed.",
+        "raw_response": "### Root Cause\nThe filter changed\n\n### Causal Chain\n1. The filter changed occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The filter changed.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-038",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.041,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 0.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-010",
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.407994+00:00",
+      "timestamp": "2026-12-28T08:20:23.868005+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-010",
@@ -2392,7 +2672,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.408241+00:00",
+      "timestamp": "2026-12-28T08:20:23.868242+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-014",
@@ -2462,7 +2742,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.408498+00:00",
+      "timestamp": "2026-12-28T08:20:23.868498+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-016",
@@ -2532,7 +2812,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.408881+00:00",
+      "timestamp": "2026-12-28T08:20:23.868912+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-015",
@@ -2602,7 +2882,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.409205+00:00",
+      "timestamp": "2026-12-28T08:20:23.869224+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-016",
@@ -2672,7 +2952,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.409460+00:00",
+      "timestamp": "2026-12-28T08:20:23.869473+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-017",
@@ -2742,7 +3022,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.409815+00:00",
+      "timestamp": "2026-12-28T08:20:23.869824+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-001",
@@ -2812,7 +3092,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.410473+00:00",
+      "timestamp": "2026-12-28T08:20:23.870467+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-005",
@@ -2882,7 +3162,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.411180+00:00",
+      "timestamp": "2026-12-28T08:20:23.871167+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-007",
@@ -2952,7 +3232,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.411513+00:00",
+      "timestamp": "2026-12-28T08:20:23.871528+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-009",
@@ -3022,7 +3302,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.411735+00:00",
+      "timestamp": "2026-12-28T08:20:23.871752+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-011",
@@ -3092,7 +3372,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.411952+00:00",
+      "timestamp": "2026-12-28T08:20:23.871969+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-012",
@@ -3162,7 +3442,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.412168+00:00",
+      "timestamp": "2026-12-28T08:20:23.872254+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-013",
@@ -3232,7 +3512,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.412351+00:00",
+      "timestamp": "2026-12-28T08:20:23.872450+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-014",
@@ -3302,7 +3582,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.412580+00:00",
+      "timestamp": "2026-12-28T08:20:23.872690+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-019",
@@ -3372,7 +3652,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.412805+00:00",
+      "timestamp": "2026-12-28T08:20:23.872920+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-021",
@@ -3442,7 +3722,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.413097+00:00",
+      "timestamp": "2026-12-28T08:20:23.873165+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-022",
@@ -3512,7 +3792,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.413323+00:00",
+      "timestamp": "2026-12-28T08:20:23.873392+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-024",
@@ -3582,7 +3862,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.413513+00:00",
+      "timestamp": "2026-12-28T08:20:23.873582+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-025",
@@ -3652,7 +3932,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.413726+00:00",
+      "timestamp": "2026-12-28T08:20:23.873799+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-026",
@@ -3722,7 +4002,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.413896+00:00",
+      "timestamp": "2026-12-28T08:20:23.873968+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-027",
@@ -3792,7 +4072,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.414066+00:00",
+      "timestamp": "2026-12-28T08:20:23.874137+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-028",
@@ -3862,7 +4142,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.414249+00:00",
+      "timestamp": "2026-12-28T08:20:23.874315+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-029",
@@ -3932,7 +4212,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.414413+00:00",
+      "timestamp": "2026-12-28T08:20:23.874483+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-030",
@@ -4002,7 +4282,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.414569+00:00",
+      "timestamp": "2026-12-28T08:20:23.874646+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-031",
@@ -4072,7 +4352,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.414712+00:00",
+      "timestamp": "2026-12-28T08:20:23.874796+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "IN-032",
@@ -4138,11 +4418,431 @@
       }
     },
     {
+      "test_case_id": "IN-033",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.874965+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "IN-033",
+        "mode": "text",
+        "root_cause": "The dye itself degraded",
+        "causal_chain": [
+          "The dye itself degraded occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The dye itself degraded.",
+        "raw_response": "### Root Cause\nThe dye itself degraded\n\n### Causal Chain\n1. The dye itself degraded occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The dye itself degraded.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-033",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.025,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-034",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.875128+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "IN-034",
+        "mode": "text",
+        "root_cause": "The beam is stiffer than modeled",
+        "causal_chain": [
+          "The beam is stiffer than modeled occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The beam is stiffer than modeled.",
+        "raw_response": "### Root Cause\nThe beam is stiffer than modeled\n\n### Causal Chain\n1. The beam is stiffer than modeled occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The beam is stiffer than modeled.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-034",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.027,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-035",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.875293+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "IN-035",
+        "mode": "text",
+        "root_cause": "The stream actually diluted",
+        "causal_chain": [
+          "The stream actually diluted occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The stream actually diluted.",
+        "raw_response": "### Root Cause\nThe stream actually diluted\n\n### Causal Chain\n1. The stream actually diluted occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The stream actually diluted.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-035",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.028,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-036",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.875455+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "IN-036",
+        "mode": "text",
+        "root_cause": "The left motor is weak",
+        "causal_chain": [
+          "The left motor is weak occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The left motor is weak.",
+        "raw_response": "### Root Cause\nThe left motor is weak\n\n### Causal Chain\n1. The left motor is weak occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The left motor is weak.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-036",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.048,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-037",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.875612+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "IN-037",
+        "mode": "text",
+        "root_cause": "The array suddenly improved",
+        "causal_chain": [
+          "The array suddenly improved occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The array suddenly improved.",
+        "raw_response": "### Root Cause\nThe array suddenly improved\n\n### Causal Chain\n1. The array suddenly improved occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The array suddenly improved.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-037",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.025,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-039",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.875775+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "IN-039",
+        "mode": "text",
+        "root_cause": "The aircraft actually slowed",
+        "causal_chain": [
+          "The aircraft actually slowed occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The aircraft actually slowed.",
+        "raw_response": "### Root Cause\nThe aircraft actually slowed\n\n### Causal Chain\n1. The aircraft actually slowed occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The aircraft actually slowed.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-039",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-001",
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.415066+00:00",
+      "timestamp": "2026-12-28T08:20:23.876130+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-001",
@@ -4212,7 +4912,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.415688+00:00",
+      "timestamp": "2026-12-28T08:20:23.876750+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-004",
@@ -4282,7 +4982,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.415899+00:00",
+      "timestamp": "2026-12-28T08:20:23.876995+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-006",
@@ -4352,7 +5052,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.416112+00:00",
+      "timestamp": "2026-12-28T08:20:23.877212+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-007",
@@ -4422,7 +5122,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.416304+00:00",
+      "timestamp": "2026-12-28T08:20:23.877410+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-008",
@@ -4492,7 +5192,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.416483+00:00",
+      "timestamp": "2026-12-28T08:20:23.877592+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-009",
@@ -4562,7 +5262,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.416720+00:00",
+      "timestamp": "2026-12-28T08:20:23.877838+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-011",
@@ -4632,7 +5332,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.416955+00:00",
+      "timestamp": "2026-12-28T08:20:23.878077+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-012",
@@ -4702,7 +5402,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.417180+00:00",
+      "timestamp": "2026-12-28T08:20:23.878303+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-013",
@@ -4772,7 +5472,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.417395+00:00",
+      "timestamp": "2026-12-28T08:20:23.878519+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-015",
@@ -4842,7 +5542,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.417611+00:00",
+      "timestamp": "2026-12-28T08:20:23.878734+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-017",
@@ -4912,7 +5612,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.417800+00:00",
+      "timestamp": "2026-12-28T08:20:23.878927+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-018",
@@ -4982,7 +5682,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.418013+00:00",
+      "timestamp": "2026-12-28T08:20:23.879142+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-019",
@@ -5052,7 +5752,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.418226+00:00",
+      "timestamp": "2026-12-28T08:20:23.879363+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-020",
@@ -5122,7 +5822,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.418388+00:00",
+      "timestamp": "2026-12-28T08:20:23.879526+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-021",
@@ -5192,7 +5892,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.418556+00:00",
+      "timestamp": "2026-12-28T08:20:23.879694+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-022",
@@ -5262,7 +5962,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.418711+00:00",
+      "timestamp": "2026-12-28T08:20:23.879854+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-023",
@@ -5332,7 +6032,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.418868+00:00",
+      "timestamp": "2026-12-28T08:20:23.880016+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-024",
@@ -5402,7 +6102,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.419015+00:00",
+      "timestamp": "2026-12-28T08:20:23.880167+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-025",
@@ -5472,7 +6172,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.419164+00:00",
+      "timestamp": "2026-12-28T08:20:23.880317+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "PL-026",
@@ -5538,11 +6238,431 @@
       }
     },
     {
+      "test_case_id": "PL-027",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.880475+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "PL-027",
+        "mode": "text",
+        "root_cause": "The filter is genuinely clearer",
+        "causal_chain": [
+          "The filter is genuinely clearer occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The filter is genuinely clearer.",
+        "raw_response": "### Root Cause\nThe filter is genuinely clearer\n\n### Causal Chain\n1. The filter is genuinely clearer occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The filter is genuinely clearer.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-027",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.03,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-028",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.880636+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "PL-028",
+        "mode": "text",
+        "root_cause": "The comparator is out of calibration",
+        "causal_chain": [
+          "The comparator is out of calibration occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The comparator is out of calibration.",
+        "raw_response": "### Root Cause\nThe comparator is out of calibration\n\n### Causal Chain\n1. The comparator is out of calibration occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The comparator is out of calibration.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-028",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.075,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.024,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-029",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.880805+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "PL-029",
+        "mode": "text",
+        "root_cause": "The acetyl chloride hydrolyzed",
+        "causal_chain": [
+          "The acetyl chloride hydrolyzed occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The acetyl chloride hydrolyzed.",
+        "raw_response": "### Root Cause\nThe acetyl chloride hydrolyzed\n\n### Causal Chain\n1. The acetyl chloride hydrolyzed occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The acetyl chloride hydrolyzed.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-029",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Intervention addresses the problem area but is too vague."
+        },
+        "final_score": 0.225,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.055,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-030",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.880969+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "PL-030",
+        "mode": "text",
+        "root_cause": "The plant ammonia actually fell",
+        "causal_chain": [
+          "The plant ammonia actually fell occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The plant ammonia actually fell.",
+        "raw_response": "### Root Cause\nThe plant ammonia actually fell\n\n### Causal Chain\n1. The plant ammonia actually fell occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The plant ammonia actually fell.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-030",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.075,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.027,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-031",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.881136+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "PL-031",
+        "mode": "text",
+        "root_cause": "The template was missing",
+        "causal_chain": [
+          "The template was missing occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The template was missing.",
+        "raw_response": "### Root Cause\nThe template was missing\n\n### Causal Chain\n1. The template was missing occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The template was missing.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-031",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.026,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-032",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.881329+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "PL-032",
+        "mode": "text",
+        "root_cause": "The spin speed was too low",
+        "causal_chain": [
+          "The spin speed was too low occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The spin speed was too low.",
+        "raw_response": "### Root Cause\nThe spin speed was too low\n\n### Causal Chain\n1. The spin speed was too low occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The spin speed was too low.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-032",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Intervention addresses the problem area but is too vague."
+        },
+        "final_score": 0.075,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.062,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-001",
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.419549+00:00",
+      "timestamp": "2026-12-28T08:20:23.881730+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-001",
@@ -5612,7 +6732,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.419872+00:00",
+      "timestamp": "2026-12-28T08:20:23.882039+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-002",
@@ -5682,7 +6802,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.420446+00:00",
+      "timestamp": "2026-12-28T08:20:23.882616+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-004",
@@ -5752,7 +6872,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.420753+00:00",
+      "timestamp": "2026-12-28T08:20:23.882920+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-009",
@@ -5822,7 +6942,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.421021+00:00",
+      "timestamp": "2026-12-28T08:20:23.883201+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-010",
@@ -5892,7 +7012,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.421251+00:00",
+      "timestamp": "2026-12-28T08:20:23.883449+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-011",
@@ -5962,7 +7082,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.421479+00:00",
+      "timestamp": "2026-12-28T08:20:23.883680+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-012",
@@ -6032,7 +7152,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.421674+00:00",
+      "timestamp": "2026-12-28T08:20:23.883879+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-013",
@@ -6102,7 +7222,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.421864+00:00",
+      "timestamp": "2026-12-28T08:20:23.884070+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-014",
@@ -6172,7 +7292,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.422142+00:00",
+      "timestamp": "2026-12-28T08:20:23.884345+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-018",
@@ -6242,7 +7362,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.422421+00:00",
+      "timestamp": "2026-12-28T08:20:23.884614+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-020",
@@ -6312,7 +7432,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.422656+00:00",
+      "timestamp": "2026-12-28T08:20:23.884851+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-021",
@@ -6382,7 +7502,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.422895+00:00",
+      "timestamp": "2026-12-28T08:20:23.885096+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-022",
@@ -6452,7 +7572,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.423107+00:00",
+      "timestamp": "2026-12-28T08:20:23.885304+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-023",
@@ -6522,7 +7642,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.423337+00:00",
+      "timestamp": "2026-12-28T08:20:23.885530+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-024",
@@ -6592,7 +7712,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.423564+00:00",
+      "timestamp": "2026-12-28T08:20:23.885720+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-025",
@@ -6662,7 +7782,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.423726+00:00",
+      "timestamp": "2026-12-28T08:20:23.885884+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-026",
@@ -6732,7 +7852,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.423884+00:00",
+      "timestamp": "2026-12-28T08:20:23.886043+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-027",
@@ -6802,7 +7922,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.424045+00:00",
+      "timestamp": "2026-12-28T08:20:23.886203+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-028",
@@ -6872,7 +7992,7 @@
       "model": "distractor",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.424195+00:00",
+      "timestamp": "2026-12-28T08:20:23.886360+00:00",
       "response": {
         "model_name": "distractor",
         "test_case_id": "RF-029",
@@ -6925,6 +8045,356 @@
         },
         "epistemic": {
           "evidence_grounding": 0.0,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-030",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.886523+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "RF-030",
+        "mode": "text",
+        "root_cause": "The 24 V supply is failing",
+        "causal_chain": [
+          "The 24 V supply is failing occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The 24 V supply is failing.",
+        "raw_response": "### Root Cause\nThe 24 V supply is failing\n\n### Causal Chain\n1. The 24 V supply is failing occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The 24 V supply is failing.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-030",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Intervention addresses the problem area but is too vague."
+        },
+        "final_score": 0.075,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.085,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-031",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.886676+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "RF-031",
+        "mode": "text",
+        "root_cause": "The coupling reagent lot is bad",
+        "causal_chain": [
+          "The coupling reagent lot is bad occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The coupling reagent lot is bad.",
+        "raw_response": "### Root Cause\nThe coupling reagent lot is bad\n\n### Causal Chain\n1. The coupling reagent lot is bad occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The coupling reagent lot is bad.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-031",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.047,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-032",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.886838+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "RF-032",
+        "mode": "text",
+        "root_cause": "The stream copper actually dropped",
+        "causal_chain": [
+          "The stream copper actually dropped occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The stream copper actually dropped.",
+        "raw_response": "### Root Cause\nThe stream copper actually dropped\n\n### Causal Chain\n1. The stream copper actually dropped occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The stream copper actually dropped.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-032",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.075,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.025,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-033",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.887028+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "RF-033",
+        "mode": "text",
+        "root_cause": "The furnace missed the soak",
+        "causal_chain": [
+          "The furnace missed the soak occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The furnace missed the soak.",
+        "raw_response": "### Root Cause\nThe furnace missed the soak\n\n### Causal Chain\n1. The furnace missed the soak occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The furnace missed the soak.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-033",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Intervention does not address the identified root cause."
+        },
+        "final_score": 0.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.055,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-034",
+      "model": "distractor",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.887192+00:00",
+      "response": {
+        "model_name": "distractor",
+        "test_case_id": "RF-034",
+        "mode": "text",
+        "root_cause": "The solvent lot is wet",
+        "causal_chain": [
+          "The solvent lot is wet occurred",
+          "The suspected alternative caused the observed failure"
+        ],
+        "intervention": "Change or replace the factor associated with: The solvent lot is wet.",
+        "raw_response": "### Root Cause\nThe solvent lot is wet\n\n### Causal Chain\n1. The solvent lot is wet occurred\n2. The suspected alternative caused the observed failure\n\n### Intervention\nChange or replace the factor associated with: The solvent lot is wet.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-034",
+        "model_name": "distractor",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.0,
+          "weight": 0.4,
+          "weighted_score": 0.0,
+          "rationale": "Causal chain does not match the expected failure mechanism."
+        },
+        "intervention_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Intervention addresses the problem area but is too vague."
+        },
+        "final_score": 0.15,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.09,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,

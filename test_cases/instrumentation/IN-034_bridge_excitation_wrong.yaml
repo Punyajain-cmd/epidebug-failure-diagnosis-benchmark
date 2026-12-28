@@ -1,0 +1,88 @@
+id: IN-034
+title: False Strain from a Wheatstone Bridge Excitation Set Too Low
+version: '1.0'
+domain: engineering
+subdomain: strain_measurement
+failure_category: instrumentation_artifact
+difficulty: medium
+information_regime: complete
+split: development
+objective: Measure beam strain under a 200 N load and match the 420 microstrain prediction
+  within 5 percent.
+protocol:
+- step: 1
+  action: Wire the quarter-bridge strain gauge
+  details: Gauge factor 2.08, 120 ohm.
+- step: 2
+  action: Set the bridge excitation
+  details: The amplifier was left at 2.5 V from a previous low-power test; the procedure
+    calls for 5.0 V.
+- step: 3
+  action: Apply 200 N and record strain
+  details: The displayed strain is 208 microstrain.
+telemetry:
+  strain:
+    description: Displayed strain versus excitation
+    data_type: table
+    values:
+      excitation_V:
+      - 2.5
+      - 5.0
+      microstrain:
+      - 208
+      - 417
+    observations: &id001
+    - At 2.5 V excitation the displayed strain is about half the prediction.
+    - Restoring 5.0 V excitation recovers 417 microstrain under the same 200 N load.
+contextual_clues:
+- The load cell agrees with the 200 N command.
+- The gauge resistance is 120.4 ohm, inside the lot range.
+- A previous user left the excitation at 2.5 V.
+ground_truth:
+  root_cause: The Wheatstone bridge excitation was left at 2.5 V instead of 5.0 V.
+    The amplifier still scaled the output as if excitation were 5.0 V, so the displayed
+    strain was about half the true 420 microstrain. Restoring 5.0 V recovered the
+    predicted strain.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The bridge excitation was left at 2.5 V from a previous test
+  - The readout still assumed the 5.0 V excitation in the procedure
+  - Displayed strain fell to 208 microstrain under the verified 200 N load
+  - Restoring 5.0 V excitation recovered 417 microstrain
+  intervention: Set the bridge excitation to 5.0 V, confirm it at the gauge terminals,
+    and repeat the 200 N load. Recovery of about 420 microstrain confirms the excitation
+    error.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The beam is stiffer than modeled
+  - The load was only 100 N
+  - The gauge factor was entered wrong
+  why_alternatives_fail:
+    The beam is stiffer than modeled: The same beam matches the model after the excitation
+      is restored.
+    The load was only 100 N: The load cell agrees with the 200 N command.
+    The gauge factor was entered wrong: The entered gauge factor matches the package,
+      and the error tracks excitation.
+  difficulty_justification: The strain reading is stable and repeatable, but the excitation
+    setting is wrong.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - excitation
+  - wheatstone
+  - bridge
+  - strain
+  - voltage
+  - gauge
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- engineering
+- strain
+- bridge
+author: Punya Malaiya Jain
+red_herrings:
+- The gauge resistance is 120.4 ohm, inside the lot range.

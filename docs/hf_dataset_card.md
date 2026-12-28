@@ -19,7 +19,7 @@ size_categories:
 
 EpiDebug asks a model to diagnose why a scientific experiment or engineering process failed. Each record is a long-form case: objective, protocol, telemetry, and contextual clues. The required answer is a root cause, a causal chain, and a confirmatory intervention.
 
-This dataset is the **99-case YAML corpus** from [epidebug-failure-diagnosis-benchmark](https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark). It is a different release from the older multiple-choice set `punyajain/epistemic-debugging-benchmark`.
+This dataset is the **120-case YAML corpus** from [epidebug-failure-diagnosis-benchmark](https://github.com/Punyajain-cmd/epidebug-failure-diagnosis-benchmark). It is a different release from the older multiple-choice set `punyajain/epistemic-debugging-benchmark`.
 
 ## Files
 
@@ -35,14 +35,14 @@ This dataset is the **99-case YAML corpus** from [epidebug-failure-diagnosis-ben
 | Split | Cases | Intended use |
 | --- | ---: | --- |
 | core | 19 | Stable reference slice |
-| development | 38 | Iteration and debugging |
-| held_out | 42 | Final comparison |
+| development | 49 | Iteration and debugging |
+| held_out | 52 | Final comparison |
 
 Gold labels are public because the GitHub corpus is public. Held-out still means the slice reserved for a final score, not a secret test set.
 
 ## Scoring
 
-The repository scorer weights root cause 30%, causal chain 40%, and intervention 30%. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of 0.638 on all 99 cases. Closed-model scores are not part of this release.
+The repository scorer weights root cause 30%, causal chain 40%, and intervention 30%. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of 0.701 on all 120 cases. The original 99-case slice remains at 0.638. Closed-model scores are not part of this release.
 
 ## Limits
 

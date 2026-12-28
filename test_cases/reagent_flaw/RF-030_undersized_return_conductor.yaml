@@ -1,0 +1,87 @@
+id: RF-030
+title: Actuator Dropout from an Undersized Return Conductor
+version: '1.0'
+domain: engineering
+subdomain: electrical_power
+failure_category: reagent_material_flaw
+difficulty: hard
+information_regime: complete
+split: development
+objective: Drive a 24 V actuator at 6 A and keep the terminal voltage above 22.5 V.
+protocol:
+- step: 1
+  action: Replace the return conductor during a panel rebuild
+  details: The drawing calls for 12 AWG; 18 AWG was installed.
+- step: 2
+  action: Command the actuator
+  details: The supply display stays at 24.1 V.
+- step: 3
+  action: Record terminal voltage under load
+  details: The actuator drops out at 20.4 V.
+telemetry:
+  voltage:
+    description: Supply and actuator terminal voltage
+    data_type: table
+    values:
+      point:
+      - supply
+      - actuator_terminals
+      volts:
+      - 24.1
+      - 20.4
+    observations: &id001
+    - The supply stays at 24.1 V while the actuator terminals fall to 20.4 V.
+    - The installed return conductor is 18 AWG; the drawing specifies 12 AWG.
+contextual_clues:
+- The actuator draws 6.1 A during the move.
+- The 18 AWG return is about 4 m long and drops several volts at this current.
+- A spare actuator on the original 12 AWG harness holds 23.4 V.
+ground_truth:
+  root_cause: The panel rebuild installed an undersized 18 AWG return conductor instead
+    of the specified 12 AWG. At 6 A the return dropped enough voltage that the actuator
+    terminals fell to 20.4 V and the actuator dropped out, while the supply itself
+    stayed at 24.1 V.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The rebuild substituted 18 AWG for the specified 12 AWG return conductor
+  - The 6 A actuator current produced an excessive voltage drop in the undersized
+    return
+  - Actuator terminals fell to 20.4 V while the supply remained at 24.1 V
+  - The actuator dropped out even though the supply looked healthy
+  intervention: Replace the return conductor with the specified 12 AWG, repeat the
+    6 A move, and measure terminal voltage. Recovery above 22.5 V confirms the undersized
+    conductor.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The 24 V supply is failing
+  - The actuator coil is shorted
+  - The command signal is missing
+  why_alternatives_fail:
+    The 24 V supply is failing: The supply terminals stay at 24.1 V under the same
+      load.
+    The actuator coil is shorted: Current is 6.1 A, matching the healthy spare.
+    The command signal is missing: The actuator starts, then drops out as terminal
+      voltage collapses.
+  difficulty_justification: The supply display looks normal, so the fault is in the
+    conductor between supply and load.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - undersized
+  - conductor
+  - return
+  - voltage
+  - drop
+  - awg
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- engineering
+- electrical
+- voltage-drop
+author: Punya Malaiya Jain
+red_herrings:
+- The supply display stays at 24.1 V.

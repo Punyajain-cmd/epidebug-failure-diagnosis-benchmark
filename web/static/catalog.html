@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EpiDebug catalog</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/styles.css?v=32" />
+  <style>
+    .catalog-page { max-width: 1100px; margin: 0 auto; padding: 28px 20px 48px; }
+    .catalog-page h1 { font-family: var(--serif); margin: 0 0 8px; }
+    .catalog-tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+    .catalog-tools input, .catalog-tools select { min-height: 36px; padding: 6px 10px; }
+    .catalog-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+    .catalog-table th, .catalog-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .catalog-table th { font-size: 0.82rem; color: var(--muted); }
+    .catalog-count { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="catalog-page">
+    <p><a href="/">Back to the researcher UI</a></p>
+    <h1>Benchmark catalog</h1>
+    <p class="catalog-count" id="catalogCount">Loading cases…</p>
+    <div class="catalog-tools">
+      <input id="catalogSearch" type="search" placeholder="Search title, domain, or id" aria-label="Search catalog" />
+      <select id="catalogDomain" aria-label="Filter by domain"><option value="">All domains</option></select>
+      <select id="catalogSplit" aria-label="Filter by split">
+        <option value="">All splits</option>
+        <option value="core">core</option>
+        <option value="development">development</option>
+        <option value="held_out">held out</option>
+      </select>
+    </div>
+    <table class="catalog-table">
+      <thead>
+        <tr><th>ID</th><th>Title</th><th>Domain</th><th>Split</th><th>Regime</th></tr>
+      </thead>
+      <tbody id="catalogBody"></tbody>
+    </table>
+  </main>
+  <script src="/assets/catalog.js?v=1"></script>
+</body>
+</html>

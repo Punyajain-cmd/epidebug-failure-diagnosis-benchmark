@@ -55,6 +55,19 @@ def test_health_contract(client):
         assert leaked not in body
 
 
+def test_catalog_page_lists_the_public_cases(client):
+    page = client.get("/catalog")
+    assert page.status_code == 200
+    assert b"Benchmark catalog" in page.content
+    script = client.get("/assets/catalog.js")
+    assert script.status_code == 200
+    assert b"/api/cases" in script.content
+    cases = client.get("/api/cases").json()
+    assert len(cases) == 120
+    assert any(row["id"] == "IN-039" for row in cases)
+    assert all("ground_truth" not in row for row in cases)
+
+
 def test_index_and_static_assets(client):
     page = client.get("/")
     assert page.status_code == 200

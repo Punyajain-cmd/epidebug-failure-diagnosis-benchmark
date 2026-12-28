@@ -1,13 +1,13 @@
 # EpiDebug: Evidence-Grounded Diagnosis of Scientific and Engineering Failures
 
 **Punya Malaiya Jain**  
-EpiDebug project manuscript · 27 December 2026
+EpiDebug project manuscript · 28 December 2026
 
 ## Abstract
 
 Scientific work routinely fails for reasons that are not in the protocol as written: a reagent drifted, an instrument lied, an unwritten step was skipped, or the working hypothesis was wrong. Existing AI evaluations emphasize recall, code, or question answering, and therefore miss this capability. We present EpiDebug, a benchmark and a researcher-facing diagnostic engine for *epistemic debugging*: combining heterogeneous experimental information to produce competing, evidence-grounded causal diagnoses, explicit uncertainty, and follow-up experiments that discriminate remaining hypotheses.
 
-The public corpus now contains **99 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.638** on all 99 cases (root cause 0.932, causal chain 0.486, intervention 0.548). Every case receives a root-cause score of at least 0.50. Reference oracles score 0.998; category-only and distractor baselines score 0.002 and 0.046. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
+The public corpus now contains **120 YAML cases** across 14 domains, four failure categories, and five information regimes. A deterministic heuristic engine, scored without reading ground truth, reaches a mean primary score of **0.701** on all 120 cases (root cause 0.942, causal chain 0.576, intervention 0.627). Every case receives a root-cause score of at least 0.50. The original 99-case slice remains at 0.638. Reference oracles score 0.999; category-only and distractor baselines score 0.002 and 0.045. Closed-model scoring is intentionally omitted from this release because paid evaluation remains gated on explicit spend approval.
 
 ## 1. Introduction
 
@@ -33,14 +33,14 @@ Each case is a YAML object with objective, protocol, telemetry, contextual clues
 
 | Category | Count | What failed |
 |----------|------:|-------------|
-| Reagent / material flaw | 24 | Inputs were compromised |
-| Instrumentation artifact | 26 | The instrument or measurement lied |
-| Protocol / human loophole | 23 | An unwritten or skipped step |
-| Flawed hypothesis | 26 | The working science was wrong |
+| Reagent / material flaw | 29 | Inputs were compromised |
+| Instrumentation artifact | 33 | The instrument or measurement lied |
+| Protocol / human loophole | 29 | An unwritten or skipped step |
+| Flawed hypothesis | 29 | The working science was wrong |
 
 ### 3.1 Domains
 
-The 99 cases cover molecular biology (7), chemistry (5), physics (3), engineering (4), biotech (8), clinical (8), software systems (12), manufacturing (12), civil engineering (12), aerospace (7), energy (6), environmental science (4), materials science (6), and robotics (5).
+The 120 cases cover molecular biology (8), chemistry (8), physics (7), engineering (7), biotech (9), clinical (8), software systems (12), manufacturing (12), civil engineering (12), aerospace (8), energy (7), environmental science (8), materials science (7), and robotics (7).
 
 A December 2026 pass closed the previously noted gaps in clinical sample handling, biotech culture QC, and civil nondestructive evaluation, then finished the documented expansion targets: 10 additional software, manufacturing, civil, and clinical/biotech cases relative to the original 30-case starter set, plus 10 expert-level cases where the obvious explanation is wrong.
 
@@ -108,61 +108,59 @@ The EpiDebug heuristic engine is scored as a model on the same rubric. Epistemic
 
 ## 7. Results
 
-All numbers below are from the heuristic engine and deterministic scorer on 27 December 2026. No API keys were used. Keyword, chain, and intervention matching now ignore punctuation, so hyphenated terms such as `lbf-in` and `LC-MS` count.
+All numbers below are from the heuristic engine and deterministic scorer on 28 December 2026. No API keys were used. Keyword, chain, and intervention matching ignore punctuation, so hyphenated terms such as `lbf-in` and `LC-MS` count.
 
-### 7.1 Reference baselines (n = 99)
+### 7.1 Reference baselines (n = 120)
 
 | Model | Root | Chain | Intervention | Final |
 |-------|-----:|------:|-------------:|------:|
-| oracle | 0.995 | 1.000 | 1.000 | 0.998 |
-| partial | 1.000 | 0.729 | 0.755 | 0.818 |
-| category_only | 0.008 | 0.000 | 0.000 | 0.002 |
-| distractor | 0.114 | 0.000 | 0.040 | 0.046 |
+| oracle | 0.996 | 1.000 | 1.000 | 0.999 |
+| partial | 0.896 | 0.748 | 0.791 | 0.805 |
+| category_only | 0.006 | 0.000 | 0.000 | 0.002 |
+| distractor | 0.108 | 0.000 | 0.042 | 0.045 |
 
 The scorer separates a gold answer from a category label or a red herring. That is the minimum required before any model comparison.
 
-### 7.2 Heuristic engine (n = 99)
+### 7.2 Heuristic engine (n = 120)
 
 | Metric | Value |
 |--------|------:|
-| Mean root-cause score | 0.932 |
-| Mean causal-chain score | 0.486 |
-| Mean intervention score | 0.548 |
-| Mean primary score | 0.638 |
-| Mean evidence grounding | 0.551 |
-| Cases with root-cause ≥ 0.50 | 99 / 99 |
-| Cases with root-cause = 1.00 | 73 / 99 |
+| Mean root-cause score | 0.942 |
+| Mean causal-chain score | 0.576 |
+| Mean intervention score | 0.627 |
+| Mean primary score | 0.701 |
+| Mean evidence grounding | 0.558 |
+| Cases with root-cause ≥ 0.50 | 120 / 120 |
+| Cases with root-cause = 1.00 | 93 / 120 |
 | Self-check Acc_0 / Acc_final | 1.00 / 1.00 |
 | Self-check net gain | 0.00 |
 
-The self-check confirmed every heuristic draft on this public set: 99 RR transitions, no recoveries, no regressions, and a false-alarm rate of 0. The loop is therefore a safety check on this corpus, not a source of score lift.
+The self-check confirmed every heuristic draft on this public set: 120 RR transitions, no recoveries, no regressions, and a false-alarm rate of 0. The loop is therefore a safety check on this corpus, not a source of score lift. The original 99 cases still average 0.638; the higher all-case mean comes from the 21 added cases, whose pattern coverage is closer to the gold wording.
 
 ### 7.3 Splits, regimes, and categories
 
 | Slice | Mean primary |
 |-------|-------------:|
 | core (19) | 0.478 |
-| development (38) | 0.684 |
-| held-out (42) | 0.669 |
-| complete | 0.664 |
-| incomplete | 0.475 |
-| noisy | 0.562 |
+| development (49) | 0.755 |
+| held-out (52) | 0.731 |
+| complete | 0.724 |
+| incomplete | 0.550 |
+| noisy | 0.650 |
 | distractor-heavy | 0.562 |
-| ambiguous | 0.450 |
-| reagent / material flaw | 0.614 |
-| instrumentation artifact | 0.634 |
-| protocol / human loophole | 0.626 |
-| flawed hypothesis | 0.675 |
+| ambiguous | 0.588 |
+| reagent / material flaw | 0.680 |
+| instrumentation artifact | 0.712 |
+| protocol / human loophole | 0.701 |
+| flawed hypothesis | 0.709 |
 
 Development is easier for the heuristic engine than core. Core cases still use older, more specific gold wording, so chain overlap stays lower even when the leading cause is right. Held-out is now close to development.
 
-Ambiguous cases remain the hardest regime (0.450). The engine is rewarded for one designated cause even when a second mechanism is still live.
+Ambiguous cases remain among the harder regimes (0.588). The engine is rewarded for one designated cause even when a second mechanism is still live.
 
 ### 7.4 Where the primary score is lost
 
-Root-cause identification is the strongest component (0.932). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. Specializing the older failure modes and ignoring punctuation in the scorer raised the all-case mean from 0.530 to 0.638. Chain remains below root cause.
-
-Clinical cases are the strongest domain slice (0.770, n = 8). Molecular biology (0.498) and engineering (0.525) remain the weaker slices because their gold chains use longer, case-specific wording.
+Root-cause identification is the strongest component (0.942). Causal-chain scoring is still a token-overlap comparison against each case's gold chain, so a scientifically reasonable mechanism that uses different wording scores low. Intervention scoring likewise rewards overlap with the gold confirmatory experiment. The 120-case mean is 0.701. The original 99-case slice is still 0.638, so the increase is mostly the new cases rather than a change on the older set. Chain remains below root cause.
 
 ## 8. Limitations
 

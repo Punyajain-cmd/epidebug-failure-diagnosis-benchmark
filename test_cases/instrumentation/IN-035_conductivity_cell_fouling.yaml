@@ -1,0 +1,86 @@
+id: IN-035
+title: False Conductivity Drop from a Fouled Probe Cell
+version: '1.0'
+domain: environmental_science
+subdomain: water_quality
+failure_category: instrumentation_artifact
+difficulty: medium
+information_regime: complete
+split: development
+objective: Log stream conductivity and keep field readings within 5 percent of the
+  laboratory meter.
+protocol:
+- step: 1
+  action: Deploy the conductivity logger
+  details: The probe had been in the stream for 16 days.
+- step: 2
+  action: Record the afternoon reading
+  details: The logger reports 214 uS/cm.
+- step: 3
+  action: Collect a grab sample for the laboratory meter
+  details: The laboratory meter reads 338 uS/cm.
+telemetry:
+  conductivity:
+    description: Field logger versus laboratory meter
+    data_type: table
+    values:
+      source:
+      - logger
+      - lab_meter
+      - logger_after_cleaning
+      uS_cm:
+      - 214
+      - 338
+      - 331
+    observations: &id001
+    - The logger reads 214 uS/cm while the grab-sample laboratory meter reads 338
+      uS/cm.
+    - After the cell is cleaned, the logger reads 331 uS/cm on the same water.
+contextual_clues:
+- A brown biofilm is visible inside the conductivity cell.
+- Stream temperature was 14.2 C on both instruments.
+- The laboratory meter calibration check passed the morning of the comparison.
+ground_truth:
+  root_cause: Biofilm fouled the conductivity cell and insulated the electrodes, so
+    the logger reported 214 uS/cm while the laboratory meter read 338 uS/cm on a grab
+    sample. Cleaning the cell restored the logger to 331 uS/cm.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The conductivity probe stayed in the stream for 16 days
+  - Biofilm coated the cell and reduced the measured conductance
+  - The logger reported 214 uS/cm against a laboratory value of 338 uS/cm
+  - Cleaning the cell restored the field reading to 331 uS/cm
+  intervention: Clean the conductivity cell, remeasure the same grab sample, and compare
+    it with the laboratory meter. Agreement after cleaning confirms probe fouling.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The stream actually diluted
+  - The laboratory meter is wrong
+  - Temperature compensation failed
+  why_alternatives_fail:
+    The stream actually diluted: The grab sample on the laboratory meter stayed at
+      338 uS/cm.
+    The laboratory meter is wrong: Its calibration check passed that morning.
+    Temperature compensation failed: Both instruments recorded the same 14.2 C.
+  difficulty_justification: The logger trend looks smooth, but the cell is fouled.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - conductivity
+  - fouling
+  - biofilm
+  - probe
+  - cell
+  - logger
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- environmental
+- conductivity
+- fouling
+author: Punya Malaiya Jain
+red_herrings:
+- Stream temperature was 14.2 C on both instruments.

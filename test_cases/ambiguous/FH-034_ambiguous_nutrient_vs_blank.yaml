@@ -1,0 +1,93 @@
+id: FH-034
+title: 'Ambiguous Nitrate Spike: Field Pulse versus Unrinsed Filter'
+version: '1.0'
+domain: environmental_science
+subdomain: nutrient_monitoring
+failure_category: flawed_hypothesis
+difficulty: expert
+information_regime: ambiguous
+split: held_out
+objective: Decide whether a river nitrate spike is a real pulse or a sampling artifact.
+protocol:
+- step: 1
+  action: Filter the transect samples
+  details: A new filter lot was used; the rinse step is not documented.
+- step: 2
+  action: Analyze nitrate
+  details: All three stations read high on the same day.
+- step: 3
+  action: Compare with the upstream gauge
+  details: The gauge shows a small rise, smaller than the lab spike.
+telemetry:
+  nitrate:
+    description: Station nitrate and available blanks
+    data_type: table
+    values:
+      sample:
+      - up
+      - mid
+      - down
+      - bottle_blank
+      mg_L:
+      - 4.8
+      - 5.1
+      - 4.9
+      - 0.2
+    observations: &id001
+    - All three stations are near 5 mg/L on the same day.
+    - The bottle blank is clean, but no filter blank was recorded.
+contextual_clues:
+- The upstream gauge rose from 3.1 to 3.6 mg/L, which is real but smaller than the
+  lab values.
+- The new filter lot was stored beside fertilizer samples.
+- A preserved archive bottle from the previous week still reads 3.2 mg/L.
+ground_truth:
+  root_cause: The working conclusion that the river itself jumped to 5 mg/L is not
+    established. The upstream gauge rose only to 3.6 mg/L, no filter blank was recorded,
+    and the new filter lot was stored beside fertilizer samples. A field pulse and
+    an unrinsed-filter artifact both remain live until a filter blank and a refilter
+    of the archive bottle are run.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - A new filter lot was used without a documented rinse or filter blank
+  - All three stations read near 5 mg/L while the upstream gauge reached only 3.6
+    mg/L
+  - The filter lot had been stored beside fertilizer samples
+  - The gauge rise keeps a smaller real pulse possible, so the two causes are not
+    yet separated
+  intervention: Run a blank through the new filter lot and refilter the preserved
+    archive bottle through that lot and through the previous lot. A high filter blank
+    confirms the filter artifact; agreement with the gauge confirms the field pulse.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The river nitrate truly reached 5 mg/L
+  - The bottle blank proves the sampling was clean
+  - The analyzer drifted
+  why_alternatives_fail:
+    The river nitrate truly reached 5 mg/L: The upstream gauge rose only to 3.6 mg/L.
+    The bottle blank proves the sampling was clean: The bottle blank does not test
+      the filter lot.
+    The analyzer drifted: The previous-week archive bottle still reads 3.2 mg/L.
+  difficulty_justification: Two mechanisms remain consistent until a filter blank
+    is measured.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - nitrate
+  - filter
+  - blank
+  - pulse
+  - gauge
+  - ambiguous
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- environmental
+- ambiguous
+- nitrate
+author: Punya Malaiya Jain
+red_herrings:
+- A preserved archive bottle from the previous week still reads 3.2 mg/L.
