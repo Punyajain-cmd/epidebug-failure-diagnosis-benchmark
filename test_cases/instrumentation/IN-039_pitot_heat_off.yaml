@@ -1,0 +1,97 @@
+id: IN-039
+title: Low Airspeed Indication After Pitot Heat Was Left Off
+version: '1.0'
+domain: aerospace
+subdomain: air_data
+failure_category: instrumentation_artifact
+difficulty: hard
+information_regime: complete
+split: held_out
+objective: Hold 110 kt indicated airspeed in visible moisture and keep the airspeed
+  and GPS groundspeed consistent with the wind.
+protocol:
+- step: 1
+  action: Enter visible moisture at 110 kt
+  details: Pitot heat was left off after the preflight check.
+- step: 2
+  action: Monitor airspeed
+  details: Indicated airspeed decays to 78 kt while pitch and power are unchanged.
+- step: 3
+  action: Cross-check GPS groundspeed
+  details: Groundspeed stays near 104 kt with a light headwind.
+telemetry:
+  airspeed:
+    description: Indicated airspeed and GPS groundspeed
+    data_type: table
+    values:
+      minute:
+      - 0
+      - 2
+      - 4
+      - after_pitot_heat
+      ias_kt:
+      - 110
+      - 94
+      - 78
+      - 109
+      gps_kt:
+      - 104
+      - 103
+      - 104
+      - 104
+    observations: &id001
+    - Indicated airspeed decays to 78 kt while GPS groundspeed stays near 104 kt.
+    - Turning pitot heat on restores indicated airspeed to 109 kt.
+contextual_clues:
+- Visible moisture and an outside temperature of 1 C can ice an unheated pitot tube.
+- Pitch, power, and altitude were held constant during the decay.
+- The alternate static source was not selected.
+ground_truth:
+  root_cause: Pitot heat was left off in visible moisture near freezing. Ice blocked
+    the pitot tube, so indicated airspeed decayed to 78 kt while GPS groundspeed and
+    the unchanged pitch and power showed the aircraft had not actually slowed. Pitot
+    heat restored the indication.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - Pitot heat was left off before entering visible moisture near 1 C
+  - Ice blocked the pitot tube
+  - Indicated airspeed decayed to 78 kt while GPS groundspeed stayed near 104 kt
+  - Turning pitot heat on restored indicated airspeed to 109 kt
+  intervention: Turn pitot heat on, hold pitch and power, and compare indicated airspeed
+    with GPS groundspeed. Recovery of the airspeed indication confirms the unheated
+    pitot blockage.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The aircraft actually slowed
+  - The static port iced
+  - GPS groundspeed failed
+  why_alternatives_fail:
+    The aircraft actually slowed: Pitch and power were unchanged and GPS groundspeed
+      stayed near 104 kt.
+    The static port iced: A static blockage would also disturb the altimeter, which
+      remained steady.
+    GPS groundspeed failed: Groundspeed stayed consistent with the wind before and
+      after pitot heat.
+  difficulty_justification: The airspeed decay looks like a real slowdown until the
+    GPS and pitot-heat checks are compared.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - pitot
+  - heat
+  - airspeed
+  - ice
+  - blockage
+  - gps
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- aerospace
+- pitot
+- airspeed
+author: Punya Malaiya Jain
+red_herrings:
+- The alternate static source was not selected.

@@ -1,0 +1,87 @@
+id: RF-034
+title: Noisy Karl Fischer Result from a Wet Syringe
+version: '1.0'
+domain: chemistry
+subdomain: moisture_analysis
+failure_category: reagent_material_flaw
+difficulty: hard
+information_regime: noisy
+split: held_out
+objective: Measure solvent water and accept the lot only below 30 ppm.
+protocol:
+- step: 1
+  action: Rinse the syringe with the solvent
+  details: The syringe was rinsed with wet methanol by mistake.
+- step: 2
+  action: Inject three aliquots
+  details: The three results scatter widely.
+- step: 3
+  action: Report the mean
+  details: The mean is 74 ppm.
+telemetry:
+  karl_fischer:
+    description: Replicate water results
+    data_type: table
+    values:
+      inject:
+      - 1
+      - 2
+      - 3
+      - dry_syringe_repeat
+      ppm:
+      - 118
+      - 46
+      - 58
+      - 21
+    observations: &id001
+    - The three injections scatter from 46 to 118 ppm.
+    - A repeat with a dry syringe reads 21 ppm on the same solvent.
+contextual_clues:
+- The rinse solvent bottle was the wet methanol waste, not the dry sample solvent.
+- The titrator drift check passed before the series.
+- A sealed reference standard read within 2 ppm of its certificate.
+ground_truth:
+  root_cause: The syringe was rinsed with wet methanol, so the first injections carried
+    extra water and the Karl Fischer results scattered from 46 to 118 ppm. A dry-syringe
+    repeat on the same solvent read 21 ppm, so the lot itself was dry.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The syringe was rinsed with wet methanol instead of the dry sample solvent
+  - Residual water in the syringe entered the first injections
+  - Karl Fischer results scattered and the mean exceeded 30 ppm
+  - A dry syringe recovered 21 ppm on the same solvent
+  intervention: Dry the syringe, rinse it with the sample solvent, and repeat three
+    injections. A tight result below 30 ppm confirms the wet-syringe contamination.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The solvent lot is wet
+  - The titrator drifted
+  - The sample absorbed room moisture
+  why_alternatives_fail:
+    The solvent lot is wet: The dry-syringe repeat reads 21 ppm.
+    The titrator drifted: The drift check and the reference standard both passed.
+    The sample absorbed room moisture: The scatter follows the syringe rinse, not
+      the time the bottle was open.
+  difficulty_justification: The noisy replicates hide a sampling artifact rather than
+    a wet lot.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - syringe
+  - karl
+  - fischer
+  - wet
+  - scatter
+  - rinse
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- chemistry
+- karl-fischer
+- noisy
+author: Punya Malaiya Jain
+red_herrings:
+- The titrator drift check passed before the series.

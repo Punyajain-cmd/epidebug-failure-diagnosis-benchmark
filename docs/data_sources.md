@@ -153,3 +153,17 @@ A final synthetic batch closed the remaining expansion targets:
 | Expert cases where the obvious explanation is wrong | FH-027, FH-028, FH-029, FH-030, FH-031, FH-032 |
 
 Each new case remains `expert_validated: false` until domain review.
+
+## 2026-12 domain thickening
+
+A later pass added 21 cases so the thinner domains were no longer represented by only a handful of records:
+
+| Lane | Cases |
+|------|-------|
+| Physics | IN-033, FH-033, PL-027, IN-038 |
+| Engineering | IN-034, PL-028, RF-030 |
+| Chemistry | RF-031, PL-029, RF-034 |
+| Environmental science | IN-035, RF-032, PL-030, FH-034 |
+| Molecular biology, robotics, energy, materials, biotech, aerospace | PL-031, IN-036, FH-035, IN-037, RF-033, PL-032, IN-039 |
+
+These cases are synthetic composites. They are not expert-validated.

@@ -1,0 +1,89 @@
+id: PL-029
+title: Low Ester Yield After the Acid Chloride Was Added Before the Base
+version: '1.0'
+domain: chemistry
+subdomain: esterification
+failure_category: protocol_human_loophole
+difficulty: medium
+information_regime: complete
+split: held_out
+objective: Prepare benzyl acetate and isolate at least 80 percent yield.
+protocol:
+- step: 1
+  action: Dissolve benzyl alcohol in dichloromethane
+  details: The procedure adds triethylamine before acetyl chloride.
+- step: 2
+  action: Add acetyl chloride
+  details: The notebook shows acetyl chloride was added first; triethylamine was added
+    12 minutes later.
+- step: 3
+  action: Quench and isolate
+  details: Yield is 41 percent, with benzyl chloride as a major byproduct.
+telemetry:
+  products:
+    description: Isolated products
+    data_type: table
+    values:
+      component:
+      - benzyl_acetate
+      - benzyl_chloride
+      - recovered_alcohol
+      percent:
+      - 41
+      - 33
+      - 19
+    observations: &id001
+    - Benzyl chloride is 33 percent of the isolated mixture.
+    - A control run with triethylamine added first gives 84 percent benzyl acetate.
+contextual_clues:
+- HCl released before the base was present can convert benzyl alcohol to benzyl chloride.
+- The acetyl chloride bottle was opened the same day and matched the successful control.
+- The ice bath held 0 to 4 C.
+ground_truth:
+  root_cause: Acetyl chloride was added before triethylamine, reversing the required
+    order. The HCl released before base was present converted part of the benzyl alcohol
+    to benzyl chloride, so the ester yield fell to 41 percent. The control with base
+    added first recovered 84 percent.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - Acetyl chloride was added 12 minutes before triethylamine
+  - HCl accumulated before the base could neutralize it
+  - Benzyl alcohol was partly converted to benzyl chloride
+  - Ester yield fell to 41 percent while the correct addition order gave 84 percent
+  intervention: Repeat the reaction with triethylamine added before acetyl chloride,
+    keeping solvent, temperature, and reagent lots fixed. Recovery of the ester yield
+    confirms the addition-order error.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The acetyl chloride hydrolyzed
+  - The reaction was too warm
+  - The alcohol was wet
+  why_alternatives_fail:
+    The acetyl chloride hydrolyzed: The same bottle gave 84 percent in the control
+      run.
+    The reaction was too warm: The ice bath held 0 to 4 C.
+    The alcohol was wet: Karl Fischer water in the alcohol was 40 ppm, inside the
+      usual range.
+  difficulty_justification: Both reagents were added, but the order changed the product
+    distribution.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - addition
+  - order
+  - triethylamine
+  - acetyl
+  - chloride
+  - ester
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- chemistry
+- addition-order
+- ester
+author: Punya Malaiya Jain
+red_herrings:
+- The ice bath held 0 to 4 C.

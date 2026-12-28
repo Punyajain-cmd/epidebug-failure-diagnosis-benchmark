@@ -1,0 +1,87 @@
+id: PL-028
+title: False Undersize from Measuring a Warm Gauge Block
+version: '1.0'
+domain: engineering
+subdomain: dimensional_metrology
+failure_category: protocol_human_loophole
+difficulty: medium
+information_regime: complete
+split: held_out
+objective: Certify a 50 mm gauge block on a comparator and stay within 0.4 um of the
+  certificate.
+protocol:
+- step: 1
+  action: Bring the block from the 28 C shop into the 20 C lab
+  details: The procedure requires a 40 minute soak.
+- step: 2
+  action: Measure immediately
+  details: The soak was skipped because the comparator was free.
+- step: 3
+  action: Record the deviation
+  details: The block reads +1.7 um versus the certificate.
+telemetry:
+  comparator:
+    description: Deviation from the 50 mm certificate
+    data_type: table
+    values:
+      minutes_after_entry:
+      - 0
+      - 15
+      - 40
+      deviation_um:
+      - 1.7
+      - 0.8
+      - 0.2
+    observations: &id001
+    - The warm block reads +1.7 um immediately after entering the 20 C lab.
+    - After the 40 minute soak the same block reads +0.2 um.
+contextual_clues:
+- Steel expands by about 11.5 um per meter per kelvin, so 50 mm over 8 K is about
+  4.6 um if unconstrained; the comparator fixture reduced the observed shift.
+- The comparator zero was checked with the laboratory reference block.
+- The certificate temperature is 20 C.
+ground_truth:
+  root_cause: The gauge block was measured before the required thermal soak. It entered
+    from a 28 C shop into the 20 C lab and still read long by 1.7 um. After 40 minutes
+    at 20 C the same block returned to +0.2 um.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The block came from a 28 C shop into the 20 C metrology lab
+  - The 40 minute thermal soak was skipped
+  - Thermal expansion made the warm block read +1.7 um
+  - After soaking at 20 C the deviation fell to +0.2 um
+  intervention: Soak the same block at 20 C for 40 minutes and remeasure it on the
+    same comparator. A return to the certificate confirms the skipped thermal soak.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The comparator is out of calibration
+  - The gauge block is worn
+  - The certificate is wrong
+  why_alternatives_fail:
+    The comparator is out of calibration: The laboratory reference block still reads
+      correctly.
+    The gauge block is worn: The deviation disappears after the block reaches 20 C.
+    The certificate is wrong: The soaked measurement matches the certificate.
+  difficulty_justification: The measurement is repeatable while the block is warm,
+    which hides the skipped soak.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - soak
+  - thermal
+  - gauge
+  - block
+  - temperature
+  - comparator
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- engineering
+- metrology
+- thermal
+author: Punya Malaiya Jain
+red_herrings:
+- The comparator zero was checked with the laboratory reference block.

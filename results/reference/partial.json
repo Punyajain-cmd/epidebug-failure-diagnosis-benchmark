@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "model": "partial",
   "mode": "text",
-  "timestamp": "2026-12-26T21:44:08.362801+00:00",
-  "total_cases": 99,
+  "timestamp": "2026-12-28T08:20:23.815845+00:00",
+  "total_cases": 120,
   "reference_model": true,
   "results": [
     {
@@ -12,7 +12,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.334956+00:00",
+      "timestamp": "2026-12-28T08:20:23.783536+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-014",
@@ -83,7 +83,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.335326+00:00",
+      "timestamp": "2026-12-28T08:20:23.783906+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-017",
@@ -150,11 +150,81 @@
       }
     },
     {
+      "test_case_id": "FH-034",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.784121+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "FH-034",
+        "mode": "text",
+        "root_cause": "All three stations are near 5 mg/L on the same day.",
+        "causal_chain": [
+          "A new filter lot was used without a documented rinse or filter blank",
+          "All three stations read near 5 mg/L while the upstream gauge reached only 3.6 mg/L"
+        ],
+        "intervention": "Run a blank through the new filter lot and refilter the preserved archive bottle through that lot and through the previous lot.",
+        "raw_response": "### Root Cause\nAll three stations are near 5 mg/L on the same day.\n\n### Causal Chain\n1. A new filter lot was used without a documented rinse or filter blank\n2. All three stations read near 5 mg/L while the upstream gauge reached only 3.6 mg/L\n\n### Intervention\nRun a blank through the new filter lot and refilter the preserved archive bottle through that lot and through the previous lot.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-034",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.85,
+          "weight": 0.4,
+          "weighted_score": 0.34,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.89,
+          "weight": 0.3,
+          "weighted_score": 0.267,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.607,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.2,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-019",
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.335669+00:00",
+      "timestamp": "2026-12-28T08:20:23.784465+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-019",
@@ -225,7 +295,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.336148+00:00",
+      "timestamp": "2026-12-28T08:20:23.785193+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-003",
@@ -296,7 +366,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.336948+00:00",
+      "timestamp": "2026-12-28T08:20:23.785991+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-005",
@@ -367,7 +437,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.337352+00:00",
+      "timestamp": "2026-12-28T08:20:23.786404+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-009",
@@ -438,7 +508,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.337629+00:00",
+      "timestamp": "2026-12-28T08:20:23.786702+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-010",
@@ -509,7 +579,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.337877+00:00",
+      "timestamp": "2026-12-28T08:20:23.786956+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-011",
@@ -580,7 +650,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.338146+00:00",
+      "timestamp": "2026-12-28T08:20:23.787226+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-012",
@@ -651,7 +721,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.338440+00:00",
+      "timestamp": "2026-12-28T08:20:23.787520+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-013",
@@ -722,7 +792,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.338731+00:00",
+      "timestamp": "2026-12-28T08:20:23.787804+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-015",
@@ -793,7 +863,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.338989+00:00",
+      "timestamp": "2026-12-28T08:20:23.788069+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-019",
@@ -864,7 +934,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.339250+00:00",
+      "timestamp": "2026-12-28T08:20:23.788331+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-020",
@@ -935,7 +1005,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.339544+00:00",
+      "timestamp": "2026-12-28T08:20:23.788620+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-021",
@@ -1006,7 +1076,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.339775+00:00",
+      "timestamp": "2026-12-28T08:20:23.788845+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-022",
@@ -1076,7 +1146,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.339949+00:00",
+      "timestamp": "2026-12-28T08:20:23.789012+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-023",
@@ -1146,7 +1216,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.340141+00:00",
+      "timestamp": "2026-12-28T08:20:23.789202+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-024",
@@ -1216,7 +1286,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.340316+00:00",
+      "timestamp": "2026-12-28T08:20:23.789388+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-025",
@@ -1286,7 +1356,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.340481+00:00",
+      "timestamp": "2026-12-28T08:20:23.789560+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-026",
@@ -1356,7 +1426,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.340648+00:00",
+      "timestamp": "2026-12-28T08:20:23.789728+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-027",
@@ -1426,7 +1496,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.340827+00:00",
+      "timestamp": "2026-12-28T08:20:23.789908+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-028",
@@ -1496,7 +1566,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.340992+00:00",
+      "timestamp": "2026-12-28T08:20:23.790078+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-029",
@@ -1566,7 +1636,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.341148+00:00",
+      "timestamp": "2026-12-28T08:20:23.790237+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-030",
@@ -1636,7 +1706,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.341310+00:00",
+      "timestamp": "2026-12-28T08:20:23.790402+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-031",
@@ -1706,7 +1776,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.341482+00:00",
+      "timestamp": "2026-12-28T08:20:23.790571+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-032",
@@ -1772,11 +1842,151 @@
       }
     },
     {
+      "test_case_id": "FH-033",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.790763+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "FH-033",
+        "mode": "text",
+        "root_cause": "The weaker inner spot at 18.6 degrees is the first-order angle for 532 nm.",
+        "causal_chain": [
+          "The grating produced first-order and second-order spots",
+          "The second-order spot was brighter and was treated as first order"
+        ],
+        "intervention": "Recompute the wavelength from the inner first-order spot with m = 1, and check the outer spot with m = 2.",
+        "raw_response": "### Root Cause\nThe weaker inner spot at 18.6 degrees is the first-order angle for 532 nm.\n\n### Causal Chain\n1. The grating produced first-order and second-order spots\n2. The second-order spot was brighter and was treated as first order\n\n### Intervention\nRecompute the wavelength from the inner first-order spot with m = 1, and check the outer spot with m = 2.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-033",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.87,
+          "weight": 0.4,
+          "weighted_score": 0.348,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.99,
+          "weight": 0.3,
+          "weighted_score": 0.297,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.795,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.241,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-035",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.790950+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "FH-035",
+        "mode": "text",
+        "root_cause": "Odometry stops at 5.00 m while the tape measure reads 5.19 m.",
+        "causal_chain": [
+          "New tires increased wheel diameter from 148 mm to 154 mm",
+          "The controller kept the old diameter in the odometry model"
+        ],
+        "intervention": "Measure the new wheel diameter, write it into the odometry model, and repeat the 5.00 m move.",
+        "raw_response": "### Root Cause\nOdometry stops at 5.00 m while the tape measure reads 5.19 m.\n\n### Causal Chain\n1. New tires increased wheel diameter from 148 mm to 154 mm\n2. The controller kept the old diameter in the odometry model\n\n### Intervention\nMeasure the new wheel diameter, write it into the odometry model, and repeat the 5.00 m move.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-035",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.83,
+          "weight": 0.4,
+          "weighted_score": 0.332,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.707,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.255,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "FH-016",
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.341817+00:00",
+      "timestamp": "2026-12-28T08:20:23.791263+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-016",
@@ -1847,7 +2057,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.342109+00:00",
+      "timestamp": "2026-12-28T08:20:23.791575+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "FH-018",
@@ -1918,7 +2128,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.342521+00:00",
+      "timestamp": "2026-12-28T08:20:23.791990+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-015",
@@ -1989,7 +2199,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.342736+00:00",
+      "timestamp": "2026-12-28T08:20:23.792206+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-016",
@@ -2059,7 +2269,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.343041+00:00",
+      "timestamp": "2026-12-28T08:20:23.792511+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-017",
@@ -2130,7 +2340,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.343341+00:00",
+      "timestamp": "2026-12-28T08:20:23.792822+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-018",
@@ -2201,7 +2411,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.343620+00:00",
+      "timestamp": "2026-12-28T08:20:23.793117+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-020",
@@ -2272,7 +2482,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.343910+00:00",
+      "timestamp": "2026-12-28T08:20:23.793414+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-023",
@@ -2339,11 +2549,81 @@
       }
     },
     {
+      "test_case_id": "IN-038",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.793606+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "IN-038",
+        "mode": "text",
+        "root_cause": "Raw transmittance is 0.726 versus the 0.712 reference.",
+        "causal_chain": [
+          "The raw blank and filter counts were used without the dark frame",
+          "The notebook says a shutter-closed dark frame exists but was not attached"
+        ],
+        "intervention": "Recover the shutter-closed dark frame, subtract it from blank and filter counts, and recompute transmittance.",
+        "raw_response": "### Root Cause\nRaw transmittance is 0.726 versus the 0.712 reference.\n\n### Causal Chain\n1. The raw blank and filter counts were used without the dark frame\n2. The notebook says a shutter-closed dark frame exists but was not attached\n\n### Intervention\nRecover the shutter-closed dark frame, subtract it from blank and filter counts, and recompute transmittance.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-038",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.91,
+          "weight": 0.4,
+          "weighted_score": 0.364,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.9,
+          "weight": 0.3,
+          "weighted_score": 0.27,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.784,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.25,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 0.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-010",
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.344353+00:00",
+      "timestamp": "2026-12-28T08:20:23.794053+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-010",
@@ -2415,7 +2695,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.344624+00:00",
+      "timestamp": "2026-12-28T08:20:23.794334+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-014",
@@ -2486,7 +2766,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.344906+00:00",
+      "timestamp": "2026-12-28T08:20:23.794623+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-016",
@@ -2557,7 +2837,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.345400+00:00",
+      "timestamp": "2026-12-28T08:20:23.795116+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-015",
@@ -2629,7 +2909,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.345760+00:00",
+      "timestamp": "2026-12-28T08:20:23.795506+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-016",
@@ -2700,7 +2980,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.346046+00:00",
+      "timestamp": "2026-12-28T08:20:23.795801+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-017",
@@ -2771,7 +3051,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.346464+00:00",
+      "timestamp": "2026-12-28T08:20:23.796198+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-001",
@@ -2842,7 +3122,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.347218+00:00",
+      "timestamp": "2026-12-28T08:20:23.797013+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-005",
@@ -2913,7 +3193,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.348027+00:00",
+      "timestamp": "2026-12-28T08:20:23.797836+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-007",
@@ -2984,7 +3264,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.348413+00:00",
+      "timestamp": "2026-12-28T08:20:23.798221+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-009",
@@ -3055,7 +3335,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.348687+00:00",
+      "timestamp": "2026-12-28T08:20:23.798497+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-011",
@@ -3126,7 +3406,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.348943+00:00",
+      "timestamp": "2026-12-28T08:20:23.798793+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-012",
@@ -3197,7 +3477,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.349186+00:00",
+      "timestamp": "2026-12-28T08:20:23.799048+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-013",
@@ -3268,7 +3548,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.349385+00:00",
+      "timestamp": "2026-12-28T08:20:23.799266+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-014",
@@ -3338,7 +3618,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.349672+00:00",
+      "timestamp": "2026-12-28T08:20:23.799549+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-019",
@@ -3409,7 +3689,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.349948+00:00",
+      "timestamp": "2026-12-28T08:20:23.799818+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-021",
@@ -3480,7 +3760,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.350238+00:00",
+      "timestamp": "2026-12-28T08:20:23.800105+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-022",
@@ -3551,7 +3831,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.350504+00:00",
+      "timestamp": "2026-12-28T08:20:23.800369+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-024",
@@ -3622,7 +3902,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.350706+00:00",
+      "timestamp": "2026-12-28T08:20:23.800572+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-025",
@@ -3692,7 +3972,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.350917+00:00",
+      "timestamp": "2026-12-28T08:20:23.800790+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-026",
@@ -3762,7 +4042,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.351105+00:00",
+      "timestamp": "2026-12-28T08:20:23.800974+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-027",
@@ -3832,7 +4112,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.351286+00:00",
+      "timestamp": "2026-12-28T08:20:23.801158+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-028",
@@ -3902,7 +4182,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.351462+00:00",
+      "timestamp": "2026-12-28T08:20:23.801338+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-029",
@@ -3972,7 +4252,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.351622+00:00",
+      "timestamp": "2026-12-28T08:20:23.801529+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-030",
@@ -4042,7 +4322,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.351777+00:00",
+      "timestamp": "2026-12-28T08:20:23.801686+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-031",
@@ -4112,7 +4392,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.351922+00:00",
+      "timestamp": "2026-12-28T08:20:23.801840+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "IN-032",
@@ -4178,11 +4458,431 @@
       }
     },
     {
+      "test_case_id": "IN-033",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.802027+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "IN-033",
+        "mode": "text",
+        "root_cause": "Today's holmium peak is 2.4 nm above the certified 361.0 nm line.",
+        "causal_chain": [
+          "The monochromator housing was bumped during lamp service",
+          "The wavelength scale shifted by about 2.4 nm"
+        ],
+        "intervention": "Scan the holmium oxide filter, recalibrate the monochromator wavelength scale, and rescan the dye.",
+        "raw_response": "### Root Cause\nToday's holmium peak is 2.4 nm above the certified 361.0 nm line.\n\n### Causal Chain\n1. The monochromator housing was bumped during lamp service\n2. The wavelength scale shifted by about 2.4 nm\n\n### Intervention\nScan the holmium oxide filter, recalibrate the monochromator wavelength scale, and rescan the dye.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-033",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.5,
+          "weight": 0.4,
+          "weighted_score": 0.2,
+          "rationale": "Causal chain captures some key steps but has significant gaps."
+        },
+        "intervention_score": {
+          "score": 0.87,
+          "weight": 0.3,
+          "weighted_score": 0.261,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.611,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.233,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-034",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.802208+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "IN-034",
+        "mode": "text",
+        "root_cause": "At 2.5 V excitation the displayed strain is about half the prediction.",
+        "causal_chain": [
+          "The bridge excitation was left at 2.5 V from a previous test",
+          "The readout still assumed the 5.0 V excitation in the procedure"
+        ],
+        "intervention": "Set the bridge excitation to 5.0 V, confirm it at the gauge terminals, and repeat the 200 N load.",
+        "raw_response": "### Root Cause\nAt 2.5 V excitation the displayed strain is about half the prediction.\n\n### Causal Chain\n1. The bridge excitation was left at 2.5 V from a previous test\n2. The readout still assumed the 5.0 V excitation in the procedure\n\n### Intervention\nSet the bridge excitation to 5.0 V, confirm it at the gauge terminals, and repeat the 200 N load.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-034",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.94,
+          "weight": 0.4,
+          "weighted_score": 0.376,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.826,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.226,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-035",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.802378+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "IN-035",
+        "mode": "text",
+        "root_cause": "The logger reads 214 uS/cm while the grab-sample laboratory meter reads 338 uS/cm.",
+        "causal_chain": [
+          "The conductivity probe stayed in the stream for 16 days",
+          "Biofilm coated the cell and reduced the measured conductance"
+        ],
+        "intervention": "Clean the conductivity cell, remeasure the same grab sample, and compare it with the laboratory meter.",
+        "raw_response": "### Root Cause\nThe logger reads 214 uS/cm while the grab-sample laboratory meter reads 338 uS/cm.\n\n### Causal Chain\n1. The conductivity probe stayed in the stream for 16 days\n2. Biofilm coated the cell and reduced the measured conductance\n\n### Intervention\nClean the conductivity cell, remeasure the same grab sample, and compare it with the laboratory meter.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-035",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.8,
+          "weight": 0.4,
+          "weighted_score": 0.32,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.695,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.265,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-036",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.802556+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "IN-036",
+        "mode": "text",
+        "root_cause": "The left encoder counts negative while the left wheel is visibly turning forward.",
+        "causal_chain": [
+          "The left encoder cable was replaced with A and B swapped",
+          "Forward left-wheel motion produced negative encoder counts"
+        ],
+        "intervention": "Restore the left encoder A/B channel order, jog the wheel forward, and repeat the 2.0 m move.",
+        "raw_response": "### Root Cause\nThe left encoder counts negative while the left wheel is visibly turning forward.\n\n### Causal Chain\n1. The left encoder cable was replaced with A and B swapped\n2. Forward left-wheel motion produced negative encoder counts\n\n### Intervention\nRestore the left encoder A/B channel order, jog the wheel forward, and repeat the 2.0 m move.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-036",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.8,
+          "weight": 0.4,
+          "weighted_score": 0.32,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.77,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.221,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-037",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.802740+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "IN-037",
+        "mode": "text",
+        "root_cause": "The soiled pyranometer reads 742 W/m2 while a clean reference sensor reads 915 W/m2.",
+        "causal_chain": [
+          "The pyranometer dome accumulated dust over six weeks",
+          "Measured irradiance fell to 742 W/m2 while the reference sensor stayed near 915 W/m2"
+        ],
+        "intervention": "Clean the pyranometer dome, compare it with the reference sensor, and recompute the performance ratio.",
+        "raw_response": "### Root Cause\nThe soiled pyranometer reads 742 W/m2 while a clean reference sensor reads 915 W/m2.\n\n### Causal Chain\n1. The pyranometer dome accumulated dust over six weeks\n2. Measured irradiance fell to 742 W/m2 while the reference sensor stayed near 915 W/m2\n\n### Intervention\nClean the pyranometer dome, compare it with the reference sensor, and recompute the performance ratio.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-037",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.83,
+          "weight": 0.4,
+          "weighted_score": 0.332,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.95,
+          "weight": 0.3,
+          "weighted_score": 0.285,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.767,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.263,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-039",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.802911+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "IN-039",
+        "mode": "text",
+        "root_cause": "Indicated airspeed decays to 78 kt while GPS groundspeed stays near 104 kt.",
+        "causal_chain": [
+          "Pitot heat was left off before entering visible moisture near 1 C",
+          "Ice blocked the pitot tube"
+        ],
+        "intervention": "Turn pitot heat on, hold pitch and power, and compare indicated airspeed with GPS groundspeed.",
+        "raw_response": "### Root Cause\nIndicated airspeed decays to 78 kt while GPS groundspeed stays near 104 kt.\n\n### Causal Chain\n1. Pitot heat was left off before entering visible moisture near 1 C\n2. Ice blocked the pitot tube\n\n### Intervention\nTurn pitot heat on, hold pitch and power, and compare indicated airspeed with GPS groundspeed.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-039",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.84,
+          "weight": 0.4,
+          "weighted_score": 0.336,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.786,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.317,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-001",
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.352363+00:00",
+      "timestamp": "2026-12-28T08:20:23.803362+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-001",
@@ -4254,7 +4954,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.353134+00:00",
+      "timestamp": "2026-12-28T08:20:23.804141+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-004",
@@ -4325,7 +5025,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.353382+00:00",
+      "timestamp": "2026-12-28T08:20:23.804385+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-006",
@@ -4396,7 +5096,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.353629+00:00",
+      "timestamp": "2026-12-28T08:20:23.804630+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-007",
@@ -4467,7 +5167,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.353866+00:00",
+      "timestamp": "2026-12-28T08:20:23.804869+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-008",
@@ -4538,7 +5238,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.354088+00:00",
+      "timestamp": "2026-12-28T08:20:23.805095+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-009",
@@ -4609,7 +5309,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.354377+00:00",
+      "timestamp": "2026-12-28T08:20:23.805366+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-011",
@@ -4680,7 +5380,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.354664+00:00",
+      "timestamp": "2026-12-28T08:20:23.805644+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-012",
@@ -4751,7 +5451,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.354915+00:00",
+      "timestamp": "2026-12-28T08:20:23.805903+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-013",
@@ -4822,7 +5522,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.355177+00:00",
+      "timestamp": "2026-12-28T08:20:23.806166+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-015",
@@ -4893,7 +5593,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.355474+00:00",
+      "timestamp": "2026-12-28T08:20:23.806425+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-017",
@@ -4964,7 +5664,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.355681+00:00",
+      "timestamp": "2026-12-28T08:20:23.806633+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-018",
@@ -5034,7 +5734,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.355901+00:00",
+      "timestamp": "2026-12-28T08:20:23.806878+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-019",
@@ -5104,7 +5804,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.356101+00:00",
+      "timestamp": "2026-12-28T08:20:23.807084+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-020",
@@ -5174,7 +5874,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.356273+00:00",
+      "timestamp": "2026-12-28T08:20:23.807275+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-021",
@@ -5244,7 +5944,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.356449+00:00",
+      "timestamp": "2026-12-28T08:20:23.807456+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-022",
@@ -5314,7 +6014,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.356617+00:00",
+      "timestamp": "2026-12-28T08:20:23.807623+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-023",
@@ -5384,7 +6084,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.356789+00:00",
+      "timestamp": "2026-12-28T08:20:23.807790+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-024",
@@ -5454,7 +6154,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.356941+00:00",
+      "timestamp": "2026-12-28T08:20:23.807946+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-025",
@@ -5524,7 +6224,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.357094+00:00",
+      "timestamp": "2026-12-28T08:20:23.808107+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "PL-026",
@@ -5590,11 +6290,431 @@
       }
     },
     {
+      "test_case_id": "PL-027",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.808287+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "PL-027",
+        "mode": "text",
+        "root_cause": "Raw transmittance is 0.726, above the 0.712 reference.",
+        "causal_chain": [
+          "The shutter-closed dark current was 900 counts and was left in the raw record",
+          "Blank and filter counts both included that dark offset"
+        ],
+        "intervention": "Subtract the shutter-closed dark current from the blank and the filter, then recompute transmittance.",
+        "raw_response": "### Root Cause\nRaw transmittance is 0.726, above the 0.712 reference.\n\n### Causal Chain\n1. The shutter-closed dark current was 900 counts and was left in the raw record\n2. Blank and filter counts both included that dark offset\n\n### Intervention\nSubtract the shutter-closed dark current from the blank and the filter, then recompute transmittance.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-027",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.92,
+          "weight": 0.4,
+          "weighted_score": 0.368,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.85,
+          "weight": 0.3,
+          "weighted_score": 0.255,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.698,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.188,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-028",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.808463+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "PL-028",
+        "mode": "text",
+        "root_cause": "The warm block reads +1.7 um immediately after entering the 20 C lab.",
+        "causal_chain": [
+          "The block came from a 28 C shop into the 20 C metrology lab",
+          "The 40 minute thermal soak was skipped"
+        ],
+        "intervention": "Soak the same block at 20 C for 40 minutes and remeasure it on the same comparator.",
+        "raw_response": "### Root Cause\nThe warm block reads +1.7 um immediately after entering the 20 C lab.\n\n### Causal Chain\n1. The block came from a 28 C shop into the 20 C metrology lab\n2. The 40 minute thermal soak was skipped\n\n### Intervention\nSoak the same block at 20 C for 40 minutes and remeasure it on the same comparator.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-028",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.87,
+          "weight": 0.4,
+          "weighted_score": 0.348,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.723,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.27,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-029",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.808663+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "PL-029",
+        "mode": "text",
+        "root_cause": "Benzyl chloride is 33 percent of the isolated mixture.",
+        "causal_chain": [
+          "Acetyl chloride was added 12 minutes before triethylamine",
+          "HCl accumulated before the base could neutralize it"
+        ],
+        "intervention": "Repeat the reaction with triethylamine added before acetyl chloride, keeping solvent, temperature, and reagent lots fixed.",
+        "raw_response": "### Root Cause\nBenzyl chloride is 33 percent of the isolated mixture.\n\n### Causal Chain\n1. Acetyl chloride was added 12 minutes before triethylamine\n2. HCl accumulated before the base could neutralize it\n\n### Intervention\nRepeat the reaction with triethylamine added before acetyl chloride, keeping solvent, temperature, and reagent lots fixed.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-029",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.84,
+          "weight": 0.4,
+          "weighted_score": 0.336,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.97,
+          "weight": 0.3,
+          "weighted_score": 0.291,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.702,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.167,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-030",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.808851+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "PL-030",
+        "mode": "text",
+        "root_cause": "The unacidified bottle is at pH 7.6 and reads 1.4 mg/L ammonia.",
+        "causal_chain": [
+          "The grab sample was bottled without sulfuric acid",
+          "The unacidified sample remained at pH 7.6"
+        ],
+        "intervention": "Collect a new split, acidify one bottle immediately to pH below 2, hold both bottles for 30 hours, and reanalyze.",
+        "raw_response": "### Root Cause\nThe unacidified bottle is at pH 7.6 and reads 1.4 mg/L ammonia.\n\n### Causal Chain\n1. The grab sample was bottled without sulfuric acid\n2. The unacidified sample remained at pH 7.6\n\n### Intervention\nCollect a new split, acidify one bottle immediately to pH below 2, hold both bottles for 30 hours, and reanalyze.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-030",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.75,
+          "weight": 0.3,
+          "weighted_score": 0.225,
+          "rationale": "Root cause partially identified \u2014 correct category but imprecise."
+        },
+        "causal_chain_score": {
+          "score": 0.83,
+          "weight": 0.4,
+          "weighted_score": 0.332,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.99,
+          "weight": 0.3,
+          "weighted_score": 0.297,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.854,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.226,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-031",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.809034+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "PL-031",
+        "mode": "text",
+        "root_cause": "The failed run annealed at 48 C and produced primer dimer with no 620 bp band.",
+        "causal_chain": [
+          "The cycler annealing step was left at 48 C instead of 61 C",
+          "Primers annealed nonspecifically at the low temperature"
+        ],
+        "intervention": "Repeat the same PCR mix with annealing at 61 C and run both products on one gel.",
+        "raw_response": "### Root Cause\nThe failed run annealed at 48 C and produced primer dimer with no 620 bp band.\n\n### Causal Chain\n1. The cycler annealing step was left at 48 C instead of 61 C\n2. Primers annealed nonspecifically at the low temperature\n\n### Intervention\nRepeat the same PCR mix with annealing at 61 C and run both products on one gel.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-031",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.86,
+          "weight": 0.4,
+          "weighted_score": 0.344,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.794,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.295,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-032",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.809195+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "PL-032",
+        "mode": "text",
+        "root_cause": "With the brake on, the pellet smeared and recovery was 46 percent.",
+        "causal_chain": [
+          "The centrifuge brake was left on for the harvest spin",
+          "The rapid stop resuspended the soft cell pellet"
+        ],
+        "intervention": "Repeat the harvest with the brake off, keeping speed, time, and culture density fixed.",
+        "raw_response": "### Root Cause\nWith the brake on, the pellet smeared and recovery was 46 percent.\n\n### Causal Chain\n1. The centrifuge brake was left on for the harvest spin\n2. The rapid stop resuspended the soft cell pellet\n\n### Intervention\nRepeat the harvest with the brake off, keeping speed, time, and culture density fixed.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-032",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.75,
+          "weight": 0.3,
+          "weighted_score": 0.225,
+          "rationale": "Root cause partially identified \u2014 correct category but imprecise."
+        },
+        "causal_chain_score": {
+          "score": 0.87,
+          "weight": 0.4,
+          "weighted_score": 0.348,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.95,
+          "weight": 0.3,
+          "weighted_score": 0.285,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.858,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.196,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-001",
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.357587+00:00",
+      "timestamp": "2026-12-28T08:20:23.809691+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-001",
@@ -5666,7 +6786,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.357954+00:00",
+      "timestamp": "2026-12-28T08:20:23.810079+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-002",
@@ -5737,7 +6857,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.358624+00:00",
+      "timestamp": "2026-12-28T08:20:23.810749+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-004",
@@ -5808,7 +6928,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.358983+00:00",
+      "timestamp": "2026-12-28T08:20:23.811110+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-009",
@@ -5879,7 +6999,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.359309+00:00",
+      "timestamp": "2026-12-28T08:20:23.811446+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-010",
@@ -5950,7 +7070,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.359587+00:00",
+      "timestamp": "2026-12-28T08:20:23.811733+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-011",
@@ -6021,7 +7141,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.359863+00:00",
+      "timestamp": "2026-12-28T08:20:23.811999+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-012",
@@ -6092,7 +7212,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.360090+00:00",
+      "timestamp": "2026-12-28T08:20:23.812231+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-013",
@@ -6163,7 +7283,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.360284+00:00",
+      "timestamp": "2026-12-28T08:20:23.812426+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-014",
@@ -6233,7 +7353,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.360600+00:00",
+      "timestamp": "2026-12-28T08:20:23.812740+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-018",
@@ -6304,7 +7424,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.360892+00:00",
+      "timestamp": "2026-12-28T08:20:23.813058+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-020",
@@ -6375,7 +7495,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.361159+00:00",
+      "timestamp": "2026-12-28T08:20:23.813334+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-021",
@@ -6446,7 +7566,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.361436+00:00",
+      "timestamp": "2026-12-28T08:20:23.813621+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-022",
@@ -6517,7 +7637,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.361681+00:00",
+      "timestamp": "2026-12-28T08:20:23.813869+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-023",
@@ -6588,7 +7708,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.361931+00:00",
+      "timestamp": "2026-12-28T08:20:23.814114+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-024",
@@ -6659,7 +7779,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.362125+00:00",
+      "timestamp": "2026-12-28T08:20:23.814309+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-025",
@@ -6729,7 +7849,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.362307+00:00",
+      "timestamp": "2026-12-28T08:20:23.814474+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-026",
@@ -6799,7 +7919,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.362474+00:00",
+      "timestamp": "2026-12-28T08:20:23.814635+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-027",
@@ -6869,7 +7989,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.362638+00:00",
+      "timestamp": "2026-12-28T08:20:23.814799+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-028",
@@ -6939,7 +8059,7 @@
       "model": "partial",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.362791+00:00",
+      "timestamp": "2026-12-28T08:20:23.814947+00:00",
       "response": {
         "model_name": "partial",
         "test_case_id": "RF-029",
@@ -6992,6 +8112,356 @@
         },
         "epistemic": {
           "evidence_grounding": 0.045,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-030",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.815128+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "RF-030",
+        "mode": "text",
+        "root_cause": "The supply stays at 24.1 V while the actuator terminals fall to 20.4 V.",
+        "causal_chain": [
+          "The rebuild substituted 18 AWG for the specified 12 AWG return conductor",
+          "The 6 A actuator current produced an excessive voltage drop in the undersized return"
+        ],
+        "intervention": "Replace the return conductor with the specified 12 AWG, repeat the 6 A move, and measure terminal voltage.",
+        "raw_response": "### Root Cause\nThe supply stays at 24.1 V while the actuator terminals fall to 20.4 V.\n\n### Causal Chain\n1. The rebuild substituted 18 AWG for the specified 12 AWG return conductor\n2. The 6 A actuator current produced an excessive voltage drop in the undersized return\n\n### Intervention\nReplace the return conductor with the specified 12 AWG, repeat the 6 A move, and measure terminal voltage.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-030",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.0,
+          "weight": 0.3,
+          "weighted_score": 0.0,
+          "rationale": "Root cause not identified or completely incorrect."
+        },
+        "causal_chain_score": {
+          "score": 0.82,
+          "weight": 0.4,
+          "weighted_score": 0.328,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.97,
+          "weight": 0.3,
+          "weighted_score": 0.291,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.619,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.26,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-031",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.815312+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "RF-031",
+        "mode": "text",
+        "root_cause": "Solvent from the reused sieve jar contains 186 ppm water.",
+        "causal_chain": [
+          "The 3 A molecular sieves had been reused for five months",
+          "The sieves no longer removed water from the dichloromethane"
+        ],
+        "intervention": "Dry a retained portion of the same solvent over freshly activated sieves, confirm water below 30 ppm by Karl Fischer, and repeat the coupling.",
+        "raw_response": "### Root Cause\nSolvent from the reused sieve jar contains 186 ppm water.\n\n### Causal Chain\n1. The 3 A molecular sieves had been reused for five months\n2. The sieves no longer removed water from the dichloromethane\n\n### Intervention\nDry a retained portion of the same solvent over freshly activated sieves, confirm water below 30 ppm by Karl Fischer, and repeat the coupling.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-031",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.8,
+          "weight": 0.4,
+          "weighted_score": 0.32,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.77,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.194,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-032",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.815498+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "RF-032",
+        "mode": "text",
+        "root_cause": "The unpreserved bottle is still near neutral pH and reads 4.1 ug/L copper.",
+        "causal_chain": [
+          "The filtrate was bottled without the required nitric acid preservative",
+          "The unpreserved sample stayed near pH 6.8"
+        ],
+        "intervention": "Collect a fresh pair, preserve one bottle immediately with nitric acid, hold both for the same 6 days, and reanalyze.",
+        "raw_response": "### Root Cause\nThe unpreserved bottle is still near neutral pH and reads 4.1 ug/L copper.\n\n### Causal Chain\n1. The filtrate was bottled without the required nitric acid preservative\n2. The unpreserved sample stayed near pH 6.8\n\n### Intervention\nCollect a fresh pair, preserve one bottle immediately with nitric acid, hold both for the same 6 days, and reanalyze.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-032",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.85,
+          "weight": 0.4,
+          "weighted_score": 0.34,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.79,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.259,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-033",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.815672+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "RF-033",
+        "mode": "text",
+        "root_cause": "Coupons quenched after the roof leak show soft spots at 36 to 41 HRC.",
+        "causal_chain": [
+          "A roof leak let water enter the quench tank",
+          "Quench oil water rose to 0.42 percent"
+        ],
+        "intervention": "Dry or replace the quench oil, confirm water below 0.10 percent, and quench retained coupons from the same heat.",
+        "raw_response": "### Root Cause\nCoupons quenched after the roof leak show soft spots at 36 to 41 HRC.\n\n### Causal Chain\n1. A roof leak let water enter the quench tank\n2. Quench oil water rose to 0.42 percent\n\n### Intervention\nDry or replace the quench oil, confirm water below 0.10 percent, and quench retained coupons from the same heat.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-033",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.5,
+          "weight": 0.3,
+          "weighted_score": 0.15,
+          "rationale": "Contributing factor mentioned but not the primary root cause."
+        },
+        "causal_chain_score": {
+          "score": 0.88,
+          "weight": 0.4,
+          "weighted_score": 0.352,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.802,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.306,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-034",
+      "model": "partial",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.815835+00:00",
+      "response": {
+        "model_name": "partial",
+        "test_case_id": "RF-034",
+        "mode": "text",
+        "root_cause": "The three injections scatter from 46 to 118 ppm.",
+        "causal_chain": [
+          "The syringe was rinsed with wet methanol instead of the dry sample solvent",
+          "Residual water in the syringe entered the first injections"
+        ],
+        "intervention": "Dry the syringe, rinse it with the sample solvent, and repeat three injections.",
+        "raw_response": "### Root Cause\nThe three injections scatter from 46 to 118 ppm.\n\n### Causal Chain\n1. The syringe was rinsed with wet methanol instead of the dry sample solvent\n2. Residual water in the syringe entered the first injections\n\n### Intervention\nDry the syringe, rinse it with the sample solvent, and repeat three injections.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-034",
+        "model_name": "partial",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 0.25,
+          "weight": 0.3,
+          "weighted_score": 0.075,
+          "rationale": "Related concept mentioned but root cause not identified."
+        },
+        "causal_chain_score": {
+          "score": 0.86,
+          "weight": 0.4,
+          "weighted_score": 0.344,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 0.83,
+          "weight": 0.3,
+          "weighted_score": 0.249,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 0.668,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.18,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,

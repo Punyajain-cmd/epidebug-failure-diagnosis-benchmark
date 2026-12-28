@@ -1,0 +1,88 @@
+id: PL-031
+title: Missing PCR Band After the Annealing Temperature Was Set Too Low
+version: '1.0'
+domain: molecular_biology
+subdomain: pcr
+failure_category: protocol_human_loophole
+difficulty: medium
+information_regime: complete
+split: development
+objective: Amplify a 620 bp target and obtain one clean band with no primer dimer.
+protocol:
+- step: 1
+  action: Prepare the PCR mix
+  details: Primers, polymerase, and template match the successful control lot.
+- step: 2
+  action: Set the annealing temperature
+  details: The primer sheet calls for 61 C; the cycler was left at 48 C.
+- step: 3
+  action: Run the gel
+  details: The lane shows a smear and primer dimer, with no 620 bp band.
+telemetry:
+  pcr:
+    description: Cycler setting and gel result
+    data_type: table
+    values:
+      run:
+      - failed
+      - repeat_at_61C
+      anneal_C:
+      - 48
+      - 61
+      band_620:
+      - absent
+      - present
+    observations: &id001
+    - The failed run annealed at 48 C and produced primer dimer with no 620 bp band.
+    - Repeating the same mix at 61 C restores a single 620 bp band.
+contextual_clues:
+- The calculated primer melting temperatures are 63 C and 64 C.
+- A positive control template amplified on the same cycler earlier that day at 60
+  C.
+- The gel ladder is intact.
+ground_truth:
+  root_cause: The annealing temperature was left at 48 C instead of the required 61
+    C. At the low temperature the primers annealed nonspecifically, producing smear
+    and primer dimer with no 620 bp band. Repeating the same mix at 61 C restored
+    the target band.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The cycler annealing step was left at 48 C instead of 61 C
+  - Primers annealed nonspecifically at the low temperature
+  - The gel showed smear and primer dimer without the 620 bp band
+  - The same mix annealed at 61 C restored a single target band
+  intervention: Repeat the same PCR mix with annealing at 61 C and run both products
+    on one gel. Recovery of the 620 bp band confirms the low annealing temperature.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The template was missing
+  - The polymerase failed
+  - The primers degraded
+  why_alternatives_fail:
+    The template was missing: The same template amplified at 61 C.
+    The polymerase failed: The positive control worked on the same cycler that day.
+    The primers degraded: The primers produced the correct band once the annealing
+      temperature was corrected.
+  difficulty_justification: The reaction contained every reagent, but the cycler program
+    was wrong.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - annealing
+  - temperature
+  - pcr
+  - primer
+  - dimer
+  - cycler
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- molecular-biology
+- pcr
+- annealing
+author: Punya Malaiya Jain
+red_herrings:
+- The gel ladder is intact.

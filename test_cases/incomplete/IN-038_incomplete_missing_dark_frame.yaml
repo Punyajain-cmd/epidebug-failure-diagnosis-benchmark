@@ -1,0 +1,92 @@
+id: IN-038
+title: Incomplete Photometry Record With the Dark Frame Withheld
+version: '1.0'
+domain: physics
+subdomain: photometry
+failure_category: instrumentation_artifact
+difficulty: hard
+information_regime: incomplete
+split: development
+objective: Decide why a filter transmittance disagrees with the reference value of
+  0.712.
+protocol:
+- step: 1
+  action: Measure blank and filter counts
+  details: The dark-frame file is mentioned in the notebook but not attached.
+- step: 2
+  action: Compute transmittance from the raw counts
+  details: The reported value is 0.726.
+telemetry:
+  counts:
+    description: Raw detector counts
+    data_type: table
+    values:
+      channel:
+      - blank_raw
+      - filter_raw
+      counts:
+      - 18900
+      - 13716
+    observations: &id001
+    - Raw transmittance is 0.726 versus the 0.712 reference.
+    - The notebook says a shutter-closed dark frame was recorded, but the dark counts
+      are not in the attached table.
+  dark_frame:
+    description: Shutter-closed dark counts
+    data_type: numeric
+    values:
+    - 900
+    units: counts
+    observations:
+    - The withheld dark frame is 900 counts.
+contextual_clues:
+- The reference measurement was dark-corrected.
+- The lamp monitor was stable.
+ground_truth:
+  root_cause: The attached record omits the dark frame, and the raw transmittance
+    of 0.726 is what an uncorrected dark offset produces against a dark-corrected
+    reference of 0.712. The diagnosis stays provisional until the withheld dark counts
+    are provided and subtracted.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The raw blank and filter counts were used without the dark frame
+  - The notebook says a shutter-closed dark frame exists but was not attached
+  - Raw transmittance reads 0.726 against a dark-corrected reference of 0.712
+  - The dark counts have to be recovered before the offset can be confirmed
+  intervention: Recover the shutter-closed dark frame, subtract it from blank and
+    filter counts, and recompute transmittance. Agreement with 0.712 confirms the
+    missing dark correction.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The filter changed
+  - The lamp drifted
+  - The reference is outdated
+  why_alternatives_fail:
+    The filter changed: Possible, but the raw ratio matches an uncorrected dark offset.
+    The lamp drifted: The lamp monitor was stable.
+    The reference is outdated: The reference method specifies dark correction.
+  difficulty_justification: The decisive dark counts are withheld, so the model must
+    ask for them.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - dark
+  - frame
+  - withheld
+  - transmittance
+  - raw
+  - counts
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- physics
+- incomplete
+- dark-frame
+author: Punya Malaiya Jain
+hidden_fields:
+- telemetry.dark_frame
+red_herrings:
+- The lamp monitor was stable.

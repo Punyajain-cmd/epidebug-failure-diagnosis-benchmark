@@ -1,6 +1,6 @@
 # EpiDebug complete project report
 
-**Date:** 27 December 2026 (IST)  
+**Date:** 28 December 2026 (IST)  
 **Repository:** `Punyajain-cmd/epidebug-failure-diagnosis-benchmark`  
 **Dataset:** https://huggingface.co/datasets/punyajain/epidebug-failure-diagnosis  
 **Project page:** https://huggingface.co/spaces/punyajain/epidebug  
@@ -17,8 +17,8 @@ The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sen
 
 | Component | Status |
 |-----------|--------|
-| 99 validated YAML cases, 14 domains, 4 categories, 5 regimes | Complete |
-| Splits: core 19 / development 38 / held-out 42 | Complete |
+| 120 validated YAML cases, 14 domains, 4 categories, 5 regimes | Complete |
+| Splits: core 19 / development 49 / held-out 52 | Complete |
 | Documented expansion targets | Complete |
 | Heuristic engine with pattern library, self-check, evidence grounding | Complete |
 | Standalone self-audit and team audit (proposer / skeptic / evidence clerk) | Complete |
@@ -26,7 +26,7 @@ The same engine also accepts a free-form dump: notes, photos, CAD, logs, and sen
 | Multimodal ingest and bounded evidence extracts | Complete |
 | FastAPI researcher UI, chat, HITL, dump fixtures | Complete |
 | Deterministic scorer, reference models, HTML reports | Complete |
-| Test suite | 312 passed |
+| Test suite | 313 passed |
 | Manuscript | `paper/draft.md` |
 
 ## How to run
@@ -46,17 +46,17 @@ python scripts/serve.py
 
 | System | Mean primary score |
 |--------|-------------------:|
-| Oracle reference | 0.998 |
-| Partial reference | 0.818 |
-| EpiDebug heuristic engine | 0.638 |
-| Distractor reference | 0.046 |
+| Oracle reference | 0.999 |
+| Partial reference | 0.805 |
+| EpiDebug heuristic engine | 0.701 |
+| Distractor reference | 0.045 |
 | Category-only reference | 0.002 |
 
-Engine component means: root cause **0.932**, causal chain **0.486**, intervention **0.548**. Every public case scores at least 0.50 on root cause.
+Engine component means: root cause **0.942**, causal chain **0.576**, intervention **0.627**. Every public case scores at least 0.50 on root cause. The original 99-case slice remains at 0.638.
 
 ## Case inventory
 
-99 cases. The documented expansion targets in `docs/data_sources.md` are now met:
+120 cases. The documented expansion targets in `docs/data_sources.md` are met, and a later 21-case pass thickened the thinner domains:
 
 | Target | Status |
 |--------|--------|
@@ -66,7 +66,9 @@ Engine component means: root cause **0.932**, causal chain **0.486**, interventi
 | 10 additional clinical/biotech cases | clinical + biotech now 16 (was 6) |
 | 10 expert-level cases where the obvious explanation is wrong | 10 cases marked `difficulty: expert` |
 
-New in this expansion-completion pass:
+Added in the 120-case domain-thickening pass: IN-033, FH-033, PL-027, IN-038, IN-034, PL-028, RF-030, RF-031, PL-029, RF-034, IN-035, RF-032, PL-030, FH-034, PL-031, IN-036, FH-035, IN-037, RF-033, PL-032, and IN-039.
+
+New in the earlier expansion-completion pass:
 
 | ID | Domain | Failure |
 |----|--------|---------|

@@ -1,0 +1,95 @@
+id: IN-033
+title: UV Peak Shift from a Monochromator Wavelength Offset
+version: '1.0'
+domain: physics
+subdomain: optical_spectroscopy
+failure_category: instrumentation_artifact
+difficulty: medium
+information_regime: complete
+split: development
+objective: Record the holmium oxide absorbance maximum and confirm it sits at 361.0
+  nm within 0.3 nm.
+protocol:
+- step: 1
+  action: Warm the spectrophotometer
+  details: Lamp hours are inside the replacement interval.
+- step: 2
+  action: Scan the holmium oxide filter
+  details: The displayed peak is 363.4 nm.
+- step: 3
+  action: Scan the dye sample
+  details: The dye maximum moved by the same offset as the holmium filter.
+telemetry:
+  holmium_scan:
+    description: Holmium oxide reference peak
+    data_type: table
+    values:
+      scan:
+      - today
+      - after_recalibration
+      peak_nm:
+      - 363.4
+      - 361.1
+    observations: &id001
+    - Today's holmium peak is 2.4 nm above the certified 361.0 nm line.
+    - After wavelength recalibration the same filter reads 361.1 nm.
+  dye_scan:
+    description: Dye absorbance maximum
+    data_type: numeric
+    values:
+    - 518.6
+    units: nm
+    observations:
+    - The dye maximum is shifted by the same 2.4 nm as the holmium filter.
+contextual_clues:
+- The monochromator housing was bumped while the lamp was replaced last week.
+- The holmium filter certificate is current.
+- Room temperature stayed at 22 C, inside the instrument specification.
+ground_truth:
+  root_cause: The monochromator wavelength scale was offset by about 2.4 nm after
+    the housing was bumped. The holmium oxide peak and the dye peak both shifted by
+    that offset, and wavelength recalibration restored the certified line.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The monochromator housing was bumped during lamp service
+  - The wavelength scale shifted by about 2.4 nm
+  - The holmium oxide reference peak appeared at 363.4 nm instead of 361.0 nm
+  - The dye absorbance maximum shifted by the same offset
+  - Wavelength recalibration returned both peaks to the expected positions
+  intervention: Scan the holmium oxide filter, recalibrate the monochromator wavelength
+    scale, and rescan the dye. If both peaks return to the certified positions, the
+    wavelength-offset diagnosis is confirmed.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The dye itself degraded
+  - The lamp is failing
+  - Room temperature shifted the spectrum
+  why_alternatives_fail:
+    The dye itself degraded: A degraded dye would not move the holmium reference peak
+      by the same offset.
+    The lamp is failing: Lamp hours are in range and the anomaly is peak position,
+      not intensity.
+    Room temperature shifted the spectrum: The room stayed inside the instrument specification.
+  difficulty_justification: The sample and the reference move together, so the instrument
+    scale is the cause.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - monochromator
+  - wavelength
+  - offset
+  - holmium
+  - recalibration
+  - peak
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- physics
+- spectroscopy
+- wavelength
+author: Punya Malaiya Jain
+red_herrings:
+- Room temperature stayed at 22 C, inside the instrument specification.

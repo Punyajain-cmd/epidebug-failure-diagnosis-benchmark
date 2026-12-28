@@ -8,7 +8,7 @@ Writes three JSONL files and copies the dataset card:
 - ``splits.json`` — split membership from ``test_cases/splits.yaml``
 
 The older multiple-choice dataset ``punyajain/epistemic-debugging-benchmark`` is a
-different corpus. This export is the long-form 99-case YAML benchmark.
+different corpus. This export is the long-form YAML benchmark.
 """
 
 from __future__ import annotations
@@ -36,8 +36,8 @@ def _dump_jsonl(path: Path, rows: list[dict]) -> None:
 
 def export(output: Path) -> dict:
     cases = TestCase.load_all(CASES)
-    if len(cases) != 99:
-        raise SystemExit(f"expected 99 cases, loaded {len(cases)}")
+    if len(cases) < 99:
+        raise SystemExit(f"expected at least 99 cases, loaded {len(cases)}")
 
     output.mkdir(parents=True, exist_ok=True)
     full_rows = []

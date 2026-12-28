@@ -1,0 +1,103 @@
+id: RF-033
+title: Soft Spots After Water Contaminated the Quench Oil
+version: '1.0'
+domain: materials_science
+subdomain: heat_treatment
+failure_category: reagent_material_flaw
+difficulty: hard
+information_regime: complete
+split: held_out
+objective: Quench 4140 coupons and meet 48 HRC minimum with no soft spots.
+protocol:
+- step: 1
+  action: Austenitize the coupons
+  details: Furnace chart matches the recipe.
+- step: 2
+  action: Quench in oil
+  details: The quench tank was topped up after a roof leak above the tank.
+- step: 3
+  action: Measure hardness
+  details: Several coupons show 36 to 41 HRC soft spots.
+telemetry:
+  hardness:
+    description: Coupon hardness and quench-oil water
+    data_type: table
+    values:
+      coupon:
+      - A
+      - B
+      - C
+      - control_dry_oil
+      HRC:
+      - 38
+      - 47
+      - 40
+      - 49
+      soft_spots:
+      - true
+      - false
+      - true
+      - false
+    observations: &id001
+    - Coupons quenched after the roof leak show soft spots at 36 to 41 HRC.
+    - A retained coupon quenched in dry oil from the same heat reaches 49 HRC.
+  oil:
+    description: Quench oil water content
+    data_type: numeric
+    values:
+    - 0.42
+    units: percent
+    observations:
+    - Quench oil water is 0.42 percent, above the 0.10 percent limit.
+contextual_clues:
+- Water in quench oil causes uneven vapor blankets and soft spots.
+- The furnace chart shows the austenitize soak was completed.
+- Temper hardness on a dry-oil control from the same heat is in family.
+ground_truth:
+  root_cause: Water from a roof leak contaminated the quench oil to 0.42 percent,
+    above the 0.10 percent limit. The wet oil produced an uneven vapor blanket and
+    soft spots at 36 to 41 HRC, while a dry-oil control from the same heat reached
+    49 HRC.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - A roof leak let water enter the quench tank
+  - Quench oil water rose to 0.42 percent
+  - The wet oil formed an uneven vapor blanket during the quench
+  - Coupons developed soft spots while the dry-oil control met 48 HRC
+  intervention: Dry or replace the quench oil, confirm water below 0.10 percent, and
+    quench retained coupons from the same heat. Uniform hardness above 48 HRC confirms
+    the water-contaminated oil.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The furnace missed the soak
+  - The steel heat is out of family
+  - The temper was too hot
+  why_alternatives_fail:
+    The furnace missed the soak: The furnace chart shows the soak was completed.
+    The steel heat is out of family: The dry-oil control from the same heat reaches
+      49 HRC.
+    The temper was too hot: The soft spots are localized, which fits an uneven quench
+      rather than a uniform over-temper.
+  difficulty_justification: The furnace record looks correct, so the quench medium
+    has to be checked.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - quench
+  - oil
+  - water
+  - soft
+  - hardness
+  - vapor
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- materials
+- quench
+- water
+author: Punya Malaiya Jain
+red_herrings:
+- The furnace chart shows the austenitize soak was completed.

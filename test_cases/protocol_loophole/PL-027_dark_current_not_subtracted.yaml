@@ -1,0 +1,92 @@
+id: PL-027
+title: Inflated Transmittance Because the Dark Current Was Not Subtracted
+version: '1.0'
+domain: physics
+subdomain: photometry
+failure_category: protocol_human_loophole
+difficulty: medium
+information_regime: complete
+split: development
+objective: Measure filter transmittance and match the dark-corrected reference value
+  of 0.712 within 0.005.
+protocol:
+- step: 1
+  action: Record detector dark current with the shutter closed
+  details: The dark frame was saved but not applied.
+- step: 2
+  action: Measure the blank and the filter
+  details: The analysis used the raw detector counts.
+- step: 3
+  action: Report transmittance
+  details: The raw ratio is 0.726.
+telemetry:
+  counts:
+    description: Detector counts before and after dark subtraction
+    data_type: table
+    values:
+      channel:
+      - dark
+      - blank_raw
+      - filter_raw
+      - blank_corrected
+      - filter_corrected
+      counts:
+      - 900
+      - 18900
+      - 13716
+      - 18000
+      - 12816
+    observations: &id001
+    - Raw transmittance is 0.726, above the 0.712 reference.
+    - After subtracting the 900-count dark current, transmittance is 0.712.
+contextual_clues:
+- The shutter-closed dark current is 900 counts, far above the usual 20-count dark.
+- The reference coupon was measured last month after dark subtraction.
+- The lamp intensity monitor did not move during the scan.
+ground_truth:
+  root_cause: The dark current was recorded but not subtracted. The 900-count dark
+    offset biased blank and filter counts, so the raw transmittance read 0.726 instead
+    of the reference 0.712. Dark-corrected counts restore the expected transmittance.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The shutter-closed dark current was 900 counts and was left in the raw record
+  - Blank and filter counts both included that dark offset
+  - The raw ratio was pulled toward 1 and no longer matched the reference
+  - Subtracting the dark current restored the filter transmittance to 0.712
+  intervention: Subtract the shutter-closed dark current from the blank and the filter,
+    then recompute transmittance. Agreement with the 0.712 reference confirms the
+    skipped dark-current correction.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The filter is genuinely clearer
+  - The lamp brightened
+  - The blank absorbed light
+  why_alternatives_fail:
+    The filter is genuinely clearer: The same coupon matched 0.712 after dark subtraction
+      last month.
+    The lamp brightened: The lamp intensity monitor stayed flat.
+    The blank absorbed light: The blank counts are high by the dark offset, not low
+      from absorption.
+  difficulty_justification: The raw ratio looks precise, but the skipped dark subtraction
+    biases it.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - dark
+  - current
+  - subtract
+  - transmittance
+  - shutter
+  - counts
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- physics
+- photometry
+- dark-current
+author: Punya Malaiya Jain
+red_herrings:
+- The lamp intensity monitor did not move during the scan.

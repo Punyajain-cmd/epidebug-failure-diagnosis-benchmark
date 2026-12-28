@@ -1,0 +1,92 @@
+id: IN-037
+title: Apparent Solar-Array Loss from a Soiled Pyranometer
+version: '1.0'
+domain: energy
+subdomain: photovoltaic_monitoring
+failure_category: instrumentation_artifact
+difficulty: medium
+information_regime: complete
+split: held_out
+objective: Compare array output with plane-of-array irradiance and keep the performance
+  ratio within 3 percent of the monthly baseline.
+protocol:
+- step: 1
+  action: Log array power and pyranometer irradiance
+  details: The pyranometer dome had not been cleaned for six weeks.
+- step: 2
+  action: Compute performance ratio
+  details: The ratio rose from 0.81 to 0.93.
+- step: 3
+  action: Inspect the array
+  details: Module soiling is light and unchanged from the previous month.
+telemetry:
+  irradiance:
+    description: Pyranometer reading before and after cleaning
+    data_type: table
+    values:
+      state:
+      - soiled
+      - cleaned
+      - reference_sensor
+      W_m2:
+      - 742
+      - 908
+      - 915
+    observations: &id001
+    - The soiled pyranometer reads 742 W/m2 while a clean reference sensor reads 915
+      W/m2.
+    - After the dome is cleaned, the pyranometer reads 908 W/m2 and the performance
+      ratio returns to 0.82.
+contextual_clues:
+- A dust film is visible on the pyranometer dome.
+- Array power at noon is within 2 percent of the previous clear day.
+- Inverter alarms are clear.
+ground_truth:
+  root_cause: Dust soiled the pyranometer dome and lowered the measured irradiance
+    from about 915 W/m2 to 742 W/m2. Array power was unchanged, so the performance
+    ratio falsely rose. Cleaning the dome restored the irradiance reading and the
+    baseline ratio.
+  root_cause_category: instrumentation_artifact
+  causal_chain:
+  - The pyranometer dome accumulated dust over six weeks
+  - Measured irradiance fell to 742 W/m2 while the reference sensor stayed near 915
+    W/m2
+  - Array power did not fall with the false irradiance drop
+  - The performance ratio rose until the dome was cleaned
+  intervention: Clean the pyranometer dome, compare it with the reference sensor,
+    and recompute the performance ratio. Agreement after cleaning confirms the soiled
+    pyranometer.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The array suddenly improved
+  - The inverter started clipping less
+  - The reference sensor is high
+  why_alternatives_fail:
+    The array suddenly improved: Array power is unchanged from the previous clear
+      day.
+    The inverter started clipping less: Inverter alarms are clear and power matches
+      the prior day.
+    The reference sensor is high: The cleaned pyranometer agrees with the reference
+      sensor.
+  difficulty_justification: The ratio moved, but the sensor, not the array, changed.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - pyranometer
+  - soiled
+  - irradiance
+  - dome
+  - performance
+  - dust
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- energy
+- pyranometer
+- soiling
+author: Punya Malaiya Jain
+red_herrings:
+- Inverter alarms are clear.

@@ -1,0 +1,86 @@
+id: PL-032
+title: Lost Cell Pellet After the Centrifuge Brake Was Left On
+version: '1.0'
+domain: biotech
+subdomain: cell_harvest
+failure_category: protocol_human_loophole
+difficulty: medium
+information_regime: complete
+split: held_out
+objective: Harvest a 50 mL culture and recover a compact pellet with a clear supernatant.
+protocol:
+- step: 1
+  action: Spin the culture at 3000 g for 10 minutes
+  details: Speed and time match the procedure.
+- step: 2
+  action: Stop the rotor
+  details: The brake was left on; the procedure calls for brake off.
+- step: 3
+  action: Decant the supernatant
+  details: The pellet smeared and much of the biomass poured off.
+telemetry:
+  harvest:
+    description: Pellet recovery
+    data_type: table
+    values:
+      run:
+      - brake_on
+      - brake_off_repeat
+      pellet:
+      - smeared
+      - compact
+      recovered_percent:
+      - 46
+      - 91
+    observations: &id001
+    - With the brake on, the pellet smeared and recovery was 46 percent.
+    - A repeat with the brake off gives a compact pellet and 91 percent recovery.
+contextual_clues:
+- A hard brake resuspends a soft cell pellet during the stop.
+- The culture density before the spin matched the usual harvest.
+- The rotor speed trace reached 3000 g.
+ground_truth:
+  root_cause: The centrifuge brake was left on, contrary to the harvest procedure.
+    The rapid stop resuspended the soft pellet, so the pellet smeared and recovery
+    fell to 46 percent. Repeating the spin with the brake off recovered a compact
+    pellet.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The centrifuge brake was left on for the harvest spin
+  - The rapid stop resuspended the soft cell pellet
+  - The pellet smeared and supernatant decanting carried biomass away
+  - A brake-off repeat recovered a compact pellet
+  intervention: Repeat the harvest with the brake off, keeping speed, time, and culture
+    density fixed. A compact pellet confirms the skipped brake setting.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The spin speed was too low
+  - The culture did not grow
+  - The tube was cracked
+  why_alternatives_fail:
+    The spin speed was too low: The rotor trace reached 3000 g.
+    The culture did not grow: Pre-spin density matched the usual harvest.
+    The tube was cracked: The repeat tube from the same lot held a compact pellet
+      with the brake off.
+  difficulty_justification: Speed and time were correct; the stop setting was not.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - centrifuge
+  - brake
+  - pellet
+  - harvest
+  - smear
+  - rotor
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- biotech
+- centrifuge
+- brake
+author: Punya Malaiya Jain
+red_herrings:
+- The rotor speed trace reached 3000 g.

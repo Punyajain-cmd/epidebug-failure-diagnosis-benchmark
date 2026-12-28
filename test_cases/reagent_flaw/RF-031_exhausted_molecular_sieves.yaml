@@ -1,0 +1,85 @@
+id: RF-031
+title: Failed Moisture-Sensitive Coupling from Exhausted Molecular Sieves
+version: '1.0'
+domain: chemistry
+subdomain: solvent_drying
+failure_category: reagent_material_flaw
+difficulty: medium
+information_regime: complete
+split: development
+objective: Dry dichloromethane over molecular sieves and keep water below 30 ppm before
+  a moisture-sensitive coupling.
+protocol:
+- step: 1
+  action: Store dichloromethane over 3 A molecular sieves
+  details: The same sieve jar has been reused for five months.
+- step: 2
+  action: Withdraw solvent for the coupling
+  details: Karl Fischer was requested after the low yield.
+- step: 3
+  action: Run the coupling
+  details: Isolated yield is 18 percent versus the usual 74 percent.
+telemetry:
+  water:
+    description: Karl Fischer water in the solvent
+    data_type: table
+    values:
+      lot:
+      - sieve_jar
+      - fresh_sieves
+      water_ppm:
+      - 186
+      - 22
+    observations: &id001
+    - Solvent from the reused sieve jar contains 186 ppm water.
+    - The same solvent lot dried over fresh sieves contains 22 ppm.
+contextual_clues:
+- The sieve jar lid was left ajar during a solvent transfer yesterday.
+- The coupling reagents were from sealed bottles used successfully last week.
+- NMR of the failed reaction shows hydrolyzed coupling agent.
+ground_truth:
+  root_cause: The molecular sieves were exhausted after months of reuse and no longer
+    dried the dichloromethane. Water at 186 ppm hydrolyzed the coupling agent and
+    collapsed the yield. Fresh sieves brought the same solvent lot to 22 ppm.
+  root_cause_category: reagent_material_flaw
+  causal_chain:
+  - The 3 A molecular sieves had been reused for five months
+  - The sieves no longer removed water from the dichloromethane
+  - Karl Fischer water rose to 186 ppm
+  - The moisture-sensitive coupling agent hydrolyzed and the yield collapsed
+  intervention: Dry a retained portion of the same solvent over freshly activated
+    sieves, confirm water below 30 ppm by Karl Fischer, and repeat the coupling. A
+    recovered yield confirms the exhausted sieves.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The coupling reagent lot is bad
+  - The reaction temperature was wrong
+  - The glassware was wet
+  why_alternatives_fail:
+    The coupling reagent lot is bad: The same sealed reagent bottles worked last week.
+    The reaction temperature was wrong: The bath log matches the successful procedure.
+    The glassware was wet: A flame-dried flask still failed with solvent from the
+      old sieve jar.
+  difficulty_justification: The solvent was nominally dried, but the reused sieves
+    were exhausted.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - sieves
+  - molecular
+  - water
+  - karl
+  - fischer
+  - solvent
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- chemistry
+- sieves
+- moisture
+author: Punya Malaiya Jain
+red_herrings:
+- The coupling reagents were from sealed bottles used successfully last week.

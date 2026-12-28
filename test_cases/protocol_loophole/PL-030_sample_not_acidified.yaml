@@ -1,0 +1,90 @@
+id: PL-030
+title: Ammonia Loss Because the Sample Was Not Acidified
+version: '1.0'
+domain: environmental_science
+subdomain: nutrient_sampling
+failure_category: protocol_human_loophole
+difficulty: medium
+information_regime: complete
+split: development
+objective: Measure ammonia in a wastewater effluent and keep the result within 10
+  percent of the split sample.
+protocol:
+- step: 1
+  action: Collect the effluent grab
+  details: The method requires sulfuric acid to pH below 2.
+- step: 2
+  action: Hold the bottle
+  details: Acid was not added; the bottle sat at 19 C for 30 hours.
+- step: 3
+  action: Analyze ammonia
+  details: The result is 1.4 mg/L versus 3.8 mg/L in the acidified split.
+telemetry:
+  ammonia:
+    description: Ammonia in the unacidified bottle and the acidified split
+    data_type: table
+    values:
+      bottle:
+      - unacidified
+      - acidified_split
+      mg_L:
+      - 1.4
+      - 3.8
+      pH:
+      - 7.6
+      - 1.8
+    observations: &id001
+    - The unacidified bottle is at pH 7.6 and reads 1.4 mg/L ammonia.
+    - The acidified split is at pH 1.8 and reads 3.8 mg/L.
+contextual_clues:
+- Unacidified ammonia samples can lose ammonia during holding, especially above pH
+  7.
+- Both bottles were filled from the same grab.
+- The laboratory calibration check passed.
+ground_truth:
+  root_cause: The effluent sample was not acidified. During the 30-hour hold at pH
+    7.6, ammonia was lost, so the result fell to 1.4 mg/L while the acidified split
+    from the same grab remained 3.8 mg/L.
+  root_cause_category: protocol_human_loophole
+  causal_chain:
+  - The grab sample was bottled without sulfuric acid
+  - The unacidified sample remained at pH 7.6
+  - Ammonia was lost during the 30-hour hold
+  - The reported ammonia fell to 1.4 mg/L while the acidified split stayed at 3.8
+    mg/L
+  intervention: Collect a new split, acidify one bottle immediately to pH below 2,
+    hold both bottles for 30 hours, and reanalyze. Recovery only in the acidified
+    bottle confirms the skipped acidification.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The plant ammonia actually fell
+  - The analyzer calibration failed
+  - The bottles were contaminated
+  why_alternatives_fail:
+    The plant ammonia actually fell: The acidified split from the same grab stayed
+      at 3.8 mg/L.
+    The analyzer calibration failed: The calibration check passed.
+    The bottles were contaminated: A bottle blank remained below the reporting limit.
+  difficulty_justification: The analysis itself passed QC; the loss happened during
+    the unacidified hold.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - acidified
+  - ammonia
+  - sulfuric
+  - hold
+  - ph
+  - split
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- environmental
+- ammonia
+- preservation
+author: Punya Malaiya Jain
+red_herrings:
+- The laboratory calibration check passed.

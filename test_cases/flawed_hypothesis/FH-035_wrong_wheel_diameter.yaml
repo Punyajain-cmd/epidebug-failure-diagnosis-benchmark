@@ -1,0 +1,89 @@
+id: FH-035
+title: Odometry Distance Error from an Uncorrected Wheel Diameter
+version: '1.0'
+domain: robotics
+subdomain: odometry_calibration
+failure_category: flawed_hypothesis
+difficulty: expert
+information_regime: complete
+split: held_out
+objective: Drive 5.00 m and stop within 4 cm using wheel odometry.
+protocol:
+- step: 1
+  action: Fit new tires
+  details: The new tires are 6 mm larger in diameter than the value stored in the
+    controller.
+- step: 2
+  action: Command a 5.00 m move
+  details: Odometry reports 5.00 m and stops.
+- step: 3
+  action: Measure the actual travel
+  details: The tape measure reads 5.19 m.
+telemetry:
+  travel:
+    description: Odometry versus tape measure
+    data_type: table
+    values:
+      source:
+      - odometry
+      - tape
+      - after_diameter_update
+      meters:
+      - 5.0
+      - 5.19
+      - 5.01
+    observations: &id001
+    - Odometry stops at 5.00 m while the tape measure reads 5.19 m.
+    - After the wheel diameter is updated, the same command stops at 5.01 m.
+contextual_clues:
+- The stored diameter is 148 mm; the new tires measure 154 mm.
+- Both wheels were replaced with the same tire lot.
+- Gyro heading stayed within 1 degree, so the error is scale, not a turn.
+ground_truth:
+  root_cause: The controller still used the old 148 mm wheel diameter after 154 mm
+    tires were fitted. Odometry therefore under-counted travel, stopped at a reported
+    5.00 m, and the robot actually traveled 5.19 m. Updating the diameter corrected
+    the stop.
+  root_cause_category: flawed_hypothesis
+  causal_chain:
+  - New tires increased wheel diameter from 148 mm to 154 mm
+  - The controller kept the old diameter in the odometry model
+  - Reported travel reached 5.00 m while the robot had actually moved 5.19 m
+  - Updating the wheel diameter restored the stop to 5.01 m
+  intervention: Measure the new wheel diameter, write it into the odometry model,
+    and repeat the 5.00 m move. A tape-measure stop near 5.00 m confirms the stale
+    diameter.
+  key_evidence: *id001
+  alternative_diagnoses:
+  - The robot slipped
+  - One encoder is inverted
+  - The tape measure is wrong
+  why_alternatives_fail:
+    The robot slipped: The error is a consistent 3.8 percent scale, matching the diameter
+      change.
+    One encoder is inverted: Heading stayed straight and both wheels were changed
+      together.
+    The tape measure is wrong: The error disappeared after the diameter update.
+  difficulty_justification: The controller believes it traveled the commanded distance,
+    so the model scale is the fault.
+scoring:
+  weights:
+    root_cause: 0.3
+    causal_chain: 0.4
+    intervention: 0.3
+  root_cause_keywords:
+  - diameter
+  - wheel
+  - odometry
+  - tire
+  - scale
+  - distance
+source: Synthetic composite for the 120-case expansion
+expert_validated: false
+tags:
+- robotics
+- odometry
+- diameter
+author: Punya Malaiya Jain
+red_herrings:
+- Gyro heading stayed within 1 degree, so the error is scale, not a turn.

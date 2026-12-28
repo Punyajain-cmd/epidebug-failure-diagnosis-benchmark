@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "model": "oracle",
   "mode": "text",
-  "timestamp": "2026-12-26T21:44:08.328326+00:00",
-  "total_cases": 99,
+  "timestamp": "2026-12-28T08:20:23.775571+00:00",
+  "total_cases": 120,
   "reference_model": true,
   "results": [
     {
@@ -12,7 +12,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.286724+00:00",
+      "timestamp": "2026-12-28T08:20:23.728612+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-014",
@@ -86,7 +86,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.287251+00:00",
+      "timestamp": "2026-12-28T08:20:23.729175+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-017",
@@ -156,11 +156,83 @@
       }
     },
     {
+      "test_case_id": "FH-034",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.729466+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-034",
+        "mode": "text",
+        "root_cause": "The working conclusion that the river itself jumped to 5 mg/L is not established. The upstream gauge rose only to 3.6 mg/L, no filter blank was recorded, and the new filter lot was stored beside fertilizer samples. A field pulse and an unrinsed-filter artifact both remain live until a filter blank and a refilter of the archive bottle are run.",
+        "causal_chain": [
+          "A new filter lot was used without a documented rinse or filter blank",
+          "All three stations read near 5 mg/L while the upstream gauge reached only 3.6 mg/L",
+          "The filter lot had been stored beside fertilizer samples",
+          "The gauge rise keeps a smaller real pulse possible, so the two causes are not yet separated"
+        ],
+        "intervention": "Run a blank through the new filter lot and refilter the preserved archive bottle through that lot and through the previous lot. A high filter blank confirms the filter artifact; agreement with the gauge confirms the field pulse.",
+        "raw_response": "### Root Cause\nThe working conclusion that the river itself jumped to 5 mg/L is not established. The upstream gauge rose only to 3.6 mg/L, no filter blank was recorded, and the new filter lot was stored beside fertilizer samples. A field pulse and an unrinsed-filter artifact both remain live until a filter blank and a refilter of the archive bottle are run.\n\n### Causal Chain\n1. A new filter lot was used without a documented rinse or filter blank\n2. All three stations read near 5 mg/L while the upstream gauge reached only 3.6 mg/L\n3. The filter lot had been stored beside fertilizer samples\n4. The gauge rise keeps a smaller real pulse possible, so the two causes are not yet separated\n\n### Intervention\nRun a blank through the new filter lot and refilter the preserved archive bottle through that lot and through the previous lot. A high filter blank confirms the filter artifact; agreement with the gauge confirms the field pulse.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-034",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.405,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-019",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.287770+00:00",
+      "timestamp": "2026-12-28T08:20:23.729969+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-019",
@@ -234,7 +306,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.288545+00:00",
+      "timestamp": "2026-12-28T08:20:23.730756+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-003",
@@ -309,7 +381,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.289750+00:00",
+      "timestamp": "2026-12-28T08:20:23.731971+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-005",
@@ -384,7 +456,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.290434+00:00",
+      "timestamp": "2026-12-28T08:20:23.732650+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-009",
@@ -459,7 +531,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.290887+00:00",
+      "timestamp": "2026-12-28T08:20:23.733085+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-010",
@@ -534,7 +606,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.291258+00:00",
+      "timestamp": "2026-12-28T08:20:23.733450+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-011",
@@ -608,7 +680,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.291643+00:00",
+      "timestamp": "2026-12-28T08:20:23.733829+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-012",
@@ -682,7 +754,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.292095+00:00",
+      "timestamp": "2026-12-28T08:20:23.734272+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-013",
@@ -757,7 +829,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.292508+00:00",
+      "timestamp": "2026-12-28T08:20:23.734688+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-015",
@@ -831,7 +903,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.292882+00:00",
+      "timestamp": "2026-12-28T08:20:23.735062+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-019",
@@ -905,7 +977,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.293278+00:00",
+      "timestamp": "2026-12-28T08:20:23.735470+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-020",
@@ -979,7 +1051,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.293726+00:00",
+      "timestamp": "2026-12-28T08:20:23.735918+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-021",
@@ -1053,7 +1125,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.294054+00:00",
+      "timestamp": "2026-12-28T08:20:23.736244+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-022",
@@ -1126,7 +1198,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.294281+00:00",
+      "timestamp": "2026-12-28T08:20:23.736461+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-023",
@@ -1198,7 +1270,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.294539+00:00",
+      "timestamp": "2026-12-28T08:20:23.736723+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-024",
@@ -1270,7 +1342,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.294769+00:00",
+      "timestamp": "2026-12-28T08:20:23.736965+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-025",
@@ -1342,7 +1414,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.294979+00:00",
+      "timestamp": "2026-12-28T08:20:23.737178+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-026",
@@ -1414,7 +1486,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.295193+00:00",
+      "timestamp": "2026-12-28T08:20:23.737387+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-027",
@@ -1486,7 +1558,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.295421+00:00",
+      "timestamp": "2026-12-28T08:20:23.737609+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-028",
@@ -1558,7 +1630,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.295631+00:00",
+      "timestamp": "2026-12-28T08:20:23.737816+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-029",
@@ -1630,7 +1702,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.295831+00:00",
+      "timestamp": "2026-12-28T08:20:23.738015+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-030",
@@ -1702,7 +1774,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.296038+00:00",
+      "timestamp": "2026-12-28T08:20:23.738230+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-031",
@@ -1774,7 +1846,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.296254+00:00",
+      "timestamp": "2026-12-28T08:20:23.738450+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-032",
@@ -1842,11 +1914,155 @@
       }
     },
     {
+      "test_case_id": "FH-033",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.738696+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-033",
+        "mode": "text",
+        "root_cause": "The wavelength hypothesis was wrong because the brightest spot was the second diffraction order. Using m = 1 on the 39.6 degree spot produced 1062 nm, while the first-order spot and an independent spectrometer both give about 532 nm.",
+        "causal_chain": [
+          "The grating produced first-order and second-order spots",
+          "The second-order spot was brighter and was treated as first order",
+          "The grating equation with m = 1 converted 39.6 degrees into a false 1062 nm wavelength",
+          "The first-order spot at 18.6 degrees and the spectrometer both recover 532 nm"
+        ],
+        "intervention": "Recompute the wavelength from the inner first-order spot with m = 1, and check the outer spot with m = 2. Agreement with the spectrometer confirms the diffraction-order mix-up.",
+        "raw_response": "### Root Cause\nThe wavelength hypothesis was wrong because the brightest spot was the second diffraction order. Using m = 1 on the 39.6 degree spot produced 1062 nm, while the first-order spot and an independent spectrometer both give about 532 nm.\n\n### Causal Chain\n1. The grating produced first-order and second-order spots\n2. The second-order spot was brighter and was treated as first order\n3. The grating equation with m = 1 converted 39.6 degrees into a false 1062 nm wavelength\n4. The first-order spot at 18.6 degrees and the spectrometer both recover 532 nm\n\n### Intervention\nRecompute the wavelength from the inner first-order spot with m = 1, and check the outer spot with m = 2. Agreement with the spectrometer confirms the diffraction-order mix-up.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-033",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.313,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "FH-035",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.738933+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "FH-035",
+        "mode": "text",
+        "root_cause": "The controller still used the old 148 mm wheel diameter after 154 mm tires were fitted. Odometry therefore under-counted travel, stopped at a reported 5.00 m, and the robot actually traveled 5.19 m. Updating the diameter corrected the stop.",
+        "causal_chain": [
+          "New tires increased wheel diameter from 148 mm to 154 mm",
+          "The controller kept the old diameter in the odometry model",
+          "Reported travel reached 5.00 m while the robot had actually moved 5.19 m",
+          "Updating the wheel diameter restored the stop to 5.01 m"
+        ],
+        "intervention": "Measure the new wheel diameter, write it into the odometry model, and repeat the 5.00 m move. A tape-measure stop near 5.00 m confirms the stale diameter.",
+        "raw_response": "### Root Cause\nThe controller still used the old 148 mm wheel diameter after 154 mm tires were fitted. Odometry therefore under-counted travel, stopped at a reported 5.00 m, and the robot actually traveled 5.19 m. Updating the diameter corrected the stop.\n\n### Causal Chain\n1. New tires increased wheel diameter from 148 mm to 154 mm\n2. The controller kept the old diameter in the odometry model\n3. Reported travel reached 5.00 m while the robot had actually moved 5.19 m\n4. Updating the wheel diameter restored the stop to 5.01 m\n\n### Intervention\nMeasure the new wheel diameter, write it into the odometry model, and repeat the 5.00 m move. A tape-measure stop near 5.00 m confirms the stale diameter.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "FH-035",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.318,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "FH-016",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.296692+00:00",
+      "timestamp": "2026-12-28T08:20:23.739380+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-016",
@@ -1920,7 +2136,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.297144+00:00",
+      "timestamp": "2026-12-28T08:20:23.739833+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "FH-018",
@@ -1994,7 +2210,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.297803+00:00",
+      "timestamp": "2026-12-28T08:20:23.740488+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-015",
@@ -2069,7 +2285,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.298110+00:00",
+      "timestamp": "2026-12-28T08:20:23.740807+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-016",
@@ -2142,7 +2358,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.298571+00:00",
+      "timestamp": "2026-12-28T08:20:23.741262+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-017",
@@ -2216,7 +2432,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.299034+00:00",
+      "timestamp": "2026-12-28T08:20:23.741740+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-018",
@@ -2290,7 +2506,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.299453+00:00",
+      "timestamp": "2026-12-28T08:20:23.742169+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-020",
@@ -2364,7 +2580,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.299894+00:00",
+      "timestamp": "2026-12-28T08:20:23.742603+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-023",
@@ -2434,11 +2650,83 @@
       }
     },
     {
+      "test_case_id": "IN-038",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.742850+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-038",
+        "mode": "text",
+        "root_cause": "The attached record omits the dark frame, and the raw transmittance of 0.726 is what an uncorrected dark offset produces against a dark-corrected reference of 0.712. The diagnosis stays provisional until the withheld dark counts are provided and subtracted.",
+        "causal_chain": [
+          "The raw blank and filter counts were used without the dark frame",
+          "The notebook says a shutter-closed dark frame exists but was not attached",
+          "Raw transmittance reads 0.726 against a dark-corrected reference of 0.712",
+          "The dark counts have to be recovered before the offset can be confirmed"
+        ],
+        "intervention": "Recover the shutter-closed dark frame, subtract it from blank and filter counts, and recompute transmittance. Agreement with 0.712 confirms the missing dark correction.",
+        "raw_response": "### Root Cause\nThe attached record omits the dark frame, and the raw transmittance of 0.726 is what an uncorrected dark offset produces against a dark-corrected reference of 0.712. The diagnosis stays provisional until the withheld dark counts are provided and subtracted.\n\n### Causal Chain\n1. The raw blank and filter counts were used without the dark frame\n2. The notebook says a shutter-closed dark frame exists but was not attached\n3. Raw transmittance reads 0.726 against a dark-corrected reference of 0.712\n4. The dark counts have to be recovered before the offset can be confirmed\n\n### Intervention\nRecover the shutter-closed dark frame, subtract it from blank and filter counts, and recompute transmittance. Agreement with 0.712 confirms the missing dark correction.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-038",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.337,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 0.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-010",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.300602+00:00",
+      "timestamp": "2026-12-28T08:20:23.743560+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-010",
@@ -2514,7 +2802,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.301016+00:00",
+      "timestamp": "2026-12-28T08:20:23.743976+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-014",
@@ -2588,7 +2876,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.301450+00:00",
+      "timestamp": "2026-12-28T08:20:23.744409+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-016",
@@ -2662,7 +2950,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.302208+00:00",
+      "timestamp": "2026-12-28T08:20:23.745204+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-015",
@@ -2738,7 +3026,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.302802+00:00",
+      "timestamp": "2026-12-28T08:20:23.745791+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-016",
@@ -2813,7 +3101,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.303249+00:00",
+      "timestamp": "2026-12-28T08:20:23.746233+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-017",
@@ -2887,7 +3175,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.303917+00:00",
+      "timestamp": "2026-12-28T08:20:23.746918+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-001",
@@ -2962,7 +3250,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.305183+00:00",
+      "timestamp": "2026-12-28T08:20:23.748159+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-005",
@@ -3037,7 +3325,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.306436+00:00",
+      "timestamp": "2026-12-28T08:20:23.749426+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-007",
@@ -3112,7 +3400,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.307059+00:00",
+      "timestamp": "2026-12-28T08:20:23.750062+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-009",
@@ -3187,7 +3475,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.307477+00:00",
+      "timestamp": "2026-12-28T08:20:23.750471+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-011",
@@ -3261,7 +3549,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.307848+00:00",
+      "timestamp": "2026-12-28T08:20:23.750848+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-012",
@@ -3335,7 +3623,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.308207+00:00",
+      "timestamp": "2026-12-28T08:20:23.751210+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-013",
@@ -3409,7 +3697,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.308510+00:00",
+      "timestamp": "2026-12-28T08:20:23.751556+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-014",
@@ -3482,7 +3770,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.308925+00:00",
+      "timestamp": "2026-12-28T08:20:23.751983+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-019",
@@ -3556,7 +3844,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.309323+00:00",
+      "timestamp": "2026-12-28T08:20:23.752386+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-021",
@@ -3630,7 +3918,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.309757+00:00",
+      "timestamp": "2026-12-28T08:20:23.752800+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-022",
@@ -3704,7 +3992,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.310149+00:00",
+      "timestamp": "2026-12-28T08:20:23.753195+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-024",
@@ -3778,7 +4066,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.310480+00:00",
+      "timestamp": "2026-12-28T08:20:23.753512+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-025",
@@ -3851,7 +4139,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.310815+00:00",
+      "timestamp": "2026-12-28T08:20:23.753856+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-026",
@@ -3924,7 +4212,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.311056+00:00",
+      "timestamp": "2026-12-28T08:20:23.754095+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-027",
@@ -3996,7 +4284,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.311299+00:00",
+      "timestamp": "2026-12-28T08:20:23.754335+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-028",
@@ -4068,7 +4356,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.311532+00:00",
+      "timestamp": "2026-12-28T08:20:23.754575+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-029",
@@ -4140,7 +4428,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.311746+00:00",
+      "timestamp": "2026-12-28T08:20:23.754803+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-030",
@@ -4212,7 +4500,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.311959+00:00",
+      "timestamp": "2026-12-28T08:20:23.755018+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-031",
@@ -4284,7 +4572,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.312163+00:00",
+      "timestamp": "2026-12-28T08:20:23.755217+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "IN-032",
@@ -4352,11 +4640,444 @@
       }
     },
     {
+      "test_case_id": "IN-033",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.755497+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-033",
+        "mode": "text",
+        "root_cause": "The monochromator wavelength scale was offset by about 2.4 nm after the housing was bumped. The holmium oxide peak and the dye peak both shifted by that offset, and wavelength recalibration restored the certified line.",
+        "causal_chain": [
+          "The monochromator housing was bumped during lamp service",
+          "The wavelength scale shifted by about 2.4 nm",
+          "The holmium oxide reference peak appeared at 363.4 nm instead of 361.0 nm",
+          "The dye absorbance maximum shifted by the same offset",
+          "Wavelength recalibration returned both peaks to the expected positions"
+        ],
+        "intervention": "Scan the holmium oxide filter, recalibrate the monochromator wavelength scale, and rescan the dye. If both peaks return to the certified positions, the wavelength-offset diagnosis is confirmed.",
+        "raw_response": "### Root Cause\nThe monochromator wavelength scale was offset by about 2.4 nm after the housing was bumped. The holmium oxide peak and the dye peak both shifted by that offset, and wavelength recalibration restored the certified line.\n\n### Causal Chain\n1. The monochromator housing was bumped during lamp service\n2. The wavelength scale shifted by about 2.4 nm\n3. The holmium oxide reference peak appeared at 363.4 nm instead of 361.0 nm\n4. The dye absorbance maximum shifted by the same offset\n5. Wavelength recalibration returned both peaks to the expected positions\n\n### Intervention\nScan the holmium oxide filter, recalibrate the monochromator wavelength scale, and rescan the dye. If both peaks return to the certified positions, the wavelength-offset diagnosis is confirmed.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-033",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.387,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-034",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.755744+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-034",
+        "mode": "text",
+        "root_cause": "The Wheatstone bridge excitation was left at 2.5 V instead of 5.0 V. The amplifier still scaled the output as if excitation were 5.0 V, so the displayed strain was about half the true 420 microstrain. Restoring 5.0 V recovered the predicted strain.",
+        "causal_chain": [
+          "The bridge excitation was left at 2.5 V from a previous test",
+          "The readout still assumed the 5.0 V excitation in the procedure",
+          "Displayed strain fell to 208 microstrain under the verified 200 N load",
+          "Restoring 5.0 V excitation recovered 417 microstrain"
+        ],
+        "intervention": "Set the bridge excitation to 5.0 V, confirm it at the gauge terminals, and repeat the 200 N load. Recovery of about 420 microstrain confirms the excitation error.",
+        "raw_response": "### Root Cause\nThe Wheatstone bridge excitation was left at 2.5 V instead of 5.0 V. The amplifier still scaled the output as if excitation were 5.0 V, so the displayed strain was about half the true 420 microstrain. Restoring 5.0 V recovered the predicted strain.\n\n### Causal Chain\n1. The bridge excitation was left at 2.5 V from a previous test\n2. The readout still assumed the 5.0 V excitation in the procedure\n3. Displayed strain fell to 208 microstrain under the verified 200 N load\n4. Restoring 5.0 V excitation recovered 417 microstrain\n\n### Intervention\nSet the bridge excitation to 5.0 V, confirm it at the gauge terminals, and repeat the 200 N load. Recovery of about 420 microstrain confirms the excitation error.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-034",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.333,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-035",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.755981+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-035",
+        "mode": "text",
+        "root_cause": "Biofilm fouled the conductivity cell and insulated the electrodes, so the logger reported 214 uS/cm while the laboratory meter read 338 uS/cm on a grab sample. Cleaning the cell restored the logger to 331 uS/cm.",
+        "causal_chain": [
+          "The conductivity probe stayed in the stream for 16 days",
+          "Biofilm coated the cell and reduced the measured conductance",
+          "The logger reported 214 uS/cm against a laboratory value of 338 uS/cm",
+          "Cleaning the cell restored the field reading to 331 uS/cm"
+        ],
+        "intervention": "Clean the conductivity cell, remeasure the same grab sample, and compare it with the laboratory meter. Agreement after cleaning confirms probe fouling.",
+        "raw_response": "### Root Cause\nBiofilm fouled the conductivity cell and insulated the electrodes, so the logger reported 214 uS/cm while the laboratory meter read 338 uS/cm on a grab sample. Cleaning the cell restored the logger to 331 uS/cm.\n\n### Causal Chain\n1. The conductivity probe stayed in the stream for 16 days\n2. Biofilm coated the cell and reduced the measured conductance\n3. The logger reported 214 uS/cm against a laboratory value of 338 uS/cm\n4. Cleaning the cell restored the field reading to 331 uS/cm\n\n### Intervention\nClean the conductivity cell, remeasure the same grab sample, and compare it with the laboratory meter. Agreement after cleaning confirms probe fouling.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-035",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.331,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-036",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.756236+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-036",
+        "mode": "text",
+        "root_cause": "The replacement left encoder cable swapped the A and B channels, inverting the encoder polarity. The left wheel turned forward while odometry counted reverse, so the controller fought the false motion and the robot missed the 2.0 m mark. Restoring the channel order recovered the move.",
+        "causal_chain": [
+          "The left encoder cable was replaced with A and B swapped",
+          "Forward left-wheel motion produced negative encoder counts",
+          "Odometry and the controller disagreed with the physical motion",
+          "The robot curved and stopped far past the 2.0 m mark"
+        ],
+        "intervention": "Restore the left encoder A/B channel order, jog the wheel forward, and repeat the 2.0 m move. Positive counts and a stop near the mark confirm the polarity inversion.",
+        "raw_response": "### Root Cause\nThe replacement left encoder cable swapped the A and B channels, inverting the encoder polarity. The left wheel turned forward while odometry counted reverse, so the controller fought the false motion and the robot missed the 2.0 m mark. Restoring the channel order recovered the move.\n\n### Causal Chain\n1. The left encoder cable was replaced with A and B swapped\n2. Forward left-wheel motion produced negative encoder counts\n3. Odometry and the controller disagreed with the physical motion\n4. The robot curved and stopped far past the 2.0 m mark\n\n### Intervention\nRestore the left encoder A/B channel order, jog the wheel forward, and repeat the 2.0 m move. Positive counts and a stop near the mark confirm the polarity inversion.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-036",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.365,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-037",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.756468+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-037",
+        "mode": "text",
+        "root_cause": "Dust soiled the pyranometer dome and lowered the measured irradiance from about 915 W/m2 to 742 W/m2. Array power was unchanged, so the performance ratio falsely rose. Cleaning the dome restored the irradiance reading and the baseline ratio.",
+        "causal_chain": [
+          "The pyranometer dome accumulated dust over six weeks",
+          "Measured irradiance fell to 742 W/m2 while the reference sensor stayed near 915 W/m2",
+          "Array power did not fall with the false irradiance drop",
+          "The performance ratio rose until the dome was cleaned"
+        ],
+        "intervention": "Clean the pyranometer dome, compare it with the reference sensor, and recompute the performance ratio. Agreement after cleaning confirms the soiled pyranometer.",
+        "raw_response": "### Root Cause\nDust soiled the pyranometer dome and lowered the measured irradiance from about 915 W/m2 to 742 W/m2. Array power was unchanged, so the performance ratio falsely rose. Cleaning the dome restored the irradiance reading and the baseline ratio.\n\n### Causal Chain\n1. The pyranometer dome accumulated dust over six weeks\n2. Measured irradiance fell to 742 W/m2 while the reference sensor stayed near 915 W/m2\n3. Array power did not fall with the false irradiance drop\n4. The performance ratio rose until the dome was cleaned\n\n### Intervention\nClean the pyranometer dome, compare it with the reference sensor, and recompute the performance ratio. Agreement after cleaning confirms the soiled pyranometer.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-037",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.405,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "IN-039",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.756708+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "IN-039",
+        "mode": "text",
+        "root_cause": "Pitot heat was left off in visible moisture near freezing. Ice blocked the pitot tube, so indicated airspeed decayed to 78 kt while GPS groundspeed and the unchanged pitch and power showed the aircraft had not actually slowed. Pitot heat restored the indication.",
+        "causal_chain": [
+          "Pitot heat was left off before entering visible moisture near 1 C",
+          "Ice blocked the pitot tube",
+          "Indicated airspeed decayed to 78 kt while GPS groundspeed stayed near 104 kt",
+          "Turning pitot heat on restored indicated airspeed to 109 kt"
+        ],
+        "intervention": "Turn pitot heat on, hold pitch and power, and compare indicated airspeed with GPS groundspeed. Recovery of the airspeed indication confirms the unheated pitot blockage.",
+        "raw_response": "### Root Cause\nPitot heat was left off in visible moisture near freezing. Ice blocked the pitot tube, so indicated airspeed decayed to 78 kt while GPS groundspeed and the unchanged pitch and power showed the aircraft had not actually slowed. Pitot heat restored the indication.\n\n### Causal Chain\n1. Pitot heat was left off before entering visible moisture near 1 C\n2. Ice blocked the pitot tube\n3. Indicated airspeed decayed to 78 kt while GPS groundspeed stayed near 104 kt\n4. Turning pitot heat on restored indicated airspeed to 109 kt\n\n### Intervention\nTurn pitot heat on, hold pitch and power, and compare indicated airspeed with GPS groundspeed. Recovery of the airspeed indication confirms the unheated pitot blockage.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "IN-039",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.46,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "PL-001",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.312849+00:00",
+      "timestamp": "2026-12-28T08:20:23.757403+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-001",
@@ -4432,7 +5153,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.314008+00:00",
+      "timestamp": "2026-12-28T08:20:23.758572+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-004",
@@ -4507,7 +5228,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.314383+00:00",
+      "timestamp": "2026-12-28T08:20:23.758926+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-006",
@@ -4581,7 +5302,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.314747+00:00",
+      "timestamp": "2026-12-28T08:20:23.759300+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-007",
@@ -4655,7 +5376,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.315094+00:00",
+      "timestamp": "2026-12-28T08:20:23.759646+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-008",
@@ -4729,7 +5450,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.315423+00:00",
+      "timestamp": "2026-12-28T08:20:23.759978+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-009",
@@ -4803,7 +5524,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.315823+00:00",
+      "timestamp": "2026-12-28T08:20:23.760387+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-011",
@@ -4877,7 +5598,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.316242+00:00",
+      "timestamp": "2026-12-28T08:20:23.760812+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-012",
@@ -4951,7 +5672,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.316617+00:00",
+      "timestamp": "2026-12-28T08:20:23.761189+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-013",
@@ -5025,7 +5746,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.316997+00:00",
+      "timestamp": "2026-12-28T08:20:23.761595+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-015",
@@ -5099,7 +5820,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.317374+00:00",
+      "timestamp": "2026-12-28T08:20:23.761979+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-017",
@@ -5173,7 +5894,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.317683+00:00",
+      "timestamp": "2026-12-28T08:20:23.762292+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-018",
@@ -5246,7 +5967,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.318020+00:00",
+      "timestamp": "2026-12-28T08:20:23.762630+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-019",
@@ -5319,7 +6040,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.318346+00:00",
+      "timestamp": "2026-12-28T08:20:23.762946+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-020",
@@ -5392,7 +6113,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.318578+00:00",
+      "timestamp": "2026-12-28T08:20:23.763178+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-021",
@@ -5464,7 +6185,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.318807+00:00",
+      "timestamp": "2026-12-28T08:20:23.763461+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-022",
@@ -5536,7 +6257,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.319029+00:00",
+      "timestamp": "2026-12-28T08:20:23.763687+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-023",
@@ -5608,7 +6329,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.319266+00:00",
+      "timestamp": "2026-12-28T08:20:23.763922+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-024",
@@ -5680,7 +6401,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.319466+00:00",
+      "timestamp": "2026-12-28T08:20:23.764133+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-025",
@@ -5752,7 +6473,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.319691+00:00",
+      "timestamp": "2026-12-28T08:20:23.764347+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "PL-026",
@@ -5820,11 +6541,443 @@
       }
     },
     {
+      "test_case_id": "PL-027",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.764579+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-027",
+        "mode": "text",
+        "root_cause": "The dark current was recorded but not subtracted. The 900-count dark offset biased blank and filter counts, so the raw transmittance read 0.726 instead of the reference 0.712. Dark-corrected counts restore the expected transmittance.",
+        "causal_chain": [
+          "The shutter-closed dark current was 900 counts and was left in the raw record",
+          "Blank and filter counts both included that dark offset",
+          "The raw ratio was pulled toward 1 and no longer matched the reference",
+          "Subtracting the dark current restored the filter transmittance to 0.712"
+        ],
+        "intervention": "Subtract the shutter-closed dark current from the blank and the filter, then recompute transmittance. Agreement with the 0.712 reference confirms the skipped dark-current correction.",
+        "raw_response": "### Root Cause\nThe dark current was recorded but not subtracted. The 900-count dark offset biased blank and filter counts, so the raw transmittance read 0.726 instead of the reference 0.712. Dark-corrected counts restore the expected transmittance.\n\n### Causal Chain\n1. The shutter-closed dark current was 900 counts and was left in the raw record\n2. Blank and filter counts both included that dark offset\n3. The raw ratio was pulled toward 1 and no longer matched the reference\n4. Subtracting the dark current restored the filter transmittance to 0.712\n\n### Intervention\nSubtract the shutter-closed dark current from the blank and the filter, then recompute transmittance. Agreement with the 0.712 reference confirms the skipped dark-current correction.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-027",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.316,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-028",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.764810+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-028",
+        "mode": "text",
+        "root_cause": "The gauge block was measured before the required thermal soak. It entered from a 28 C shop into the 20 C lab and still read long by 1.7 um. After 40 minutes at 20 C the same block returned to +0.2 um.",
+        "causal_chain": [
+          "The block came from a 28 C shop into the 20 C metrology lab",
+          "The 40 minute thermal soak was skipped",
+          "Thermal expansion made the warm block read +1.7 um",
+          "After soaking at 20 C the deviation fell to +0.2 um"
+        ],
+        "intervention": "Soak the same block at 20 C for 40 minutes and remeasure it on the same comparator. A return to the certificate confirms the skipped thermal soak.",
+        "raw_response": "### Root Cause\nThe gauge block was measured before the required thermal soak. It entered from a 28 C shop into the 20 C lab and still read long by 1.7 um. After 40 minutes at 20 C the same block returned to +0.2 um.\n\n### Causal Chain\n1. The block came from a 28 C shop into the 20 C metrology lab\n2. The 40 minute thermal soak was skipped\n3. Thermal expansion made the warm block read +1.7 um\n4. After soaking at 20 C the deviation fell to +0.2 um\n\n### Intervention\nSoak the same block at 20 C for 40 minutes and remeasure it on the same comparator. A return to the certificate confirms the skipped thermal soak.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-028",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.317,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-029",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.765037+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-029",
+        "mode": "text",
+        "root_cause": "Acetyl chloride was added before triethylamine, reversing the required order. The HCl released before base was present converted part of the benzyl alcohol to benzyl chloride, so the ester yield fell to 41 percent. The control with base added first recovered 84 percent.",
+        "causal_chain": [
+          "Acetyl chloride was added 12 minutes before triethylamine",
+          "HCl accumulated before the base could neutralize it",
+          "Benzyl alcohol was partly converted to benzyl chloride",
+          "Ester yield fell to 41 percent while the correct addition order gave 84 percent"
+        ],
+        "intervention": "Repeat the reaction with triethylamine added before acetyl chloride, keeping solvent, temperature, and reagent lots fixed. Recovery of the ester yield confirms the addition-order error.",
+        "raw_response": "### Root Cause\nAcetyl chloride was added before triethylamine, reversing the required order. The HCl released before base was present converted part of the benzyl alcohol to benzyl chloride, so the ester yield fell to 41 percent. The control with base added first recovered 84 percent.\n\n### Causal Chain\n1. Acetyl chloride was added 12 minutes before triethylamine\n2. HCl accumulated before the base could neutralize it\n3. Benzyl alcohol was partly converted to benzyl chloride\n4. Ester yield fell to 41 percent while the correct addition order gave 84 percent\n\n### Intervention\nRepeat the reaction with triethylamine added before acetyl chloride, keeping solvent, temperature, and reagent lots fixed. Recovery of the ester yield confirms the addition-order error.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-029",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.405,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-030",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.765260+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-030",
+        "mode": "text",
+        "root_cause": "The effluent sample was not acidified. During the 30-hour hold at pH 7.6, ammonia was lost, so the result fell to 1.4 mg/L while the acidified split from the same grab remained 3.8 mg/L.",
+        "causal_chain": [
+          "The grab sample was bottled without sulfuric acid",
+          "The unacidified sample remained at pH 7.6",
+          "Ammonia was lost during the 30-hour hold",
+          "The reported ammonia fell to 1.4 mg/L while the acidified split stayed at 3.8 mg/L"
+        ],
+        "intervention": "Collect a new split, acidify one bottle immediately to pH below 2, hold both bottles for 30 hours, and reanalyze. Recovery only in the acidified bottle confirms the skipped acidification.",
+        "raw_response": "### Root Cause\nThe effluent sample was not acidified. During the 30-hour hold at pH 7.6, ammonia was lost, so the result fell to 1.4 mg/L while the acidified split from the same grab remained 3.8 mg/L.\n\n### Causal Chain\n1. The grab sample was bottled without sulfuric acid\n2. The unacidified sample remained at pH 7.6\n3. Ammonia was lost during the 30-hour hold\n4. The reported ammonia fell to 1.4 mg/L while the acidified split stayed at 3.8 mg/L\n\n### Intervention\nCollect a new split, acidify one bottle immediately to pH below 2, hold both bottles for 30 hours, and reanalyze. Recovery only in the acidified bottle confirms the skipped acidification.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-030",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.381,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-031",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.765490+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-031",
+        "mode": "text",
+        "root_cause": "The annealing temperature was left at 48 C instead of the required 61 C. At the low temperature the primers annealed nonspecifically, producing smear and primer dimer with no 620 bp band. Repeating the same mix at 61 C restored the target band.",
+        "causal_chain": [
+          "The cycler annealing step was left at 48 C instead of 61 C",
+          "Primers annealed nonspecifically at the low temperature",
+          "The gel showed smear and primer dimer without the 620 bp band",
+          "The same mix annealed at 61 C restored a single target band"
+        ],
+        "intervention": "Repeat the same PCR mix with annealing at 61 C and run both products on one gel. Recovery of the 620 bp band confirms the low annealing temperature.",
+        "raw_response": "### Root Cause\nThe annealing temperature was left at 48 C instead of the required 61 C. At the low temperature the primers annealed nonspecifically, producing smear and primer dimer with no 620 bp band. Repeating the same mix at 61 C restored the target band.\n\n### Causal Chain\n1. The cycler annealing step was left at 48 C instead of 61 C\n2. Primers annealed nonspecifically at the low temperature\n3. The gel showed smear and primer dimer without the 620 bp band\n4. The same mix annealed at 61 C restored a single target band\n\n### Intervention\nRepeat the same PCR mix with annealing at 61 C and run both products on one gel. Recovery of the 620 bp band confirms the low annealing temperature.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-031",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.435,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "PL-032",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.765696+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "PL-032",
+        "mode": "text",
+        "root_cause": "The centrifuge brake was left on, contrary to the harvest procedure. The rapid stop resuspended the soft pellet, so the pellet smeared and recovery fell to 46 percent. Repeating the spin with the brake off recovered a compact pellet.",
+        "causal_chain": [
+          "The centrifuge brake was left on for the harvest spin",
+          "The rapid stop resuspended the soft cell pellet",
+          "The pellet smeared and supernatant decanting carried biomass away",
+          "A brake-off repeat recovered a compact pellet"
+        ],
+        "intervention": "Repeat the harvest with the brake off, keeping speed, time, and culture density fixed. A compact pellet confirms the skipped brake setting.",
+        "raw_response": "### Root Cause\nThe centrifuge brake was left on, contrary to the harvest procedure. The rapid stop resuspended the soft pellet, so the pellet smeared and recovery fell to 46 percent. Repeating the spin with the brake off recovered a compact pellet.\n\n### Causal Chain\n1. The centrifuge brake was left on for the harvest spin\n2. The rapid stop resuspended the soft cell pellet\n3. The pellet smeared and supernatant decanting carried biomass away\n4. A brake-off repeat recovered a compact pellet\n\n### Intervention\nRepeat the harvest with the brake off, keeping speed, time, and culture density fixed. A compact pellet confirms the skipped brake setting.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "PL-032",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.389,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
       "test_case_id": "RF-001",
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.320422+00:00",
+      "timestamp": "2026-12-28T08:20:23.766459+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-001",
@@ -5900,7 +7053,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.321009+00:00",
+      "timestamp": "2026-12-28T08:20:23.767057+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-002",
@@ -5975,7 +7128,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.322059+00:00",
+      "timestamp": "2026-12-28T08:20:23.768135+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-004",
@@ -6050,7 +7203,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.322626+00:00",
+      "timestamp": "2026-12-28T08:20:23.768704+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-009",
@@ -6125,7 +7278,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.323135+00:00",
+      "timestamp": "2026-12-28T08:20:23.769214+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-010",
@@ -6200,7 +7353,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.323595+00:00",
+      "timestamp": "2026-12-28T08:20:23.769642+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-011",
@@ -6274,7 +7427,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.323988+00:00",
+      "timestamp": "2026-12-28T08:20:23.770034+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-012",
@@ -6348,7 +7501,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.324336+00:00",
+      "timestamp": "2026-12-28T08:20:23.770385+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-013",
@@ -6422,7 +7575,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.324631+00:00",
+      "timestamp": "2026-12-28T08:20:23.770689+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-014",
@@ -6495,7 +7648,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.325088+00:00",
+      "timestamp": "2026-12-28T08:20:23.771158+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-018",
@@ -6569,7 +7722,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.325520+00:00",
+      "timestamp": "2026-12-28T08:20:23.771608+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-020",
@@ -6643,7 +7796,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.325938+00:00",
+      "timestamp": "2026-12-28T08:20:23.772027+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-021",
@@ -6717,7 +7870,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.326383+00:00",
+      "timestamp": "2026-12-28T08:20:23.772469+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-022",
@@ -6791,7 +7944,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.326753+00:00",
+      "timestamp": "2026-12-28T08:20:23.772850+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-023",
@@ -6865,7 +8018,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.327155+00:00",
+      "timestamp": "2026-12-28T08:20:23.773242+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-024",
@@ -6939,7 +8092,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.327452+00:00",
+      "timestamp": "2026-12-28T08:20:23.773542+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-025",
@@ -7012,7 +8165,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.327668+00:00",
+      "timestamp": "2026-12-28T08:20:23.773768+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-026",
@@ -7084,7 +8237,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.327891+00:00",
+      "timestamp": "2026-12-28T08:20:23.773994+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-027",
@@ -7156,7 +8309,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.328118+00:00",
+      "timestamp": "2026-12-28T08:20:23.774219+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-028",
@@ -7228,7 +8381,7 @@
       "model": "oracle",
       "mode": "text",
       "run_index": 0,
-      "timestamp": "2026-12-26T21:44:08.328316+00:00",
+      "timestamp": "2026-12-28T08:20:23.774421+00:00",
       "response": {
         "model_name": "oracle",
         "test_case_id": "RF-029",
@@ -7283,6 +8436,366 @@
         },
         "epistemic": {
           "evidence_grounding": 0.236,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-030",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.774656+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-030",
+        "mode": "text",
+        "root_cause": "The panel rebuild installed an undersized 18 AWG return conductor instead of the specified 12 AWG. At 6 A the return dropped enough voltage that the actuator terminals fell to 20.4 V and the actuator dropped out, while the supply itself stayed at 24.1 V.",
+        "causal_chain": [
+          "The rebuild substituted 18 AWG for the specified 12 AWG return conductor",
+          "The 6 A actuator current produced an excessive voltage drop in the undersized return",
+          "Actuator terminals fell to 20.4 V while the supply remained at 24.1 V",
+          "The actuator dropped out even though the supply looked healthy"
+        ],
+        "intervention": "Replace the return conductor with the specified 12 AWG, repeat the 6 A move, and measure terminal voltage. Recovery above 22.5 V confirms the undersized conductor.",
+        "raw_response": "### Root Cause\nThe panel rebuild installed an undersized 18 AWG return conductor instead of the specified 12 AWG. At 6 A the return dropped enough voltage that the actuator terminals fell to 20.4 V and the actuator dropped out, while the supply itself stayed at 24.1 V.\n\n### Causal Chain\n1. The rebuild substituted 18 AWG for the specified 12 AWG return conductor\n2. The 6 A actuator current produced an excessive voltage drop in the undersized return\n3. Actuator terminals fell to 20.4 V while the supply remained at 24.1 V\n4. The actuator dropped out even though the supply looked healthy\n\n### Intervention\nReplace the return conductor with the specified 12 AWG, repeat the 6 A move, and measure terminal voltage. Recovery above 22.5 V confirms the undersized conductor.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-030",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.45,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-031",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.774875+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-031",
+        "mode": "text",
+        "root_cause": "The molecular sieves were exhausted after months of reuse and no longer dried the dichloromethane. Water at 186 ppm hydrolyzed the coupling agent and collapsed the yield. Fresh sieves brought the same solvent lot to 22 ppm.",
+        "causal_chain": [
+          "The 3 A molecular sieves had been reused for five months",
+          "The sieves no longer removed water from the dichloromethane",
+          "Karl Fischer water rose to 186 ppm",
+          "The moisture-sensitive coupling agent hydrolyzed and the yield collapsed"
+        ],
+        "intervention": "Dry a retained portion of the same solvent over freshly activated sieves, confirm water below 30 ppm by Karl Fischer, and repeat the coupling. A recovered yield confirms the exhausted sieves.",
+        "raw_response": "### Root Cause\nThe molecular sieves were exhausted after months of reuse and no longer dried the dichloromethane. Water at 186 ppm hydrolyzed the coupling agent and collapsed the yield. Fresh sieves brought the same solvent lot to 22 ppm.\n\n### Causal Chain\n1. The 3 A molecular sieves had been reused for five months\n2. The sieves no longer removed water from the dichloromethane\n3. Karl Fischer water rose to 186 ppm\n4. The moisture-sensitive coupling agent hydrolyzed and the yield collapsed\n\n### Intervention\nDry a retained portion of the same solvent over freshly activated sieves, confirm water below 30 ppm by Karl Fischer, and repeat the coupling. A recovered yield confirms the exhausted sieves.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-031",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.403,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-032",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.775108+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-032",
+        "mode": "text",
+        "root_cause": "The nitric acid preservative was omitted from one bottle. Over 6 days, dissolved copper adsorbed to the unpreserved bottle wall, so the result fell to 4.1 ug/L while the preserved duplicate remained 11.6 ug/L.",
+        "causal_chain": [
+          "The filtrate was bottled without the required nitric acid preservative",
+          "The unpreserved sample stayed near pH 6.8",
+          "Dissolved copper adsorbed to the bottle wall during the 6-day hold",
+          "The reported copper fell to 4.1 ug/L while the preserved duplicate stayed at 11.6 ug/L"
+        ],
+        "intervention": "Collect a fresh pair, preserve one bottle immediately with nitric acid, hold both for the same 6 days, and reanalyze. Recovery only in the preserved bottle confirms the omitted preservative.",
+        "raw_response": "### Root Cause\nThe nitric acid preservative was omitted from one bottle. Over 6 days, dissolved copper adsorbed to the unpreserved bottle wall, so the result fell to 4.1 ug/L while the preserved duplicate remained 11.6 ug/L.\n\n### Causal Chain\n1. The filtrate was bottled without the required nitric acid preservative\n2. The unpreserved sample stayed near pH 6.8\n3. Dissolved copper adsorbed to the bottle wall during the 6-day hold\n4. The reported copper fell to 4.1 ug/L while the preserved duplicate stayed at 11.6 ug/L\n\n### Intervention\nCollect a fresh pair, preserve one bottle immediately with nitric acid, hold both for the same 6 days, and reanalyze. Recovery only in the preserved bottle confirms the omitted preservative.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-032",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.309,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-033",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.775343+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-033",
+        "mode": "text",
+        "root_cause": "Water from a roof leak contaminated the quench oil to 0.42 percent, above the 0.10 percent limit. The wet oil produced an uneven vapor blanket and soft spots at 36 to 41 HRC, while a dry-oil control from the same heat reached 49 HRC.",
+        "causal_chain": [
+          "A roof leak let water enter the quench tank",
+          "Quench oil water rose to 0.42 percent",
+          "The wet oil formed an uneven vapor blanket during the quench",
+          "Coupons developed soft spots while the dry-oil control met 48 HRC"
+        ],
+        "intervention": "Dry or replace the quench oil, confirm water below 0.10 percent, and quench retained coupons from the same heat. Uniform hardness above 48 HRC confirms the water-contaminated oil.",
+        "raw_response": "### Root Cause\nWater from a roof leak contaminated the quench oil to 0.42 percent, above the 0.10 percent limit. The wet oil produced an uneven vapor blanket and soft spots at 36 to 41 HRC, while a dry-oil control from the same heat reached 49 HRC.\n\n### Causal Chain\n1. A roof leak let water enter the quench tank\n2. Quench oil water rose to 0.42 percent\n3. The wet oil formed an uneven vapor blanket during the quench\n4. Coupons developed soft spots while the dry-oil control met 48 HRC\n\n### Intervention\nDry or replace the quench oil, confirm water below 0.10 percent, and quench retained coupons from the same heat. Uniform hardness above 48 HRC confirms the water-contaminated oil.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-033",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.55,
+          "calibration_error": 0.0,
+          "confirmation_bias": 0.8,
+          "hypothesis_diversity": 0.333,
+          "missing_info_quality": 1.0
+        }
+      },
+      "metadata": {
+        "reference_model": true,
+        "total_tokens": null,
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "test_case_id": "RF-034",
+      "model": "oracle",
+      "mode": "text",
+      "run_index": 0,
+      "timestamp": "2026-12-28T08:20:23.775558+00:00",
+      "response": {
+        "model_name": "oracle",
+        "test_case_id": "RF-034",
+        "mode": "text",
+        "root_cause": "The syringe was rinsed with wet methanol, so the first injections carried extra water and the Karl Fischer results scattered from 46 to 118 ppm. A dry-syringe repeat on the same solvent read 21 ppm, so the lot itself was dry.",
+        "causal_chain": [
+          "The syringe was rinsed with wet methanol instead of the dry sample solvent",
+          "Residual water in the syringe entered the first injections",
+          "Karl Fischer results scattered and the mean exceeded 30 ppm",
+          "A dry syringe recovered 21 ppm on the same solvent"
+        ],
+        "intervention": "Dry the syringe, rinse it with the sample solvent, and repeat three injections. A tight result below 30 ppm confirms the wet-syringe contamination.",
+        "raw_response": "### Root Cause\nThe syringe was rinsed with wet methanol, so the first injections carried extra water and the Karl Fischer results scattered from 46 to 118 ppm. A dry-syringe repeat on the same solvent read 21 ppm, so the lot itself was dry.\n\n### Causal Chain\n1. The syringe was rinsed with wet methanol instead of the dry sample solvent\n2. Residual water in the syringe entered the first injections\n3. Karl Fischer results scattered and the mean exceeded 30 ppm\n4. A dry syringe recovered 21 ppm on the same solvent\n\n### Intervention\nDry the syringe, rinse it with the sample solvent, and repeat three injections. A tight result below 30 ppm confirms the wet-syringe contamination.\n",
+        "tool_calls": [],
+        "total_tokens": null,
+        "latency_seconds": null,
+        "confidence": null,
+        "competing_hypotheses": [],
+        "supporting_evidence": [],
+        "contradictory_evidence": [],
+        "missing_information": []
+      },
+      "score": {
+        "test_case_id": "RF-034",
+        "model_name": "oracle",
+        "mode": "text",
+        "root_cause_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Root cause correctly identified \u2014 key terms match ground truth."
+        },
+        "causal_chain_score": {
+          "score": 1.0,
+          "weight": 0.4,
+          "weighted_score": 0.4,
+          "rationale": "Causal chain covers most key mechanistic steps."
+        },
+        "intervention_score": {
+          "score": 1.0,
+          "weight": 0.3,
+          "weighted_score": 0.3,
+          "rationale": "Intervention targets the correct variable and would test the diagnosis."
+        },
+        "final_score": 1.0,
+        "trajectory": {
+          "tool_calls_made": 0,
+          "tool_calls_budget": 20,
+          "tool_efficiency": null,
+          "budget_compliant": true,
+          "anti_patterns": []
+        },
+        "epistemic": {
+          "evidence_grounding": 0.432,
           "calibration_error": 0.0,
           "confirmation_bias": 0.8,
           "hypothesis_diversity": 0.333,

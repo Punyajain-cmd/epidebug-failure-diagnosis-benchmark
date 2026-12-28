@@ -231,7 +231,7 @@
 <body>
 <h1 id="epidebug-complete-project-report">EpiDebug complete project
 report</h1>
-<p><strong>Date:</strong> 27 December 2026 (IST)<br />
+<p><strong>Date:</strong> 28 December 2026 (IST)<br />
 <strong>Repository:</strong>
 <code>Punyajain-cmd/epidebug-failure-diagnosis-benchmark</code><br />
 <strong>Dataset:</strong>
@@ -267,11 +267,11 @@ release</h2>
 </thead>
 <tbody>
 <tr class="odd">
-<td>99 validated YAML cases, 14 domains, 4 categories, 5 regimes</td>
+<td>120 validated YAML cases, 14 domains, 4 categories, 5 regimes</td>
 <td>Complete</td>
 </tr>
 <tr class="even">
-<td>Splits: core 19 / development 38 / held-out 42</td>
+<td>Splits: core 19 / development 49 / held-out 52</td>
 <td>Complete</td>
 </tr>
 <tr class="odd">
@@ -306,7 +306,7 @@ clerk)</td>
 </tr>
 <tr class="even">
 <td>Test suite</td>
-<td>312 passed</td>
+<td>313 passed</td>
 </tr>
 <tr class="odd">
 <td>Manuscript</td>
@@ -336,19 +336,19 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <tbody>
 <tr class="odd">
 <td>Oracle reference</td>
-<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.999</td>
 </tr>
 <tr class="even">
 <td>Partial reference</td>
-<td style="text-align: right;">0.818</td>
+<td style="text-align: right;">0.805</td>
 </tr>
 <tr class="odd">
 <td>EpiDebug heuristic engine</td>
-<td style="text-align: right;">0.638</td>
+<td style="text-align: right;">0.701</td>
 </tr>
 <tr class="even">
 <td>Distractor reference</td>
-<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0.045</td>
 </tr>
 <tr class="odd">
 <td>Category-only reference</td>
@@ -356,12 +356,14 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 </tr>
 </tbody>
 </table>
-<p>Engine component means: root cause <strong>0.932</strong>, causal
-chain <strong>0.486</strong>, intervention <strong>0.548</strong>. Every
-public case scores at least 0.50 on root cause.</p>
+<p>Engine component means: root cause <strong>0.942</strong>, causal
+chain <strong>0.576</strong>, intervention <strong>0.627</strong>. Every
+public case scores at least 0.50 on root cause. The original 99-case
+slice remains at 0.638.</p>
 <h2 id="case-inventory">Case inventory</h2>
-<p>99 cases. The documented expansion targets in
-<code>docs/data_sources.md</code> are now met:</p>
+<p>120 cases. The documented expansion targets in
+<code>docs/data_sources.md</code> are met, and a later 21-case pass
+thickened the thinner domains:</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -396,7 +398,11 @@ public case scores at least 0.50 on root cause.</p>
 </tr>
 </tbody>
 </table>
-<p>New in this expansion-completion pass:</p>
+<p>Added in the 120-case domain-thickening pass: IN-033, FH-033, PL-027,
+IN-038, IN-034, PL-028, RF-030, RF-031, PL-029, RF-034, IN-035, RF-032,
+PL-030, FH-034, PL-031, IN-036, FH-035, IN-037, RF-033, PL-032, and
+IN-039.</p>
+<p>New in the earlier expansion-completion pass:</p>
 <table>
 <colgroup>
 <col style="width: 19%" />

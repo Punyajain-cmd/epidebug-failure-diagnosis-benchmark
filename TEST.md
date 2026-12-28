@@ -15,7 +15,7 @@ curl -s http://127.0.0.1:8000/api/health | python3 -c "import sys,json; h=json.l
 curl -s http://127.0.0.1:8000/api/fixtures | python3 -c "import sys,json; h=json.load(sys.stdin); print(h.get('fixtures'))"
 ```
 
-Expect `0.6`, a catalog size of 99, and a `dump_demo` file list.
+Expect `0.6`, a catalog size of 120, and a `dump_demo` file list. The public catalog page is `/catalog`.
 
 ## 2. UI (sample fill)
 
