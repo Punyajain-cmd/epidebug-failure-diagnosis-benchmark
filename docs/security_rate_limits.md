@@ -19,7 +19,7 @@ All request caps and the prompt-delimiting caps live in `epidebug/limits.py`
 (one module, so the HTTP layer and the prompt layer cannot drift).
 
 LLM-backed endpoints (`/api/diagnose`, `/api/diagnose-bundle`, `/api/chat`,
-`/api/sessions/{id}/chat|reject|add-info|artifacts|followup`) share the LLM
+`/api/sessions/{id}/chat|reject|add-info|artifacts|followup|audit`) share the LLM
 bucket and count against the daily budget. Each internal self-check verifier
 call and each reviser call consumes an additional hit on that same per-IP
 window and on the daily circuit breaker, checked immediately before the call
@@ -27,6 +27,32 @@ window and on the daily circuit breaker, checked immediately before the call
 does not call the model and the last valid diagnosis is kept. Session-creating calls
 (`/api/diagnose`, `/api/diagnose-bundle` without `session_id`, `/api/chat`
 without `session_id`) additionally hit the strict session-creation bucket.
+
+### Session audits
+
+`POST /api/sessions/{id}/audit` requires the session token and consumes one
+hit on the shared per-IP LLM rate limit and the daily circuit breaker when the
+request arrives. If that initial check refuses, it returns HTTP 429 (per-IP
+limit) or HTTP 503 (daily cap).
+
+When a model is enabled, each audit pass can make a skeptic call, a proposer
+call, an evidence-clerk call, and, if the claim is retracted, a corrector call.
+An audit runs at most three passes (`MAX_AUDIT_PASSES`), so the endpoint can
+make up to 12 internal model completions. A standalone audit uses one auditor
+call per pass plus the corrector when needed.
+
+Every internal audit completion consumes an additional hit on the same per-IP
+window and daily circuit breaker, checked immediately before the call, as with
+self-check. A failed completion still counts because the request was attempted.
+If any internal check refuses, that call is skipped and the remainder of the
+audit uses the existing heuristic checks and ranking. The endpoint still returns
+HTTP 200 with the saved audit. Earlier allowed model responses are retained.
+If no model is enabled, only the initial request hit is counted.
+
+The standalone audit that runs automatically after diagnosis is heuristic and
+makes no model call. If it is given a model, its calls go through the same
+budget check. Offline scripts and CLI use have no request budget hook, so they
+continue to run model-assisted audits as before.
 
 **Tools do not share the LLM bucket.** `/api/tools/{name}` runs deterministic
 calculators with no model call, so it has its own looser bucket and does not

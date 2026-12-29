@@ -20,11 +20,14 @@ from __future__ import annotations
 
 import json
 import re
+from contextvars import ContextVar
 from datetime import datetime, timezone
+from functools import wraps
 from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
+from epidebug.engine.budget import llm_call_allowed
 from epidebug.engine.ingest import artifact_blob
 from epidebug.schema import Diagnosis, EvidenceItem, ExperimentInput, Hypothesis, InterventionPlan
 
@@ -175,6 +178,29 @@ class MistakeRecord(BaseModel):
     timestamp: str = ""
 
 
+# Scoped to one audit invocation, including all of its passes.
+_audit_refused: ContextVar[Optional[list[bool]]] = ContextVar(
+    "epidebug_audit_refused", default=None
+)
+
+
+def _audit_scope(func):
+    """Keep the rest of an audit on heuristics once its budget refuses a call."""
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if _audit_refused.get() is not None:
+            return func(*args, **kwargs)
+        token = _audit_refused.set([False])
+        try:
+            return func(*args, **kwargs)
+        finally:
+            _audit_refused.reset(token)
+
+    return wrapper
+
+
+@_audit_scope
 def run_standalone_audit(
     diagnosis: Diagnosis,
     experiment: ExperimentInput | None,
@@ -193,6 +219,7 @@ def run_standalone_audit(
     )
 
 
+@_audit_scope
 def run_team_audit(
     diagnosis: Diagnosis,
     experiment: ExperimentInput | None,
@@ -226,6 +253,7 @@ def apply_team_audit(session: Any, llm: Any = None) -> Any:
     return _apply_passes(session, "team", llm)
 
 
+@_audit_scope
 def _apply_passes(session: Any, mode: Literal["standalone", "team"], llm: Any) -> Any:
     """Keep checking the current lead until it stands, nothing remains, or the cap hits.
 
@@ -291,6 +319,7 @@ def _remember_audit(session: Any, *reports: AuditReport) -> None:
     session.audit_trail = (existing + list(reports))[-12:]
 
 
+@_audit_scope
 def apply_correction(session: Any, audit: AuditReport, llm: Any = None) -> Any:
     """Record a failed claim and retract it, or leave a standing lead unsettled."""
     audit.settled = False
@@ -700,6 +729,13 @@ def _call_role(llm: Any, system: str, payload: dict[str, Any]) -> dict[str, Any]
         return None
     complete_json = getattr(llm, "complete_json", None)
     if not callable(complete_json):
+        return None
+    refused = _audit_refused.get()
+    if refused is not None and refused[0]:
+        return None
+    if not llm_call_allowed():
+        if refused is not None:
+            refused[0] = True
         return None
     prompt = (
         "Use only the dump excerpt and the committed claim. "
